@@ -1,0 +1,258 @@
+{
+  "threshold": 0.3,
+  "fit": {
+    "train": {
+      "classifier": {
+        "n": 130,
+        "coverage": 1.0,
+        "macro_f1": 1.0,
+        "confusion": {
+          "pergunta": {
+            "pergunta": 41,
+            "resposta": 0,
+            "relato_espontaneo": 0,
+            "outra_fala": 0,
+            "inconclusivo": 0
+          },
+          "resposta": {
+            "pergunta": 0,
+            "resposta": 41,
+            "relato_espontaneo": 0,
+            "outra_fala": 0,
+            "inconclusivo": 0
+          },
+          "relato_espontaneo": {
+            "pergunta": 0,
+            "resposta": 0,
+            "relato_espontaneo": 22,
+            "outra_fala": 0,
+            "inconclusivo": 0
+          },
+          "outra_fala": {
+            "pergunta": 0,
+            "resposta": 0,
+            "relato_espontaneo": 0,
+            "outra_fala": 26,
+            "inconclusivo": 0
+          }
+        },
+        "per_type": {
+          "pergunta": {
+            "support": 41,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "resposta": {
+            "support": 41,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relato_espontaneo": {
+            "support": 22,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "outra_fala": {
+            "support": 26,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "rules": {
+        "n": 130,
+        "coverage": 1.0,
+        "macro_f1": 0.9477431069045976,
+        "confusion": {
+          "pergunta": {
+            "pergunta": 41,
+            "resposta": 0,
+            "relato_espontaneo": 0,
+            "outra_fala": 0,
+            "inconclusivo": 0
+          },
+          "resposta": {
+            "pergunta": 2,
+            "resposta": 39,
+            "relato_espontaneo": 0,
+            "outra_fala": 0,
+            "inconclusivo": 0
+          },
+          "relato_espontaneo": {
+            "pergunta": 0,
+            "resposta": 1,
+            "relato_espontaneo": 21,
+            "outra_fala": 0,
+            "inconclusivo": 0
+          },
+          "outra_fala": {
+            "pergunta": 0,
+            "resposta": 0,
+            "relato_espontaneo": 3,
+            "outra_fala": 23,
+            "inconclusivo": 0
+          }
+        },
+        "per_type": {
+          "pergunta": {
+            "support": 41,
+            "precision": 0.9534883720930233,
+            "recall": 1.0,
+            "f1": 0.9761904761904762
+          },
+          "resposta": {
+            "support": 41,
+            "precision": 0.975,
+            "recall": 0.9512195121951219,
+            "f1": 0.9629629629629629
+          },
+          "relato_espontaneo": {
+            "support": 22,
+            "precision": 0.875,
+            "recall": 0.9545454545454546,
+            "f1": 0.9130434782608695
+          },
+          "outra_fala": {
+            "support": 26,
+            "precision": 1.0,
+            "recall": 0.8846153846153846,
+            "f1": 0.9387755102040817
+          }
+        }
+      }
+    },
+    "validation": {
+      "classifier": {
+        "n": 62,
+        "coverage": 1.0,
+        "macro_f1": 0.9101921470342522,
+        "confusion": {
+          "pergunta": {
+            "pergunta": 18,
+            "resposta": 0,
+            "relato_espontaneo": 0,
+            "outra_fala": 2,
+            "inconclusivo": 0
+          },
+          "resposta": {
+            "pergunta": 0,
+            "resposta": 18,
+            "relato_espontaneo": 2,
+            "outra_fala": 0,
+            "inconclusivo": 0
+          },
+          "relato_espontaneo": {
+            "pergunta": 0,
+            "resposta": 0,
+            "relato_espontaneo": 12,
+            "outra_fala": 0,
+            "inconclusivo": 0
+          },
+          "outra_fala": {
+            "pergunta": 0,
+            "resposta": 0,
+            "relato_espontaneo": 1,
+            "outra_fala": 9,
+            "inconclusivo": 0
+          }
+        },
+        "per_type": {
+          "pergunta": {
+            "support": 20,
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9473684210526315
+          },
+          "resposta": {
+            "support": 20,
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9473684210526315
+          },
+          "relato_espontaneo": {
+            "support": 12,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888
+          },
+          "outra_fala": {
+            "support": 10,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "f1": 0.8571428571428571
+          }
+        }
+      },
+      "rules": {
+        "n": 62,
+        "coverage": 1.0,
+        "macro_f1": 0.8713150397360924,
+        "confusion": {
+          "pergunta": {
+            "pergunta": 18,
+            "resposta": 0,
+            "relato_espontaneo": 0,
+            "outra_fala": 2,
+            "inconclusivo": 0
+          },
+          "resposta": {
+            "pergunta": 0,
+            "resposta": 18,
+            "relato_espontaneo": 2,
+            "outra_fala": 0,
+            "inconclusivo": 0
+          },
+          "relato_espontaneo": {
+            "pergunta": 1,
+            "resposta": 0,
+            "relato_espontaneo": 11,
+            "outra_fala": 0,
+            "inconclusivo": 0
+          },
+          "outra_fala": {
+            "pergunta": 0,
+            "resposta": 0,
+            "relato_espontaneo": 2,
+            "outra_fala": 8,
+            "inconclusivo": 0
+          }
+        },
+        "per_type": {
+          "pergunta": {
+            "support": 20,
+            "precision": 0.9473684210526315,
+            "recall": 0.9,
+            "f1": 0.9230769230769231
+          },
+          "resposta": {
+            "support": 20,
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9473684210526315
+          },
+          "relato_espontaneo": {
+            "support": 12,
+            "precision": 0.7333333333333333,
+            "recall": 0.9166666666666666,
+            "f1": 0.8148148148148148
+          },
+          "outra_fala": {
+            "support": 10,
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8
+          }
+        }
+      }
+    }
+  },
+  "dataset_sha256": {
+    "train": "06b6337d569122f7ff840b4659a6d7584d0d3b4f1c90f11a27dfa7d9fbd35be8",
+    "valid": "c23f8f706847993c3ae60eebf7caefbcf0083b7152f5a8c6418ebf92c207f85a"
+  },
+  "artifact_sha256": "ca38f33a910826bb119387d2a639cc1024687ceaa9620979f8318ef83a97a490"
+}

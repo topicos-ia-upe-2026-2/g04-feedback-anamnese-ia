@@ -1,0 +1,440 @@
+{
+  "validation_sha256": "f51239300a69cf3f16fe4d7d63a3009e858cb54c314564f014373c9e4afec2ea",
+  "validation_dialogues": 8,
+  "validation_questions": 32,
+  "reference_report_sha256": "0626a15baa0fddcd359b85cee0b1551bf2a40e494853578b9b23129811ae41b8",
+  "current_profile_sha256": "9fb04d1c004fb9a4e301b1ef80df9e73cf6eec13fe08f65bf27cfa15b9d0d10e",
+  "canonical_profile_sha256": "f50d64865371b824eddbb14c3518c3dc0a7ab0b989425859216df6a9beb1cf6d",
+  "aliases_sha256": "6fc85d0ad489966ca746faf7273003ed3cc92d4c0bfe7e5b07a8deb01cd9c272",
+  "experiment_sha256": "7536d221e3be0db05dc0e693eac6247d2013910652a5a2f21278f1777c739e87",
+  "implementation_sha256": "1d3b74229ea5a1e49d9e45700417dced2ad0cbfd36e1133f8893b4df9d34dc80",
+  "batch": {
+    "unique_requests": 55,
+    "seconds": 68.6989765830076
+  },
+  "same_routed_spans": true,
+  "same_equivalent_acts_per_span": true,
+  "final_test_used": false,
+  "names": [
+    {
+      "slot": "exposure",
+      "raw": "new soap",
+      "canonical": "soap exposure",
+      "occurrences": 1,
+      "exact_concepts_recovered": 1,
+      "exact_attributes_recovered": 0
+    },
+    {
+      "slot": "habit",
+      "raw": "coffee",
+      "canonical": "coffee consumption",
+      "occurrences": 1,
+      "exact_concepts_recovered": 1,
+      "exact_attributes_recovered": 0
+    },
+    {
+      "slot": "symptom",
+      "raw": "Itching",
+      "canonical": "itching",
+      "occurrences": 1,
+      "exact_concepts_recovered": 0,
+      "exact_attributes_recovered": 0
+    },
+    {
+      "slot": "symptom",
+      "raw": "dyspnea",
+      "canonical": "shortness of breath",
+      "occurrences": 3,
+      "exact_concepts_recovered": 3,
+      "exact_attributes_recovered": 3
+    },
+    {
+      "slot": "symptom",
+      "raw": "itch",
+      "canonical": "itching",
+      "occurrences": 2,
+      "exact_concepts_recovered": 2,
+      "exact_attributes_recovered": 2
+    },
+    {
+      "slot": "symptom",
+      "raw": "palpitation",
+      "canonical": "palpitations",
+      "occurrences": 2,
+      "exact_concepts_recovered": 2,
+      "exact_attributes_recovered": 2
+    },
+    {
+      "slot": "symptom",
+      "raw": "taste of bitterness",
+      "canonical": "bitter taste",
+      "occurrences": 2,
+      "exact_concepts_recovered": 2,
+      "exact_attributes_recovered": 2
+    }
+  ],
+  "metrics": {
+    "current": {
+      "macro_f1": 0.9097319347319347,
+      "coverage": 0.963855421686747,
+      "gate": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cmas": {
+        "attempts": 32,
+        "invalid": 0,
+        "valid_rate": 1.0,
+        "exact": {
+          "n": 32,
+          "act_micro": {
+            "tp": 19,
+            "fp": 11,
+            "fn": 11,
+            "precision": 0.6333333333333333,
+            "recall": 0.6333333333333333,
+            "f1": 0.6333333333333333
+          },
+          "slot_value_micro": {
+            "tp": 19,
+            "fp": 11,
+            "fn": 11,
+            "precision": 0.6333333333333333,
+            "recall": 0.6333333333333333,
+            "f1": 0.6333333333333333
+          },
+          "attribute_micro": {
+            "tp": 15,
+            "fp": 9,
+            "fn": 9,
+            "precision": 0.625,
+            "recall": 0.625,
+            "f1": 0.625
+          },
+          "per_slot": {
+            "exposure": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "family history": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "habit": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "medication": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "symptom": {
+              "tp": 16,
+              "fp": 9,
+              "fn": 9,
+              "precision": 0.64,
+              "recall": 0.64,
+              "f1": 0.64
+            }
+          },
+          "macro_slots": [
+            "exposure",
+            "family history",
+            "habit",
+            "medication",
+            "symptom"
+          ],
+          "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+          "slot_value_macro_f1": 0.528,
+          "exact_turn_accuracy": 0.65625,
+          "exact_questions": 21,
+          "gold_questions": 32,
+          "exact_question_accuracy": 0.65625
+        },
+        "equivalent": {
+          "n": 32,
+          "act_micro": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "slot_value_micro": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attribute_micro": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "per_slot": {
+            "exposure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "family history": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "habit": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "medication": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "symptom": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_slots": [
+            "exposure",
+            "family history",
+            "habit",
+            "medication",
+            "symptom"
+          ],
+          "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+          "slot_value_macro_f1": 1.0,
+          "exact_turn_accuracy": 1.0,
+          "exact_questions": 32,
+          "gold_questions": 32,
+          "exact_question_accuracy": 1.0
+        }
+      }
+    },
+    "canonical": {
+      "macro_f1": 0.9097319347319347,
+      "coverage": 0.963855421686747,
+      "gate": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cmas": {
+        "attempts": 32,
+        "invalid": 0,
+        "valid_rate": 1.0,
+        "exact": {
+          "n": 32,
+          "act_micro": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "slot_value_micro": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attribute_micro": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "per_slot": {
+            "exposure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "family history": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "habit": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "medication": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "symptom": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_slots": [
+            "exposure",
+            "family history",
+            "habit",
+            "medication",
+            "symptom"
+          ],
+          "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+          "slot_value_macro_f1": 1.0,
+          "exact_turn_accuracy": 1.0,
+          "exact_questions": 32,
+          "gold_questions": 32,
+          "exact_question_accuracy": 1.0
+        },
+        "equivalent": {
+          "n": 32,
+          "act_micro": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "slot_value_micro": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attribute_micro": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "per_slot": {
+            "exposure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "family history": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "habit": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "medication": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "symptom": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_slots": [
+            "exposure",
+            "family history",
+            "habit",
+            "medication",
+            "symptom"
+          ],
+          "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+          "slot_value_macro_f1": 1.0,
+          "exact_turn_accuracy": 1.0,
+          "exact_questions": 32,
+          "gold_questions": 32,
+          "exact_question_accuracy": 1.0
+        }
+      }
+    }
+  }
+}

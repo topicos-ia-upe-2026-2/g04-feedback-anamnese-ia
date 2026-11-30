@@ -1,0 +1,203 @@
+{
+  "validation_sha256": "f51239300a69cf3f16fe4d7d63a3009e858cb54c314564f014373c9e4afec2ea",
+  "validation_report_sha256": "f388ebe756efd0195bf349a1e03441cbd04361cf349c03cceff28b8b3a517c88",
+  "checkpoint": {
+    "weights": "0000700_adapters.safetensors",
+    "adapter_hashes": {
+      "adapter_config.json": "ea6c4443d43933e420a1190c3051c4cf5af0d5196db8c299452aa2f5df6db982",
+      "0000700_adapters.safetensors": "d9064e0fcc28c7a3be2b25f8978bf8a22250fbebcea55d89d863245f7efe1b06"
+    },
+    "type_model_sha256": "6577e4ae225e9fe0f41f8b486b957174b20adc925a88f52f9ea8616c2d7bfc4f",
+    "cmas_context": "mesma_fala"
+  },
+  "batch_size": 8,
+  "reproduced_metrics_and_error_locations": {
+    "duas_falas": true,
+    "mesma_fala": true
+  },
+  "validation_dialogues": 8,
+  "validation_questions": 32,
+  "gate": {
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "exact_concepts": {
+    "tp": 13,
+    "fp": 16,
+    "fn": 17,
+    "precision": 0.4482758620689655,
+    "recall": 0.43333333333333335,
+    "f1": 0.44067796610169496
+  },
+  "exact_attributes": {
+    "tp": 10,
+    "fp": 15,
+    "fn": 14,
+    "precision": 0.4,
+    "recall": 0.4166666666666667,
+    "f1": 0.4081632653061225
+  },
+  "equivalent_concepts": {
+    "tp": 16,
+    "fp": 13,
+    "fn": 14,
+    "precision": 0.5517241379310345,
+    "recall": 0.5333333333333333,
+    "f1": 0.5423728813559322
+  },
+  "equivalent_attributes": {
+    "tp": 10,
+    "fp": 15,
+    "fn": 14,
+    "precision": 0.4,
+    "recall": 0.4166666666666667,
+    "f1": 0.4081632653061225
+  },
+  "concept_false_negatives_by_manual_reason": {
+    "variantes_ja_cobertas": {
+      "count": 3,
+      "spans": [
+        "pilotov-escada/1/0/44",
+        "pilotov-escada/3/0/56",
+        "pilotov-escada/5/50/78"
+      ]
+    },
+    "outras_variantes_identificadas_na_inspecao": {
+      "count": 5,
+      "spans": [
+        "pilotov-madrugada/3/0/31",
+        "pilotov-madrugada/5/0/35",
+        "pilotov-madrugada/7/0/43",
+        "pilotov-gosto/2/0/57",
+        "pilotov-gosto/4/0/47"
+      ]
+    },
+    "conceito_generico": {
+      "count": 3,
+      "spans": [
+        "pilotov-gotas/3/0/32",
+        "pilotov-gotas/5/29/42",
+        "pilotov-roupa/4/22/41"
+      ]
+    },
+    "conceito_distinto": {
+      "count": 4,
+      "spans": [
+        "pilotov-frio/4/38/58",
+        "pilotov-madrugada/1/0/57",
+        "pilotov-roupa/2/0/27",
+        "pilotov-roupa/8/0/35"
+      ]
+    },
+    "categoria_incorreta": {
+      "count": 1,
+      "spans": [
+        "pilotov-roupa/6/0/30"
+      ]
+    },
+    "extracao_vazia": {
+      "count": 1,
+      "spans": [
+        "pilotov-gotas/1/0/23"
+      ]
+    }
+  },
+  "attributes_diagnostics": {
+    "labels_only_ignoring_concept": {
+      "tp": 19,
+      "fp": 6,
+      "fn": 5,
+      "precision": 0.76,
+      "recall": 0.7916666666666666,
+      "f1": 0.7755102040816326
+    },
+    "identical_label_on_different_concept_count": 9,
+    "identical_label_on_different_concept_spans": [
+      "pilotov-frio/4/38/58",
+      "pilotov-gotas/3/0/32",
+      "pilotov-gotas/5/29/42",
+      "pilotov-madrugada/1/0/57",
+      "pilotov-madrugada/7/0/43",
+      "pilotov-roupa/4/22/41",
+      "pilotov-roupa/8/0/35",
+      "pilotov-gosto/2/0/57",
+      "pilotov-gosto/4/0/47"
+    ],
+    "label_replacements": [
+      {
+        "expected": "impact check",
+        "predicted": "ana factors check",
+        "count": 1
+      },
+      {
+        "expected": "duration check",
+        "predicted": "when check",
+        "count": 1
+      },
+      {
+        "expected": "since when check",
+        "predicted": "when check",
+        "count": 1
+      },
+      {
+        "expected": "characteristics check",
+        "predicted": "ana factors check",
+        "count": 1
+      },
+      {
+        "expected": "progression check",
+        "predicted": "ana factors check",
+        "count": 1
+      }
+    ],
+    "extra_labels_without_expected_label": {
+      "ana factors check": 1
+    },
+    "attribute_error_counts": {
+      "attribute_fn_concept_diff": 13,
+      "attribute_fp_concept_diff": 13,
+      "attribute_fn_same_concept": 1,
+      "attribute_fp_same_concept": 2
+    }
+  },
+  "context_diagnostics": {
+    "labelled_contextual": 7,
+    "exact_contextual": 2,
+    "changed_prompt_spans": [
+      "pilotov-bicicleta/7/22/66",
+      "pilotov-gotas/5/29/42",
+      "pilotov-escada/5/50/78",
+      "pilotov-gosto/6/24/47"
+    ],
+    "changed_prediction_spans": [
+      "pilotov-bicicleta/7/22/66"
+    ],
+    "reference_in_same_turn_without_prompt_change": [
+      "pilotov-frio/4/38/58",
+      "pilotov-roupa/4/22/41"
+    ],
+    "exact_cmas_without_same_turn": {
+      "concept": {
+        "tp": 12,
+        "fp": 17,
+        "fn": 18,
+        "precision": 0.41379310344827586,
+        "recall": 0.4,
+        "f1": 0.4067796610169491
+      },
+      "attribute": {
+        "tp": 9,
+        "fp": 16,
+        "fn": 15,
+        "precision": 0.36,
+        "recall": 0.375,
+        "f1": 0.3673469387755102
+      },
+      "exact_questions": 12
+    }
+  }
+}

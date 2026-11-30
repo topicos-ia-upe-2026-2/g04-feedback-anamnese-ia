@@ -1,0 +1,21 @@
+{
+  "partition": "validation",
+  "seed": 42,
+  "validation_turns_scored": 180,
+  "errors_sampled": 50,
+  "exact_match_mismatches": {
+    "attributes": 12,
+    "slot_or_value": 32,
+    "spurious_inquiry": 6
+  },
+  "triage_provenance": "triagem assistida por IA; revisão humana pendente",
+  "primary_triage_causes": {
+    "ambiguidade_referencia": 12,
+    "normalizacao": 14,
+    "falsa_atribuicao": 1,
+    "atributo": 8,
+    "contexto": 5,
+    "multiplo": 6,
+    "conceito": 4
+  }
+}

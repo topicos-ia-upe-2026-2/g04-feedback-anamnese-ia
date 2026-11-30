@@ -1,0 +1,676 @@
+{
+  "protocol": {
+    "config_sha256": "f59d98b835ec860523a500a81747d61a3ac52b8d5c1070c3ac1a8d9cbf272bdf",
+    "aliases_sha256": "41ae3b66162365cba81945783280c750be4816b7637b8377339636c267b9fa8a",
+    "model_id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "source_sha256": {
+      "pilot_pt.py": "09796307dd60b603acbfd9f33b79f77bb3f536f94d678c6215d134ad5a0dcc10",
+      "anamnese.py": "5b70fc8aed7cd8816bed49a320919bc6b95466688b15bc373d547dad17737778",
+      "segments.py": "9a8ea681b24de46ee5bc0529444c48f476c16335c3d52283c429da17ceebcab9",
+      "segment_type.py": "60558af6ffb662f637c0fba57cbd7e22a2597798a903f7e148a373b345235f59",
+      "turn_type.py": "bd3bb02c4c72e76ffb54abc57c0b796c9c8a480eaa35a0372576e8d82ed9e3b9",
+      "model.py": "27695a87c96661baa395e2bff9cd0db509388da8031f3aa51c420aa50bbbca8d",
+      "evaluate.py": "62ae21648a4244fab0dea0ef223a9ee58753fa2620b86eec9e0f2c37d1dca7f0",
+      "experiment_pt.py": "975d5600ad67748fb8b9ad3a708c76fb7b9191b552c8fa698189847ac640bacd",
+      "prepare_pt.py": "3be0bc3861dd15a559c9304b6bca69e066dc42b59d548a922b8d2c081a27f07a",
+      "prepare_paired.py": "6b00baa80ef2c7f4a7b1174152cbfc3c5a70cb9c8e42677ed4b0d33c594e3f95"
+    },
+    "critical_sha256": "90e1fdb002db0d554ed5a5822816e798dfa98fa4d9e511aca64d780bed850fd1"
+  },
+  "validation_sha256": "f51239300a69cf3f16fe4d7d63a3009e858cb54c314564f014373c9e4afec2ea",
+  "dialogues": 8,
+  "gold_questions": 32,
+  "critical": {
+    "current": {
+      "type": {
+        "total": 12,
+        "passed": 12,
+        "failures": []
+      },
+      "runtime": {
+        "total": 7,
+        "passed": 7,
+        "checks": {
+          "meaning_and_line_wrap": true,
+          "quoted_question": true,
+          "original_evidence": true,
+          "unknown_speaker": true,
+          "interrupted_and_invalid": true,
+          "evidence_without_omission": true,
+          "invalid_input_location": true
+        }
+      },
+      "passed": 19,
+      "total": 19
+    },
+    "expanded": {
+      "type": {
+        "total": 12,
+        "passed": 12,
+        "failures": []
+      },
+      "runtime": {
+        "total": 7,
+        "passed": 7,
+        "checks": {
+          "meaning_and_line_wrap": true,
+          "quoted_question": true,
+          "original_evidence": true,
+          "unknown_speaker": true,
+          "interrupted_and_invalid": true,
+          "evidence_without_omission": true,
+          "invalid_input_location": true
+        }
+      },
+      "passed": 19,
+      "total": 19
+    }
+  },
+  "type_models": {
+    "current": "0becb906ec7d514131befe6cc684a6a75501cccd9edb666ea409cfa5b7ec735f",
+    "expanded": "6577e4ae225e9fe0f41f8b486b957174b20adc925a88f52f9ea8616c2d7bfc4f"
+  },
+  "selection": {},
+  "reports": {
+    "current": {
+      "gold_spans": 83,
+      "coverage": 0.9036144578313253,
+      "macro_f1": 0.7799242424242424,
+      "per_type": {
+        "pergunta": {
+          "tp": 33,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "resposta": {
+          "tp": 32,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9696969696969697,
+          "recall": 0.9696969696969697,
+          "f1": 0.9696969696969697
+        },
+        "relato_espontaneo": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25
+        },
+        "outra_fala": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8181818181818182,
+          "f1": 0.9
+        }
+      },
+      "gate": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "slices": {
+        "mixed": {
+          "gold_spans": 28,
+          "coverage": 0.8571428571428571,
+          "macro_f1": 0.7951754385964913,
+          "per_type": {
+            "pergunta": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334
+            },
+            "relato_espontaneo": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1": 0.4
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9473684210526316
+            }
+          },
+          "gate": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "indirect": {
+          "gold_spans": 6,
+          "coverage": 1.0,
+          "macro_f1": 0.25,
+          "per_type": {
+            "pergunta": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "gate": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "contextual": {
+          "gold_spans": 7,
+          "coverage": 1.0,
+          "macro_f1": 0.25,
+          "per_type": {
+            "pergunta": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "gate": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "same_turn": {
+          "gold_spans": 6,
+          "coverage": 1.0,
+          "macro_f1": 0.25,
+          "per_type": {
+            "pergunta": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "gate": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "noise": {
+          "gold_spans": 1,
+          "coverage": 1.0,
+          "macro_f1": 0.25,
+          "per_type": {
+            "pergunta": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "resposta": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "gate": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "error_reasons": {
+        "baixa_confianca_tipo": 7,
+        "fala_inaudivel": 1
+      },
+      "seconds_per_dialogue": {
+        "pilotov-frio": 0.0006798749964218587,
+        "pilotov-ouvido": 0.0007086249970598146,
+        "pilotov-bicicleta": 0.0006652499869232997,
+        "pilotov-gotas": 0.0006985830113990232,
+        "pilotov-madrugada": 0.0006451250083046034,
+        "pilotov-roupa": 0.0006357910024235025,
+        "pilotov-escada": 0.0006651250005234033,
+        "pilotov-gosto": 0.0007066660036798567
+      },
+      "mean_seconds_per_dialogue": 0.0006756300008419203
+    },
+    "expanded": {
+      "gold_spans": 83,
+      "coverage": 0.9156626506024096,
+      "macro_f1": 0.8285353535353536,
+      "per_type": {
+        "pergunta": {
+          "tp": 33,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "resposta": {
+          "tp": 32,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9696969696969697,
+          "recall": 0.9696969696969697,
+          "f1": 0.9696969696969697
+        },
+        "relato_espontaneo": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.6666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.4444444444444444
+        },
+        "outra_fala": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8181818181818182,
+          "f1": 0.9
+        }
+      },
+      "gate": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "slices": {
+        "mixed": {
+          "gold_spans": 28,
+          "coverage": 0.8928571428571429,
+          "macro_f1": 0.861842105263158,
+          "per_type": {
+            "pergunta": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334
+            },
+            "relato_espontaneo": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9473684210526316
+            }
+          },
+          "gate": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "indirect": {
+          "gold_spans": 6,
+          "coverage": 1.0,
+          "macro_f1": 0.25,
+          "per_type": {
+            "pergunta": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "gate": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "contextual": {
+          "gold_spans": 7,
+          "coverage": 1.0,
+          "macro_f1": 0.25,
+          "per_type": {
+            "pergunta": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "gate": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "same_turn": {
+          "gold_spans": 6,
+          "coverage": 1.0,
+          "macro_f1": 0.25,
+          "per_type": {
+            "pergunta": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "gate": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "noise": {
+          "gold_spans": 1,
+          "coverage": 1.0,
+          "macro_f1": 0.25,
+          "per_type": {
+            "pergunta": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "resposta": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "gate": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "error_reasons": {
+        "baixa_confianca_tipo": 6,
+        "fala_inaudivel": 1
+      },
+      "seconds_per_dialogue": {
+        "pilotov-frio": 0.0007705419993726537,
+        "pilotov-ouvido": 0.0007565419946331531,
+        "pilotov-bicicleta": 0.000674166003591381,
+        "pilotov-gotas": 0.0007152500038500875,
+        "pilotov-madrugada": 0.0007650409970665351,
+        "pilotov-roupa": 0.0006809999904362485,
+        "pilotov-escada": 0.0006549999961862341,
+        "pilotov-gosto": 0.0007219999970402569
+      },
+      "mean_seconds_per_dialogue": 0.0007174426227720687
+    }
+  }
+}

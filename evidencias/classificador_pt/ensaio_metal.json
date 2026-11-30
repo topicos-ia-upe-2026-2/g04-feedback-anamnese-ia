@@ -1,0 +1,39 @@
+{
+  "scope": "ensaio de integração do trabalhador LoRA e demonstração com o LoRA-04",
+  "training_data": "quatro falas do treino simulado em português",
+  "validation_data": "duas falas da validação simulada em português",
+  "training": {
+    "created_utc": "2026-11-27T19:33:50.111845+00:00",
+    "variant": "natural_en",
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "model_config_sha256": "574349e5a343236546fda55e4744a76e181f534182d7dc60ff1bad7e7a502849",
+    "template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "recipe_sha256": "5b8927f4b3ab4e9a52f41f9abbcb8e190a3a8405e3780aa88a564fcea9afb59a",
+    "mlx_lm_version": "0.32.2",
+    "data_sha256": "ac1a7640b0940fe890d47f24d35dd7baa94047429f40759d7c005e3921ae2f5a",
+    "data_manifest_sha256": "5326e39fe7e3290224c2c3f13c834e3b405d78e8c149027662af8dc1fb22da2f",
+    "validation_sha256": "8d82f351a09919d1ef69246b4c806422bb3bc46db8b36aa42f486bd218fcd0c0",
+    "source_rows_ids_sha256": "7ab976cb4678131bf5d02991305a2e2d8fd472745df9f256a7c1398932024eab",
+    "wall_seconds": 86.43830341700232,
+    "exit_code": 0,
+    "iterations_completed": 4,
+    "examples_seen": 4,
+    "example_coverage": "um passe sem reposição com lote unitário no mlx-lm",
+    "trained_tokens": 103,
+    "log_sha256": "f7813a8b750c55999505b374940fce16023142f4c8a34598fd96bce2b1173aa3"
+  },
+  "checkpoints": [
+    "0000002_adapters.safetensors",
+    "0000004_adapters.safetensors"
+  ],
+  "demonstration": {
+    "turns": 9,
+    "turns_with_cmas": 3,
+    "mixed_turn": {
+      "id": "6",
+      "expected_type": "pergunta",
+      "predicted_type": "resposta"
+    }
+  }
+}

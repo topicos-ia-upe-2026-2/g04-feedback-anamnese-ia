@@ -1,0 +1,11 @@
+{
+  "reviewer_id": "codex",
+  "reviewed": true,
+  "aliases_sha256": "41ae3b66162365cba81945783280c750be4816b7637b8377339636c267b9fa8a",
+  "method": "Conferência das grafias e equivalências idiomáticas por categoria antes de consultar previsões do teste.",
+  "decisions": [
+    "Remover nasal obstruction porque pode representar causas de obstrução além da congestão.",
+    "Manter códigos separados para categorias distintas, inclusive para prurido.",
+    "Excluir hiperônimos, termos de diagnóstico inferido e conceitos sem equivalência específica."
+  ]
+}

@@ -1,0 +1,1392 @@
+{
+  "manifest": {
+    "model_id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "adapter": "src/artifacts/lora04/melhor",
+    "adapter_weights_sha256": "3ff4981e945af18080bd4e2373192201348249267f9fa091314608d49844a38d",
+    "adapter_config_sha256": "d4052f8ec435d71e915a2c00462a98e0880ef3d4a81c9bf32757c0cc96d51dcd",
+    "source_sha256": {
+      "classification_test": "f0efc4f60dc51c795917e9cf763180d000f327fded51b860a1701a9eda779c7e",
+      "segment_annotations": "196f4fb033d520f6be2bf9698af4eb9c13a2c76277fd222f7a9b68ea06d060bf",
+      "contrast_cases": "f521dbcd6aab00d793cde7df1d1e71da86df4e5ada8d1ae1bebfbdbf56501673",
+      "experiment_cases": "9182770060642c7c5d1ad166e2d4a57b4b7d6a07c2d35707157b70af53657362",
+      "implementation": {
+        "model.py": "27695a87c96661baa395e2bff9cd0db509388da8031f3aa51c420aa50bbbca8d",
+        "anamnese.py": "139077b0833696be3fc42c6cc3992fb5754b7dee16ed19f72e98f5eb05843005",
+        "segments.py": "381964aefa3ecf3cc0a62f5275bdc2ec7a9e78898be3f8ce3dc62d57206cc837",
+        "evaluate.py": "62ae21648a4244fab0dea0ef223a9ee58753fa2620b86eec9e0f2c37d1dca7f0",
+        "experiment.py": "0e8162983a9afd49439e3b26e50e66c35ebc80e987e18d281200466da257901e"
+      }
+    },
+    "gold_provenance": "simulado em português; anotado antes da inferência; referência provisória",
+    "settings": {
+      "max_tokens": 192,
+      "temperature": 0,
+      "seed": 42,
+      "parser": "strict CMAS"
+    },
+    "unit": "uma pergunta alvo por fala; limites de referência conhecidos",
+    "sample": {
+      "dialogos_novos": 36,
+      "contrastes": 24
+    },
+    "conditions": {
+      "fala_inteira": "fala inteira do estudante e as duas falas anteriores",
+      "trecho_mesmo_contexto": "só o trecho da pergunta com as mesmas duas falas anteriores",
+      "trecho_contexto_por_trecho": "só o trecho da pergunta com os dois trechos anteriores, incluindo os da própria fala"
+    }
+  },
+  "manifest_sha256": "cbf101731d66d31d337b2d76389036ac114bfeaab1053a43a7e8fb0fbfb8382d",
+  "predictions_sha256": "88a0c2e4749f2052d576fac1eba2d777a2019f173335f3d553c1f078c4806778",
+  "unique_generations": 111,
+  "matching": "micro-F1 por correspondência exata (categoria, conceito, atributo); aliases não expandidos",
+  "reports": {
+    "todas": {
+      "cases": 60,
+      "results": {
+        "fala_inteira": {
+          "n": 60,
+          "act_micro": {
+            "tp": 17,
+            "fp": 40,
+            "fn": 37,
+            "precision": 0.2982456140350877,
+            "recall": 0.3148148148148148,
+            "f1": 0.3063063063063063
+          },
+          "slot_value_micro": {
+            "tp": 24,
+            "fp": 33,
+            "fn": 30,
+            "precision": 0.42105263157894735,
+            "recall": 0.4444444444444444,
+            "f1": 0.43243243243243246
+          },
+          "attribute_micro": {
+            "tp": 15,
+            "fp": 31,
+            "fn": 35,
+            "precision": 0.32608695652173914,
+            "recall": 0.3,
+            "f1": 0.31250000000000006
+          },
+          "json_schema_valid_rate": 0.9833333333333333,
+          "invalid_outputs": 1,
+          "slot_only_micro": {
+            "tp": 51,
+            "fp": 6,
+            "fn": 3,
+            "precision": 0.8947368421052632,
+            "recall": 0.9444444444444444,
+            "f1": 0.918918918918919
+          },
+          "attribute_type_only_micro": {
+            "tp": 32,
+            "fp": 14,
+            "fn": 18,
+            "precision": 0.6956521739130435,
+            "recall": 0.64,
+            "f1": 0.6666666666666666
+          },
+          "exact_count": 18,
+          "exact_accuracy": 0.3,
+          "empty_output_count": 2,
+          "errors": {
+            "esquema_cmas_invalido": 1
+          }
+        },
+        "trecho_mesmo_contexto": {
+          "n": 60,
+          "act_micro": {
+            "tp": 24,
+            "fp": 33,
+            "fn": 30,
+            "precision": 0.42105263157894735,
+            "recall": 0.4444444444444444,
+            "f1": 0.43243243243243246
+          },
+          "slot_value_micro": {
+            "tp": 30,
+            "fp": 27,
+            "fn": 24,
+            "precision": 0.5263157894736842,
+            "recall": 0.5555555555555556,
+            "f1": 0.5405405405405405
+          },
+          "attribute_micro": {
+            "tp": 22,
+            "fp": 26,
+            "fn": 28,
+            "precision": 0.4583333333333333,
+            "recall": 0.44,
+            "f1": 0.4489795918367347
+          },
+          "json_schema_valid_rate": 0.9833333333333333,
+          "invalid_outputs": 1,
+          "slot_only_micro": {
+            "tp": 51,
+            "fp": 6,
+            "fn": 3,
+            "precision": 0.8947368421052632,
+            "recall": 0.9444444444444444,
+            "f1": 0.918918918918919
+          },
+          "attribute_type_only_micro": {
+            "tp": 37,
+            "fp": 11,
+            "fn": 13,
+            "precision": 0.7708333333333334,
+            "recall": 0.74,
+            "f1": 0.7551020408163266
+          },
+          "exact_count": 25,
+          "exact_accuracy": 0.4166666666666667,
+          "empty_output_count": 2,
+          "errors": {
+            "esquema_cmas_invalido": 1
+          }
+        },
+        "trecho_contexto_por_trecho": {
+          "n": 60,
+          "act_micro": {
+            "tp": 24,
+            "fp": 32,
+            "fn": 30,
+            "precision": 0.42857142857142855,
+            "recall": 0.4444444444444444,
+            "f1": 0.43636363636363634
+          },
+          "slot_value_micro": {
+            "tp": 29,
+            "fp": 27,
+            "fn": 25,
+            "precision": 0.5178571428571429,
+            "recall": 0.5370370370370371,
+            "f1": 0.5272727272727272
+          },
+          "attribute_micro": {
+            "tp": 22,
+            "fp": 25,
+            "fn": 28,
+            "precision": 0.46808510638297873,
+            "recall": 0.44,
+            "f1": 0.4536082474226804
+          },
+          "json_schema_valid_rate": 0.9833333333333333,
+          "invalid_outputs": 1,
+          "slot_only_micro": {
+            "tp": 50,
+            "fp": 6,
+            "fn": 4,
+            "precision": 0.8928571428571429,
+            "recall": 0.9259259259259259,
+            "f1": 0.9090909090909091
+          },
+          "attribute_type_only_micro": {
+            "tp": 37,
+            "fp": 10,
+            "fn": 13,
+            "precision": 0.7872340425531915,
+            "recall": 0.74,
+            "f1": 0.7628865979381443
+          },
+          "exact_count": 25,
+          "exact_accuracy": 0.4166666666666667,
+          "empty_output_count": 3,
+          "errors": {
+            "esquema_cmas_invalido": 1
+          }
+        }
+      },
+      "paired_exact": {
+        "trecho_mesmo_contexto": {
+          "exact_only_new": 7,
+          "exact_only_full": 0,
+          "same_exactness": 53
+        },
+        "trecho_contexto_por_trecho": {
+          "exact_only_new": 9,
+          "exact_only_full": 2,
+          "same_exactness": 49
+        }
+      },
+      "gold_acts": 54,
+      "gold_attributes": 50
+    },
+    "dialogos_novos": {
+      "cases": 36,
+      "results": {
+        "fala_inteira": {
+          "n": 36,
+          "act_micro": {
+            "tp": 8,
+            "fp": 25,
+            "fn": 22,
+            "precision": 0.24242424242424243,
+            "recall": 0.26666666666666666,
+            "f1": 0.253968253968254
+          },
+          "slot_value_micro": {
+            "tp": 14,
+            "fp": 19,
+            "fn": 16,
+            "precision": 0.42424242424242425,
+            "recall": 0.4666666666666667,
+            "f1": 0.4444444444444445
+          },
+          "attribute_micro": {
+            "tp": 6,
+            "fp": 18,
+            "fn": 20,
+            "precision": 0.25,
+            "recall": 0.23076923076923078,
+            "f1": 0.24000000000000002
+          },
+          "json_schema_valid_rate": 0.9722222222222222,
+          "invalid_outputs": 1,
+          "slot_only_micro": {
+            "tp": 27,
+            "fp": 6,
+            "fn": 3,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "f1": 0.8571428571428572
+          },
+          "attribute_type_only_micro": {
+            "tp": 13,
+            "fp": 11,
+            "fn": 13,
+            "precision": 0.5416666666666666,
+            "recall": 0.5,
+            "f1": 0.52
+          },
+          "exact_count": 9,
+          "exact_accuracy": 0.25,
+          "empty_output_count": 2,
+          "errors": {
+            "esquema_cmas_invalido": 1
+          }
+        },
+        "trecho_mesmo_contexto": {
+          "n": 36,
+          "act_micro": {
+            "tp": 8,
+            "fp": 25,
+            "fn": 22,
+            "precision": 0.24242424242424243,
+            "recall": 0.26666666666666666,
+            "f1": 0.253968253968254
+          },
+          "slot_value_micro": {
+            "tp": 14,
+            "fp": 19,
+            "fn": 16,
+            "precision": 0.42424242424242425,
+            "recall": 0.4666666666666667,
+            "f1": 0.4444444444444445
+          },
+          "attribute_micro": {
+            "tp": 6,
+            "fp": 18,
+            "fn": 20,
+            "precision": 0.25,
+            "recall": 0.23076923076923078,
+            "f1": 0.24000000000000002
+          },
+          "json_schema_valid_rate": 0.9722222222222222,
+          "invalid_outputs": 1,
+          "slot_only_micro": {
+            "tp": 27,
+            "fp": 6,
+            "fn": 3,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "f1": 0.8571428571428572
+          },
+          "attribute_type_only_micro": {
+            "tp": 13,
+            "fp": 11,
+            "fn": 13,
+            "precision": 0.5416666666666666,
+            "recall": 0.5,
+            "f1": 0.52
+          },
+          "exact_count": 9,
+          "exact_accuracy": 0.25,
+          "empty_output_count": 2,
+          "errors": {
+            "esquema_cmas_invalido": 1
+          }
+        },
+        "trecho_contexto_por_trecho": {
+          "n": 36,
+          "act_micro": {
+            "tp": 8,
+            "fp": 25,
+            "fn": 22,
+            "precision": 0.24242424242424243,
+            "recall": 0.26666666666666666,
+            "f1": 0.253968253968254
+          },
+          "slot_value_micro": {
+            "tp": 13,
+            "fp": 20,
+            "fn": 17,
+            "precision": 0.3939393939393939,
+            "recall": 0.43333333333333335,
+            "f1": 0.4126984126984127
+          },
+          "attribute_micro": {
+            "tp": 6,
+            "fp": 18,
+            "fn": 20,
+            "precision": 0.25,
+            "recall": 0.23076923076923078,
+            "f1": 0.24000000000000002
+          },
+          "json_schema_valid_rate": 0.9722222222222222,
+          "invalid_outputs": 1,
+          "slot_only_micro": {
+            "tp": 27,
+            "fp": 6,
+            "fn": 3,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "f1": 0.8571428571428572
+          },
+          "attribute_type_only_micro": {
+            "tp": 14,
+            "fp": 10,
+            "fn": 12,
+            "precision": 0.5833333333333334,
+            "recall": 0.5384615384615384,
+            "f1": 0.5599999999999999
+          },
+          "exact_count": 9,
+          "exact_accuracy": 0.25,
+          "empty_output_count": 2,
+          "errors": {
+            "esquema_cmas_invalido": 1
+          }
+        }
+      },
+      "paired_exact": {
+        "trecho_mesmo_contexto": {
+          "exact_only_new": 0,
+          "exact_only_full": 0,
+          "same_exactness": 36
+        },
+        "trecho_contexto_por_trecho": {
+          "exact_only_new": 0,
+          "exact_only_full": 0,
+          "same_exactness": 36
+        }
+      },
+      "gold_acts": 30,
+      "gold_attributes": 26
+    },
+    "contrastes": {
+      "cases": 24,
+      "results": {
+        "fala_inteira": {
+          "n": 24,
+          "act_micro": {
+            "tp": 9,
+            "fp": 15,
+            "fn": 15,
+            "precision": 0.375,
+            "recall": 0.375,
+            "f1": 0.375
+          },
+          "slot_value_micro": {
+            "tp": 10,
+            "fp": 14,
+            "fn": 14,
+            "precision": 0.4166666666666667,
+            "recall": 0.4166666666666667,
+            "f1": 0.4166666666666667
+          },
+          "attribute_micro": {
+            "tp": 9,
+            "fp": 13,
+            "fn": 15,
+            "precision": 0.4090909090909091,
+            "recall": 0.375,
+            "f1": 0.3913043478260869
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attribute_type_only_micro": {
+            "tp": 19,
+            "fp": 3,
+            "fn": 5,
+            "precision": 0.8636363636363636,
+            "recall": 0.7916666666666666,
+            "f1": 0.8260869565217391
+          },
+          "exact_count": 9,
+          "exact_accuracy": 0.375,
+          "empty_output_count": 0,
+          "errors": {}
+        },
+        "trecho_mesmo_contexto": {
+          "n": 24,
+          "act_micro": {
+            "tp": 16,
+            "fp": 8,
+            "fn": 8,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "slot_value_micro": {
+            "tp": 16,
+            "fp": 8,
+            "fn": 8,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "attribute_micro": {
+            "tp": 16,
+            "fp": 8,
+            "fn": 8,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attribute_type_only_micro": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "exact_count": 16,
+          "exact_accuracy": 0.6666666666666666,
+          "empty_output_count": 0,
+          "errors": {}
+        },
+        "trecho_contexto_por_trecho": {
+          "n": 24,
+          "act_micro": {
+            "tp": 16,
+            "fp": 7,
+            "fn": 8,
+            "precision": 0.6956521739130435,
+            "recall": 0.6666666666666666,
+            "f1": 0.6808510638297872
+          },
+          "slot_value_micro": {
+            "tp": 16,
+            "fp": 7,
+            "fn": 8,
+            "precision": 0.6956521739130435,
+            "recall": 0.6666666666666666,
+            "f1": 0.6808510638297872
+          },
+          "attribute_micro": {
+            "tp": 16,
+            "fp": 7,
+            "fn": 8,
+            "precision": 0.6956521739130435,
+            "recall": 0.6666666666666666,
+            "f1": 0.6808510638297872
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9583333333333334,
+            "f1": 0.9787234042553191
+          },
+          "attribute_type_only_micro": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9583333333333334,
+            "f1": 0.9787234042553191
+          },
+          "exact_count": 16,
+          "exact_accuracy": 0.6666666666666666,
+          "empty_output_count": 1,
+          "errors": {}
+        }
+      },
+      "paired_exact": {
+        "trecho_mesmo_contexto": {
+          "exact_only_new": 7,
+          "exact_only_full": 0,
+          "same_exactness": 17
+        },
+        "trecho_contexto_por_trecho": {
+          "exact_only_new": 9,
+          "exact_only_full": 2,
+          "same_exactness": 13
+        }
+      },
+      "gold_acts": 24,
+      "gold_attributes": 24
+    },
+    "falas_mistas": {
+      "cases": 20,
+      "results": {
+        "fala_inteira": {
+          "n": 20,
+          "act_micro": {
+            "tp": 5,
+            "fp": 15,
+            "fn": 15,
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1": 0.25
+          },
+          "slot_value_micro": {
+            "tp": 6,
+            "fp": 14,
+            "fn": 14,
+            "precision": 0.3,
+            "recall": 0.3,
+            "f1": 0.3
+          },
+          "attribute_micro": {
+            "tp": 5,
+            "fp": 13,
+            "fn": 14,
+            "precision": 0.2777777777777778,
+            "recall": 0.2631578947368421,
+            "f1": 0.27027027027027023
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 19,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.95,
+            "recall": 0.95,
+            "f1": 0.9500000000000001
+          },
+          "attribute_type_only_micro": {
+            "tp": 14,
+            "fp": 4,
+            "fn": 5,
+            "precision": 0.7777777777777778,
+            "recall": 0.7368421052631579,
+            "f1": 0.7567567567567567
+          },
+          "exact_count": 5,
+          "exact_accuracy": 0.25,
+          "empty_output_count": 0,
+          "errors": {}
+        },
+        "trecho_mesmo_contexto": {
+          "n": 20,
+          "act_micro": {
+            "tp": 12,
+            "fp": 8,
+            "fn": 8,
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1": 0.6
+          },
+          "slot_value_micro": {
+            "tp": 12,
+            "fp": 8,
+            "fn": 8,
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1": 0.6
+          },
+          "attribute_micro": {
+            "tp": 12,
+            "fp": 8,
+            "fn": 7,
+            "precision": 0.6,
+            "recall": 0.631578947368421,
+            "f1": 0.6153846153846154
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 19,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.95,
+            "recall": 0.95,
+            "f1": 0.9500000000000001
+          },
+          "attribute_type_only_micro": {
+            "tp": 19,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.95,
+            "recall": 1.0,
+            "f1": 0.9743589743589743
+          },
+          "exact_count": 12,
+          "exact_accuracy": 0.6,
+          "empty_output_count": 0,
+          "errors": {}
+        },
+        "trecho_contexto_por_trecho": {
+          "n": 20,
+          "act_micro": {
+            "tp": 12,
+            "fp": 7,
+            "fn": 8,
+            "precision": 0.631578947368421,
+            "recall": 0.6,
+            "f1": 0.6153846153846154
+          },
+          "slot_value_micro": {
+            "tp": 12,
+            "fp": 7,
+            "fn": 8,
+            "precision": 0.631578947368421,
+            "recall": 0.6,
+            "f1": 0.6153846153846154
+          },
+          "attribute_micro": {
+            "tp": 12,
+            "fp": 7,
+            "fn": 7,
+            "precision": 0.631578947368421,
+            "recall": 0.631578947368421,
+            "f1": 0.631578947368421
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 18,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.9473684210526315,
+            "recall": 0.9,
+            "f1": 0.9230769230769231
+          },
+          "attribute_type_only_micro": {
+            "tp": 18,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.9473684210526315,
+            "recall": 0.9473684210526315,
+            "f1": 0.9473684210526315
+          },
+          "exact_count": 12,
+          "exact_accuracy": 0.6,
+          "empty_output_count": 1,
+          "errors": {}
+        }
+      },
+      "paired_exact": {
+        "trecho_mesmo_contexto": {
+          "exact_only_new": 7,
+          "exact_only_full": 0,
+          "same_exactness": 13
+        },
+        "trecho_contexto_por_trecho": {
+          "exact_only_new": 9,
+          "exact_only_full": 2,
+          "same_exactness": 9
+        }
+      },
+      "gold_acts": 20,
+      "gold_attributes": 19
+    },
+    "perguntas_isoladas": {
+      "cases": 40,
+      "results": {
+        "fala_inteira": {
+          "n": 40,
+          "act_micro": {
+            "tp": 12,
+            "fp": 25,
+            "fn": 22,
+            "precision": 0.32432432432432434,
+            "recall": 0.35294117647058826,
+            "f1": 0.3380281690140845
+          },
+          "slot_value_micro": {
+            "tp": 18,
+            "fp": 19,
+            "fn": 16,
+            "precision": 0.4864864864864865,
+            "recall": 0.5294117647058824,
+            "f1": 0.5070422535211269
+          },
+          "attribute_micro": {
+            "tp": 10,
+            "fp": 18,
+            "fn": 21,
+            "precision": 0.35714285714285715,
+            "recall": 0.3225806451612903,
+            "f1": 0.3389830508474576
+          },
+          "json_schema_valid_rate": 0.975,
+          "invalid_outputs": 1,
+          "slot_only_micro": {
+            "tp": 32,
+            "fp": 5,
+            "fn": 2,
+            "precision": 0.8648648648648649,
+            "recall": 0.9411764705882353,
+            "f1": 0.9014084507042254
+          },
+          "attribute_type_only_micro": {
+            "tp": 18,
+            "fp": 10,
+            "fn": 13,
+            "precision": 0.6428571428571429,
+            "recall": 0.5806451612903226,
+            "f1": 0.6101694915254238
+          },
+          "exact_count": 13,
+          "exact_accuracy": 0.325,
+          "empty_output_count": 2,
+          "errors": {
+            "esquema_cmas_invalido": 1
+          }
+        },
+        "trecho_mesmo_contexto": {
+          "n": 40,
+          "act_micro": {
+            "tp": 12,
+            "fp": 25,
+            "fn": 22,
+            "precision": 0.32432432432432434,
+            "recall": 0.35294117647058826,
+            "f1": 0.3380281690140845
+          },
+          "slot_value_micro": {
+            "tp": 18,
+            "fp": 19,
+            "fn": 16,
+            "precision": 0.4864864864864865,
+            "recall": 0.5294117647058824,
+            "f1": 0.5070422535211269
+          },
+          "attribute_micro": {
+            "tp": 10,
+            "fp": 18,
+            "fn": 21,
+            "precision": 0.35714285714285715,
+            "recall": 0.3225806451612903,
+            "f1": 0.3389830508474576
+          },
+          "json_schema_valid_rate": 0.975,
+          "invalid_outputs": 1,
+          "slot_only_micro": {
+            "tp": 32,
+            "fp": 5,
+            "fn": 2,
+            "precision": 0.8648648648648649,
+            "recall": 0.9411764705882353,
+            "f1": 0.9014084507042254
+          },
+          "attribute_type_only_micro": {
+            "tp": 18,
+            "fp": 10,
+            "fn": 13,
+            "precision": 0.6428571428571429,
+            "recall": 0.5806451612903226,
+            "f1": 0.6101694915254238
+          },
+          "exact_count": 13,
+          "exact_accuracy": 0.325,
+          "empty_output_count": 2,
+          "errors": {
+            "esquema_cmas_invalido": 1
+          }
+        },
+        "trecho_contexto_por_trecho": {
+          "n": 40,
+          "act_micro": {
+            "tp": 12,
+            "fp": 25,
+            "fn": 22,
+            "precision": 0.32432432432432434,
+            "recall": 0.35294117647058826,
+            "f1": 0.3380281690140845
+          },
+          "slot_value_micro": {
+            "tp": 17,
+            "fp": 20,
+            "fn": 17,
+            "precision": 0.4594594594594595,
+            "recall": 0.5,
+            "f1": 0.47887323943661975
+          },
+          "attribute_micro": {
+            "tp": 10,
+            "fp": 18,
+            "fn": 21,
+            "precision": 0.35714285714285715,
+            "recall": 0.3225806451612903,
+            "f1": 0.3389830508474576
+          },
+          "json_schema_valid_rate": 0.975,
+          "invalid_outputs": 1,
+          "slot_only_micro": {
+            "tp": 32,
+            "fp": 5,
+            "fn": 2,
+            "precision": 0.8648648648648649,
+            "recall": 0.9411764705882353,
+            "f1": 0.9014084507042254
+          },
+          "attribute_type_only_micro": {
+            "tp": 19,
+            "fp": 9,
+            "fn": 12,
+            "precision": 0.6785714285714286,
+            "recall": 0.6129032258064516,
+            "f1": 0.6440677966101694
+          },
+          "exact_count": 13,
+          "exact_accuracy": 0.325,
+          "empty_output_count": 2,
+          "errors": {
+            "esquema_cmas_invalido": 1
+          }
+        }
+      },
+      "paired_exact": {
+        "trecho_mesmo_contexto": {
+          "exact_only_new": 0,
+          "exact_only_full": 0,
+          "same_exactness": 40
+        },
+        "trecho_contexto_por_trecho": {
+          "exact_only_new": 0,
+          "exact_only_full": 0,
+          "same_exactness": 40
+        }
+      },
+      "gold_acts": 34,
+      "gold_attributes": 31
+    },
+    "contexto_na_propria_fala": {
+      "cases": 17,
+      "results": {
+        "fala_inteira": {
+          "n": 17,
+          "act_micro": {
+            "tp": 3,
+            "fp": 14,
+            "fn": 14,
+            "precision": 0.17647058823529413,
+            "recall": 0.17647058823529413,
+            "f1": 0.17647058823529413
+          },
+          "slot_value_micro": {
+            "tp": 4,
+            "fp": 13,
+            "fn": 13,
+            "precision": 0.23529411764705882,
+            "recall": 0.23529411764705882,
+            "f1": 0.23529411764705882
+          },
+          "attribute_micro": {
+            "tp": 3,
+            "fp": 12,
+            "fn": 13,
+            "precision": 0.2,
+            "recall": 0.1875,
+            "f1": 0.19354838709677422
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 16,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.9411764705882353,
+            "recall": 0.9411764705882353,
+            "f1": 0.9411764705882353
+          },
+          "attribute_type_only_micro": {
+            "tp": 11,
+            "fp": 4,
+            "fn": 5,
+            "precision": 0.7333333333333333,
+            "recall": 0.6875,
+            "f1": 0.7096774193548386
+          },
+          "exact_count": 3,
+          "exact_accuracy": 0.17647058823529413,
+          "empty_output_count": 0,
+          "errors": {}
+        },
+        "trecho_mesmo_contexto": {
+          "n": 17,
+          "act_micro": {
+            "tp": 10,
+            "fp": 7,
+            "fn": 7,
+            "precision": 0.5882352941176471,
+            "recall": 0.5882352941176471,
+            "f1": 0.5882352941176471
+          },
+          "slot_value_micro": {
+            "tp": 10,
+            "fp": 7,
+            "fn": 7,
+            "precision": 0.5882352941176471,
+            "recall": 0.5882352941176471,
+            "f1": 0.5882352941176471
+          },
+          "attribute_micro": {
+            "tp": 10,
+            "fp": 7,
+            "fn": 6,
+            "precision": 0.5882352941176471,
+            "recall": 0.625,
+            "f1": 0.6060606060606061
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 16,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.9411764705882353,
+            "recall": 0.9411764705882353,
+            "f1": 0.9411764705882353
+          },
+          "attribute_type_only_micro": {
+            "tp": 16,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9411764705882353,
+            "recall": 1.0,
+            "f1": 0.9696969696969697
+          },
+          "exact_count": 10,
+          "exact_accuracy": 0.5882352941176471,
+          "empty_output_count": 0,
+          "errors": {}
+        },
+        "trecho_contexto_por_trecho": {
+          "n": 17,
+          "act_micro": {
+            "tp": 10,
+            "fp": 6,
+            "fn": 7,
+            "precision": 0.625,
+            "recall": 0.5882352941176471,
+            "f1": 0.6060606060606061
+          },
+          "slot_value_micro": {
+            "tp": 10,
+            "fp": 6,
+            "fn": 7,
+            "precision": 0.625,
+            "recall": 0.5882352941176471,
+            "f1": 0.6060606060606061
+          },
+          "attribute_micro": {
+            "tp": 10,
+            "fp": 6,
+            "fn": 6,
+            "precision": 0.625,
+            "recall": 0.625,
+            "f1": 0.625
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 15,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.9375,
+            "recall": 0.8823529411764706,
+            "f1": 0.9090909090909091
+          },
+          "attribute_type_only_micro": {
+            "tp": 15,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.9375,
+            "recall": 0.9375,
+            "f1": 0.9375
+          },
+          "exact_count": 10,
+          "exact_accuracy": 0.5882352941176471,
+          "empty_output_count": 1,
+          "errors": {}
+        }
+      },
+      "paired_exact": {
+        "trecho_mesmo_contexto": {
+          "exact_only_new": 7,
+          "exact_only_full": 0,
+          "same_exactness": 10
+        },
+        "trecho_contexto_por_trecho": {
+          "exact_only_new": 9,
+          "exact_only_full": 2,
+          "same_exactness": 6
+        }
+      },
+      "gold_acts": 17,
+      "gold_attributes": 16
+    },
+    "perguntas_elipticas_controladas": {
+      "cases": 5,
+      "results": {
+        "fala_inteira": {
+          "n": 5,
+          "act_micro": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4000000000000001
+          },
+          "slot_value_micro": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4000000000000001
+          },
+          "attribute_micro": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4000000000000001
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attribute_type_only_micro": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "exact_count": 2,
+          "exact_accuracy": 0.4,
+          "empty_output_count": 0,
+          "errors": {}
+        },
+        "trecho_mesmo_contexto": {
+          "n": 5,
+          "act_micro": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4000000000000001
+          },
+          "slot_value_micro": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4000000000000001
+          },
+          "attribute_micro": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4000000000000001
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attribute_type_only_micro": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "exact_count": 2,
+          "exact_accuracy": 0.4,
+          "empty_output_count": 0,
+          "errors": {}
+        },
+        "trecho_contexto_por_trecho": {
+          "n": 5,
+          "act_micro": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4000000000000001
+          },
+          "slot_value_micro": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4000000000000001
+          },
+          "attribute_micro": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4000000000000001
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attribute_type_only_micro": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "exact_count": 2,
+          "exact_accuracy": 0.4,
+          "empty_output_count": 0,
+          "errors": {}
+        }
+      },
+      "paired_exact": {
+        "trecho_mesmo_contexto": {
+          "exact_only_new": 0,
+          "exact_only_full": 0,
+          "same_exactness": 5
+        },
+        "trecho_contexto_por_trecho": {
+          "exact_only_new": 1,
+          "exact_only_full": 1,
+          "same_exactness": 3
+        }
+      },
+      "gold_acts": 5,
+      "gold_attributes": 5
+    },
+    "referencia_na_propria_fala_controlada": {
+      "cases": 3,
+      "results": {
+        "fala_inteira": {
+          "n": 3,
+          "act_micro": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333
+          },
+          "slot_value_micro": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333
+          },
+          "attribute_micro": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attribute_type_only_micro": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "exact_count": 1,
+          "exact_accuracy": 0.3333333333333333,
+          "empty_output_count": 0,
+          "errors": {}
+        },
+        "trecho_mesmo_contexto": {
+          "n": 3,
+          "act_micro": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333
+          },
+          "slot_value_micro": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333
+          },
+          "attribute_micro": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attribute_type_only_micro": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "exact_count": 1,
+          "exact_accuracy": 0.3333333333333333,
+          "empty_output_count": 0,
+          "errors": {}
+        },
+        "trecho_contexto_por_trecho": {
+          "n": 3,
+          "act_micro": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333
+          },
+          "slot_value_micro": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333
+          },
+          "attribute_micro": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333
+          },
+          "json_schema_valid_rate": 1.0,
+          "invalid_outputs": 0,
+          "slot_only_micro": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "attribute_type_only_micro": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "exact_count": 1,
+          "exact_accuracy": 0.3333333333333333,
+          "empty_output_count": 0,
+          "errors": {}
+        }
+      },
+      "paired_exact": {
+        "trecho_mesmo_contexto": {
+          "exact_only_new": 0,
+          "exact_only_full": 0,
+          "same_exactness": 3
+        },
+        "trecho_contexto_por_trecho": {
+          "exact_only_new": 1,
+          "exact_only_full": 1,
+          "same_exactness": 1
+        }
+      },
+      "gold_acts": 3,
+      "gold_attributes": 3
+    }
+  }
+}

@@ -1,0 +1,3644 @@
+{
+  "protocol": {
+    "config_sha256": "f59d98b835ec860523a500a81747d61a3ac52b8d5c1070c3ac1a8d9cbf272bdf",
+    "aliases_sha256": "41ae3b66162365cba81945783280c750be4816b7637b8377339636c267b9fa8a",
+    "model_id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "source_sha256": {
+      "pilot_pt.py": "689615a0a246165e3feda575a5cc81faa13cd8ec49d793226c426e668fd58d92",
+      "anamnese.py": "5b70fc8aed7cd8816bed49a320919bc6b95466688b15bc373d547dad17737778",
+      "segments.py": "381964aefa3ecf3cc0a62f5275bdc2ec7a9e78898be3f8ce3dc62d57206cc837",
+      "segment_type.py": "60558af6ffb662f637c0fba57cbd7e22a2597798a903f7e148a373b345235f59",
+      "turn_type.py": "bd3bb02c4c72e76ffb54abc57c0b796c9c8a480eaa35a0372576e8d82ed9e3b9",
+      "model.py": "27695a87c96661baa395e2bff9cd0db509388da8031f3aa51c420aa50bbbca8d",
+      "evaluate.py": "62ae21648a4244fab0dea0ef223a9ee58753fa2620b86eec9e0f2c37d1dca7f0"
+    },
+    "critical_sha256": "90e1fdb002db0d554ed5a5822816e798dfa98fa4d9e511aca64d780bed850fd1"
+  },
+  "validation_sha256": "f51239300a69cf3f16fe4d7d63a3009e858cb54c314564f014373c9e4afec2ea",
+  "dialogues": 8,
+  "gold_questions": 32,
+  "critical": {
+    "current": {
+      "type": {
+        "total": 12,
+        "passed": 12,
+        "failures": []
+      },
+      "runtime": {
+        "total": 7,
+        "passed": 7,
+        "checks": {
+          "meaning_and_line_wrap": true,
+          "quoted_question": true,
+          "original_evidence": true,
+          "unknown_speaker": true,
+          "interrupted_and_invalid": true,
+          "evidence_without_omission": true,
+          "invalid_input_location": true
+        }
+      },
+      "passed": 19,
+      "total": 19
+    },
+    "expanded": {
+      "type": {
+        "total": 12,
+        "passed": 12,
+        "failures": []
+      },
+      "runtime": {
+        "total": 7,
+        "passed": 7,
+        "checks": {
+          "meaning_and_line_wrap": true,
+          "quoted_question": true,
+          "original_evidence": true,
+          "unknown_speaker": true,
+          "interrupted_and_invalid": true,
+          "evidence_without_omission": true,
+          "invalid_input_location": true
+        }
+      },
+      "passed": 19,
+      "total": 19
+    }
+  },
+  "type_models": {
+    "current": "0becb906ec7d514131befe6cc684a6a75501cccd9edb666ea409cfa5b7ec735f",
+    "expanded": "6577e4ae225e9fe0f41f8b486b957174b20adc925a88f52f9ea8616c2d7bfc4f"
+  },
+  "selection": {
+    "current": {
+      "weights": "adapters.safetensors",
+      "adapter_hashes": {
+        "adapter_config.json": "d4052f8ec435d71e915a2c00462a98e0880ef3d4a81c9bf32757c0cc96d51dcd",
+        "adapters.safetensors": "3ff4981e945af18080bd4e2373192201348249267f9fa091314608d49844a38d"
+      },
+      "type_model_sha256": "0becb906ec7d514131befe6cc684a6a75501cccd9edb666ea409cfa5b7ec735f",
+      "cmas_context": "dois_trechos"
+    },
+    "expanded_lora04": {
+      "weights": "adapters.safetensors",
+      "adapter_hashes": {
+        "adapter_config.json": "d4052f8ec435d71e915a2c00462a98e0880ef3d4a81c9bf32757c0cc96d51dcd",
+        "adapters.safetensors": "3ff4981e945af18080bd4e2373192201348249267f9fa091314608d49844a38d"
+      },
+      "type_model_sha256": "6577e4ae225e9fe0f41f8b486b957174b20adc925a88f52f9ea8616c2d7bfc4f",
+      "cmas_context": "duas_falas"
+    }
+  },
+  "reports": {
+    "current": {
+      "gold_spans": 83,
+      "coverage": 0.9036144578313253,
+      "macro_f1": 0.7799242424242424,
+      "per_type": {
+        "pergunta": {
+          "tp": 33,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "resposta": {
+          "tp": 32,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9696969696969697,
+          "recall": 0.9696969696969697,
+          "f1": 0.9696969696969697
+        },
+        "relato_espontaneo": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25
+        },
+        "outra_fala": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8181818181818182,
+          "f1": 0.9
+        }
+      },
+      "gate": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cmas": {
+        "attempts": 32,
+        "invalid": 0,
+        "valid_rate": 1.0,
+        "exact": {
+          "n": 32,
+          "act_micro": {
+            "tp": 4,
+            "fp": 26,
+            "fn": 26,
+            "precision": 0.13333333333333333,
+            "recall": 0.13333333333333333,
+            "f1": 0.13333333333333333
+          },
+          "slot_value_micro": {
+            "tp": 7,
+            "fp": 23,
+            "fn": 23,
+            "precision": 0.23333333333333334,
+            "recall": 0.23333333333333334,
+            "f1": 0.23333333333333334
+          },
+          "attribute_micro": {
+            "tp": 4,
+            "fp": 21,
+            "fn": 20,
+            "precision": 0.16,
+            "recall": 0.16666666666666666,
+            "f1": 0.16326530612244897
+          },
+          "per_slot": {
+            "exposure": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "family history": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "habit": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "medication": {
+              "tp": 0,
+              "fp": 4,
+              "fn": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "symptom": {
+              "tp": 7,
+              "fp": 18,
+              "fn": 18,
+              "precision": 0.28,
+              "recall": 0.28,
+              "f1": 0.28
+            }
+          },
+          "macro_slots": [
+            "exposure",
+            "family history",
+            "habit",
+            "medication",
+            "symptom"
+          ],
+          "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+          "slot_value_macro_f1": 0.05600000000000001,
+          "exact_turn_accuracy": 0.1875,
+          "exact_questions": 6,
+          "gold_questions": 32,
+          "exact_question_accuracy": 0.1875
+        },
+        "equivalent": {
+          "n": 32,
+          "act_micro": {
+            "tp": 6,
+            "fp": 24,
+            "fn": 24,
+            "precision": 0.2,
+            "recall": 0.2,
+            "f1": 0.20000000000000004
+          },
+          "slot_value_micro": {
+            "tp": 12,
+            "fp": 18,
+            "fn": 18,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4000000000000001
+          },
+          "attribute_micro": {
+            "tp": 6,
+            "fp": 19,
+            "fn": 18,
+            "precision": 0.24,
+            "recall": 0.25,
+            "f1": 0.24489795918367346
+          },
+          "per_slot": {
+            "exposure": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "family history": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "habit": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "medication": {
+              "tp": 0,
+              "fp": 4,
+              "fn": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "symptom": {
+              "tp": 12,
+              "fp": 13,
+              "fn": 13,
+              "precision": 0.48,
+              "recall": 0.48,
+              "f1": 0.48
+            }
+          },
+          "macro_slots": [
+            "exposure",
+            "family history",
+            "habit",
+            "medication",
+            "symptom"
+          ],
+          "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+          "slot_value_macro_f1": 0.096,
+          "exact_turn_accuracy": 0.25,
+          "exact_questions": 8,
+          "gold_questions": 32,
+          "exact_question_accuracy": 0.25
+        }
+      },
+      "slices": {
+        "mixed": {
+          "gold_spans": 28,
+          "coverage": 0.8571428571428571,
+          "macro_f1": 0.7951754385964913,
+          "per_type": {
+            "pergunta": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334
+            },
+            "relato_espontaneo": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1": 0.4
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9473684210526316
+            }
+          },
+          "gate": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "cmas": {
+            "attempts": 8,
+            "invalid": 0,
+            "valid_rate": 1.0,
+            "exact": {
+              "n": 8,
+              "act_micro": {
+                "tp": 1,
+                "fp": 6,
+                "fn": 6,
+                "precision": 0.14285714285714285,
+                "recall": 0.14285714285714285,
+                "f1": 0.14285714285714285
+              },
+              "slot_value_micro": {
+                "tp": 2,
+                "fp": 5,
+                "fn": 5,
+                "precision": 0.2857142857142857,
+                "recall": 0.2857142857142857,
+                "f1": 0.2857142857142857
+              },
+              "attribute_micro": {
+                "tp": 1,
+                "fp": 6,
+                "fn": 5,
+                "precision": 0.14285714285714285,
+                "recall": 0.16666666666666666,
+                "f1": 0.15384615384615383
+              },
+              "per_slot": {
+                "symptom": {
+                  "tp": 2,
+                  "fp": 5,
+                  "fn": 5,
+                  "precision": 0.2857142857142857,
+                  "recall": 0.2857142857142857,
+                  "f1": 0.2857142857142857
+                }
+              },
+              "macro_slots": [
+                "symptom"
+              ],
+              "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+              "slot_value_macro_f1": 0.2857142857142857,
+              "exact_turn_accuracy": 0.25,
+              "exact_questions": 2,
+              "gold_questions": 8,
+              "exact_question_accuracy": 0.25
+            },
+            "equivalent": {
+              "n": 8,
+              "act_micro": {
+                "tp": 1,
+                "fp": 6,
+                "fn": 6,
+                "precision": 0.14285714285714285,
+                "recall": 0.14285714285714285,
+                "f1": 0.14285714285714285
+              },
+              "slot_value_micro": {
+                "tp": 3,
+                "fp": 4,
+                "fn": 4,
+                "precision": 0.42857142857142855,
+                "recall": 0.42857142857142855,
+                "f1": 0.42857142857142855
+              },
+              "attribute_micro": {
+                "tp": 1,
+                "fp": 6,
+                "fn": 5,
+                "precision": 0.14285714285714285,
+                "recall": 0.16666666666666666,
+                "f1": 0.15384615384615383
+              },
+              "per_slot": {
+                "symptom": {
+                  "tp": 3,
+                  "fp": 4,
+                  "fn": 4,
+                  "precision": 0.42857142857142855,
+                  "recall": 0.42857142857142855,
+                  "f1": 0.42857142857142855
+                }
+              },
+              "macro_slots": [
+                "symptom"
+              ],
+              "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+              "slot_value_macro_f1": 0.42857142857142855,
+              "exact_turn_accuracy": 0.25,
+              "exact_questions": 2,
+              "gold_questions": 8,
+              "exact_question_accuracy": 0.25
+            }
+          }
+        },
+        "indirect": {
+          "gold_spans": 15,
+          "coverage": 1.0,
+          "macro_f1": 0.75,
+          "per_type": {
+            "pergunta": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "gate": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "cmas": {
+            "attempts": 6,
+            "invalid": 0,
+            "valid_rate": 1.0,
+            "exact": {
+              "n": 6,
+              "act_micro": {
+                "tp": 2,
+                "fp": 4,
+                "fn": 4,
+                "precision": 0.3333333333333333,
+                "recall": 0.3333333333333333,
+                "f1": 0.3333333333333333
+              },
+              "slot_value_micro": {
+                "tp": 3,
+                "fp": 3,
+                "fn": 3,
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5
+              },
+              "attribute_micro": {
+                "tp": 2,
+                "fp": 4,
+                "fn": 4,
+                "precision": 0.3333333333333333,
+                "recall": 0.3333333333333333,
+                "f1": 0.3333333333333333
+              },
+              "per_slot": {
+                "symptom": {
+                  "tp": 3,
+                  "fp": 3,
+                  "fn": 3,
+                  "precision": 0.5,
+                  "recall": 0.5,
+                  "f1": 0.5
+                }
+              },
+              "macro_slots": [
+                "symptom"
+              ],
+              "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+              "slot_value_macro_f1": 0.5,
+              "exact_turn_accuracy": 0.3333333333333333,
+              "exact_questions": 2,
+              "gold_questions": 6,
+              "exact_question_accuracy": 0.3333333333333333
+            },
+            "equivalent": {
+              "n": 6,
+              "act_micro": {
+                "tp": 4,
+                "fp": 2,
+                "fn": 2,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666
+              },
+              "slot_value_micro": {
+                "tp": 5,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.8333333333333334,
+                "recall": 0.8333333333333334,
+                "f1": 0.8333333333333334
+              },
+              "attribute_micro": {
+                "tp": 4,
+                "fp": 2,
+                "fn": 2,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666
+              },
+              "per_slot": {
+                "symptom": {
+                  "tp": 5,
+                  "fp": 1,
+                  "fn": 1,
+                  "precision": 0.8333333333333334,
+                  "recall": 0.8333333333333334,
+                  "f1": 0.8333333333333334
+                }
+              },
+              "macro_slots": [
+                "symptom"
+              ],
+              "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+              "slot_value_macro_f1": 0.8333333333333334,
+              "exact_turn_accuracy": 0.6666666666666666,
+              "exact_questions": 4,
+              "gold_questions": 6,
+              "exact_question_accuracy": 0.6666666666666666
+            }
+          }
+        },
+        "contextual": {
+          "gold_spans": 7,
+          "coverage": 1.0,
+          "macro_f1": 0.25,
+          "per_type": {
+            "pergunta": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "gate": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "cmas": {
+            "attempts": 7,
+            "invalid": 0,
+            "valid_rate": 1.0,
+            "exact": {
+              "n": 7,
+              "act_micro": {
+                "tp": 1,
+                "fp": 6,
+                "fn": 6,
+                "precision": 0.14285714285714285,
+                "recall": 0.14285714285714285,
+                "f1": 0.14285714285714285
+              },
+              "slot_value_micro": {
+                "tp": 1,
+                "fp": 6,
+                "fn": 6,
+                "precision": 0.14285714285714285,
+                "recall": 0.14285714285714285,
+                "f1": 0.14285714285714285
+              },
+              "attribute_micro": {
+                "tp": 1,
+                "fp": 6,
+                "fn": 6,
+                "precision": 0.14285714285714285,
+                "recall": 0.14285714285714285,
+                "f1": 0.14285714285714285
+              },
+              "per_slot": {
+                "symptom": {
+                  "tp": 1,
+                  "fp": 6,
+                  "fn": 6,
+                  "precision": 0.14285714285714285,
+                  "recall": 0.14285714285714285,
+                  "f1": 0.14285714285714285
+                }
+              },
+              "macro_slots": [
+                "symptom"
+              ],
+              "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+              "slot_value_macro_f1": 0.14285714285714285,
+              "exact_turn_accuracy": 0.14285714285714285,
+              "exact_questions": 1,
+              "gold_questions": 7,
+              "exact_question_accuracy": 0.14285714285714285
+            },
+            "equivalent": {
+              "n": 7,
+              "act_micro": {
+                "tp": 1,
+                "fp": 6,
+                "fn": 6,
+                "precision": 0.14285714285714285,
+                "recall": 0.14285714285714285,
+                "f1": 0.14285714285714285
+              },
+              "slot_value_micro": {
+                "tp": 2,
+                "fp": 5,
+                "fn": 5,
+                "precision": 0.2857142857142857,
+                "recall": 0.2857142857142857,
+                "f1": 0.2857142857142857
+              },
+              "attribute_micro": {
+                "tp": 1,
+                "fp": 6,
+                "fn": 6,
+                "precision": 0.14285714285714285,
+                "recall": 0.14285714285714285,
+                "f1": 0.14285714285714285
+              },
+              "per_slot": {
+                "symptom": {
+                  "tp": 2,
+                  "fp": 5,
+                  "fn": 5,
+                  "precision": 0.2857142857142857,
+                  "recall": 0.2857142857142857,
+                  "f1": 0.2857142857142857
+                }
+              },
+              "macro_slots": [
+                "symptom"
+              ],
+              "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+              "slot_value_macro_f1": 0.2857142857142857,
+              "exact_turn_accuracy": 0.14285714285714285,
+              "exact_questions": 1,
+              "gold_questions": 7,
+              "exact_question_accuracy": 0.14285714285714285
+            }
+          }
+        },
+        "same_turn": {
+          "gold_spans": 6,
+          "coverage": 1.0,
+          "macro_f1": 0.25,
+          "per_type": {
+            "pergunta": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "gate": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "cmas": {
+            "attempts": 6,
+            "invalid": 0,
+            "valid_rate": 1.0,
+            "exact": {
+              "n": 6,
+              "act_micro": {
+                "tp": 1,
+                "fp": 5,
+                "fn": 5,
+                "precision": 0.16666666666666666,
+                "recall": 0.16666666666666666,
+                "f1": 0.16666666666666666
+              },
+              "slot_value_micro": {
+                "tp": 1,
+                "fp": 5,
+                "fn": 5,
+                "precision": 0.16666666666666666,
+                "recall": 0.16666666666666666,
+                "f1": 0.16666666666666666
+              },
+              "attribute_micro": {
+                "tp": 1,
+                "fp": 5,
+                "fn": 5,
+                "precision": 0.16666666666666666,
+                "recall": 0.16666666666666666,
+                "f1": 0.16666666666666666
+              },
+              "per_slot": {
+                "symptom": {
+                  "tp": 1,
+                  "fp": 5,
+                  "fn": 5,
+                  "precision": 0.16666666666666666,
+                  "recall": 0.16666666666666666,
+                  "f1": 0.16666666666666666
+                }
+              },
+              "macro_slots": [
+                "symptom"
+              ],
+              "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+              "slot_value_macro_f1": 0.16666666666666666,
+              "exact_turn_accuracy": 0.16666666666666666,
+              "exact_questions": 1,
+              "gold_questions": 6,
+              "exact_question_accuracy": 0.16666666666666666
+            },
+            "equivalent": {
+              "n": 6,
+              "act_micro": {
+                "tp": 1,
+                "fp": 5,
+                "fn": 5,
+                "precision": 0.16666666666666666,
+                "recall": 0.16666666666666666,
+                "f1": 0.16666666666666666
+              },
+              "slot_value_micro": {
+                "tp": 2,
+                "fp": 4,
+                "fn": 4,
+                "precision": 0.3333333333333333,
+                "recall": 0.3333333333333333,
+                "f1": 0.3333333333333333
+              },
+              "attribute_micro": {
+                "tp": 1,
+                "fp": 5,
+                "fn": 5,
+                "precision": 0.16666666666666666,
+                "recall": 0.16666666666666666,
+                "f1": 0.16666666666666666
+              },
+              "per_slot": {
+                "symptom": {
+                  "tp": 2,
+                  "fp": 4,
+                  "fn": 4,
+                  "precision": 0.3333333333333333,
+                  "recall": 0.3333333333333333,
+                  "f1": 0.3333333333333333
+                }
+              },
+              "macro_slots": [
+                "symptom"
+              ],
+              "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+              "slot_value_macro_f1": 0.3333333333333333,
+              "exact_turn_accuracy": 0.16666666666666666,
+              "exact_questions": 1,
+              "gold_questions": 6,
+              "exact_question_accuracy": 0.16666666666666666
+            }
+          }
+        },
+        "noise": {
+          "gold_spans": 1,
+          "coverage": 1.0,
+          "macro_f1": 0.25,
+          "per_type": {
+            "pergunta": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "resposta": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "relato_espontaneo": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "outra_fala": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "gate": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cmas": {
+            "attempts": 0,
+            "invalid": 0,
+            "valid_rate": null,
+            "exact": null,
+            "equivalent": null
+          }
+        }
+      },
+      "error_count": 36,
+      "error_reasons": {
+        "baixa_confianca_tipo": 7,
+        "fala_inaudivel": 1
+      },
+      "errors": [
+        {
+          "dialogue_id": "pilotov-frio",
+          "turn_id": "1",
+          "inicio": 0,
+          "fim": 42,
+          "tipo_esperado": "relato_espontaneo",
+          "tipo_previsto": null,
+          "motivos": [
+            "baixa_confianca_tipo"
+          ]
+        },
+        {
+          "dialogue_id": "pilotov-frio",
+          "turn_id": "4",
+          "inicio": 38,
+          "fim": 58,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-frio",
+          "turn_id": "6",
+          "inicio": 0,
+          "fim": 49,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-frio",
+          "turn_id": "8",
+          "inicio": 0,
+          "fim": 25,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-ouvido",
+          "turn_id": "1",
+          "inicio": 0,
+          "fim": 46,
+          "tipo_esperado": "relato_espontaneo",
+          "tipo_previsto": null,
+          "motivos": [
+            "baixa_confianca_tipo"
+          ]
+        },
+        {
+          "dialogue_id": "pilotov-ouvido",
+          "turn_id": "2",
+          "inicio": 0,
+          "fim": 35,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-ouvido",
+          "turn_id": "5",
+          "inicio": 10,
+          "fim": 29,
+          "tipo_esperado": "outra_fala",
+          "tipo_previsto": null,
+          "motivos": [
+            "baixa_confianca_tipo"
+          ]
+        },
+        {
+          "dialogue_id": "pilotov-ouvido",
+          "turn_id": "6",
+          "inicio": 0,
+          "fim": 33,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-bicicleta",
+          "turn_id": "3",
+          "inicio": 0,
+          "fim": 22,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-bicicleta",
+          "turn_id": "5",
+          "inicio": 9,
+          "fim": 40,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-bicicleta",
+          "turn_id": "7",
+          "inicio": 22,
+          "fim": 66,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-gotas",
+          "turn_id": "1",
+          "inicio": 0,
+          "fim": 23,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-gotas",
+          "turn_id": "2",
+          "inicio": 0,
+          "fim": 4,
+          "tipo_esperado": null,
+          "tipo_previsto": "resposta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-gotas",
+          "turn_id": "2",
+          "inicio": 0,
+          "fim": 16,
+          "tipo_esperado": "resposta",
+          "tipo_previsto": null,
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-gotas",
+          "turn_id": "2",
+          "inicio": 5,
+          "fim": 16,
+          "tipo_esperado": null,
+          "tipo_previsto": "relato_espontaneo",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-gotas",
+          "turn_id": "2",
+          "inicio": 17,
+          "fim": 38,
+          "tipo_esperado": "relato_espontaneo",
+          "tipo_previsto": null,
+          "motivos": [
+            "baixa_confianca_tipo"
+          ]
+        },
+        {
+          "dialogue_id": "pilotov-gotas",
+          "turn_id": "3",
+          "inicio": 0,
+          "fim": 32,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-gotas",
+          "turn_id": "5",
+          "inicio": 29,
+          "fim": 42,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-gotas",
+          "turn_id": "8",
+          "inicio": 0,
+          "fim": 38,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-madrugada",
+          "turn_id": "1",
+          "inicio": 0,
+          "fim": 57,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-madrugada",
+          "turn_id": "3",
+          "inicio": 0,
+          "fim": 31,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-madrugada",
+          "turn_id": "4",
+          "inicio": 10,
+          "fim": 45,
+          "tipo_esperado": "relato_espontaneo",
+          "tipo_previsto": null,
+          "motivos": [
+            "baixa_confianca_tipo"
+          ]
+        },
+        {
+          "dialogue_id": "pilotov-madrugada",
+          "turn_id": "5",
+          "inicio": 0,
+          "fim": 35,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-madrugada",
+          "turn_id": "7",
+          "inicio": 0,
+          "fim": 43,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-roupa",
+          "turn_id": "1",
+          "inicio": 0,
+          "fim": 60,
+          "tipo_esperado": "outra_fala",
+          "tipo_previsto": null,
+          "motivos": [
+            "baixa_confianca_tipo"
+          ]
+        },
+        {
+          "dialogue_id": "pilotov-roupa",
+          "turn_id": "2",
+          "inicio": 0,
+          "fim": 27,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-roupa",
+          "turn_id": "4",
+          "inicio": 22,
+          "fim": 41,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-roupa",
+          "turn_id": "6",
+          "inicio": 0,
+          "fim": 30,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-roupa",
+          "turn_id": "8",
+          "inicio": 0,
+          "fim": 35,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-escada",
+          "turn_id": "1",
+          "inicio": 0,
+          "fim": 44,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-escada",
+          "turn_id": "3",
+          "inicio": 0,
+          "fim": 56,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-escada",
+          "turn_id": "5",
+          "inicio": 50,
+          "fim": 78,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-gosto",
+          "turn_id": "1",
+          "inicio": 0,
+          "fim": 27,
+          "tipo_esperado": "relato_espontaneo",
+          "tipo_previsto": null,
+          "motivos": [
+            "baixa_confianca_tipo"
+          ]
+        },
+        {
+          "dialogue_id": "pilotov-gosto",
+          "turn_id": "2",
+          "inicio": 0,
+          "fim": 57,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-gosto",
+          "turn_id": "4",
+          "inicio": 0,
+          "fim": 47,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        },
+        {
+          "dialogue_id": "pilotov-gosto",
+          "turn_id": "8",
+          "inicio": 0,
+          "fim": 35,
+          "tipo_esperado": "pergunta",
+          "tipo_previsto": "pergunta",
+          "motivos": []
+        }
+      ],
+      "batch_inference": {
+        "unique_requests": 49,
+        "seconds": 262.59554995800136
+      }
+    },
+    "expanded_lora04": {
+      "adapters.safetensors": {
+        "selected_context": "duas_falas",
+        "contexts": {
+          "duas_falas": {
+            "gold_spans": 83,
+            "coverage": 0.9156626506024096,
+            "macro_f1": 0.8285353535353536,
+            "per_type": {
+              "pergunta": {
+                "tp": 33,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "resposta": {
+                "tp": 32,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.9696969696969697,
+                "recall": 0.9696969696969697,
+                "f1": 0.9696969696969697
+              },
+              "relato_espontaneo": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 4,
+                "precision": 0.6666666666666666,
+                "recall": 0.3333333333333333,
+                "f1": 0.4444444444444444
+              },
+              "outra_fala": {
+                "tp": 9,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.8181818181818182,
+                "f1": 0.9
+              }
+            },
+            "gate": {
+              "tp": 32,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cmas": {
+              "attempts": 32,
+              "invalid": 0,
+              "valid_rate": 1.0,
+              "exact": {
+                "n": 32,
+                "act_micro": {
+                  "tp": 6,
+                  "fp": 24,
+                  "fn": 24,
+                  "precision": 0.2,
+                  "recall": 0.2,
+                  "f1": 0.20000000000000004
+                },
+                "slot_value_micro": {
+                  "tp": 7,
+                  "fp": 23,
+                  "fn": 23,
+                  "precision": 0.23333333333333334,
+                  "recall": 0.23333333333333334,
+                  "f1": 0.23333333333333334
+                },
+                "attribute_micro": {
+                  "tp": 5,
+                  "fp": 20,
+                  "fn": 19,
+                  "precision": 0.2,
+                  "recall": 0.20833333333333334,
+                  "f1": 0.20408163265306126
+                },
+                "per_slot": {
+                  "exposure": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "family history": {
+                    "tp": 0,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "habit": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "medication": {
+                    "tp": 0,
+                    "fp": 4,
+                    "fn": 2,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "symptom": {
+                    "tp": 7,
+                    "fp": 18,
+                    "fn": 18,
+                    "precision": 0.28,
+                    "recall": 0.28,
+                    "f1": 0.28
+                  }
+                },
+                "macro_slots": [
+                  "exposure",
+                  "family history",
+                  "habit",
+                  "medication",
+                  "symptom"
+                ],
+                "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                "slot_value_macro_f1": 0.05600000000000001,
+                "exact_turn_accuracy": 0.25,
+                "exact_questions": 8,
+                "gold_questions": 32,
+                "exact_question_accuracy": 0.25
+              },
+              "equivalent": {
+                "n": 32,
+                "act_micro": {
+                  "tp": 8,
+                  "fp": 22,
+                  "fn": 22,
+                  "precision": 0.26666666666666666,
+                  "recall": 0.26666666666666666,
+                  "f1": 0.26666666666666666
+                },
+                "slot_value_micro": {
+                  "tp": 12,
+                  "fp": 18,
+                  "fn": 18,
+                  "precision": 0.4,
+                  "recall": 0.4,
+                  "f1": 0.4000000000000001
+                },
+                "attribute_micro": {
+                  "tp": 7,
+                  "fp": 18,
+                  "fn": 17,
+                  "precision": 0.28,
+                  "recall": 0.2916666666666667,
+                  "f1": 0.2857142857142857
+                },
+                "per_slot": {
+                  "exposure": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "family history": {
+                    "tp": 0,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "habit": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "medication": {
+                    "tp": 0,
+                    "fp": 4,
+                    "fn": 2,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "symptom": {
+                    "tp": 12,
+                    "fp": 13,
+                    "fn": 13,
+                    "precision": 0.48,
+                    "recall": 0.48,
+                    "f1": 0.48
+                  }
+                },
+                "macro_slots": [
+                  "exposure",
+                  "family history",
+                  "habit",
+                  "medication",
+                  "symptom"
+                ],
+                "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                "slot_value_macro_f1": 0.096,
+                "exact_turn_accuracy": 0.3125,
+                "exact_questions": 10,
+                "gold_questions": 32,
+                "exact_question_accuracy": 0.3125
+              }
+            },
+            "slices": {
+              "mixed": {
+                "gold_spans": 28,
+                "coverage": 0.8928571428571429,
+                "macro_f1": 0.861842105263158,
+                "per_type": {
+                  "pergunta": {
+                    "tp": 9,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "resposta": {
+                    "tp": 5,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.8333333333333334,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8333333333333334
+                  },
+                  "relato_espontaneo": {
+                    "tp": 2,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.6666666666666666,
+                    "recall": 0.6666666666666666,
+                    "f1": 0.6666666666666666
+                  },
+                  "outra_fala": {
+                    "tp": 9,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 1.0,
+                    "recall": 0.9,
+                    "f1": 0.9473684210526316
+                  }
+                },
+                "gate": {
+                  "tp": 8,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "cmas": {
+                  "attempts": 8,
+                  "invalid": 0,
+                  "valid_rate": 1.0,
+                  "exact": {
+                    "n": 8,
+                    "act_micro": {
+                      "tp": 3,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.42857142857142855,
+                      "recall": 0.42857142857142855,
+                      "f1": 0.42857142857142855
+                    },
+                    "slot_value_micro": {
+                      "tp": 3,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.42857142857142855,
+                      "recall": 0.42857142857142855,
+                      "f1": 0.42857142857142855
+                    },
+                    "attribute_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 3,
+                        "fp": 4,
+                        "fn": 4,
+                        "precision": 0.42857142857142855,
+                        "recall": 0.42857142857142855,
+                        "f1": 0.42857142857142855
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.42857142857142855,
+                    "exact_turn_accuracy": 0.5,
+                    "exact_questions": 4,
+                    "gold_questions": 8,
+                    "exact_question_accuracy": 0.5
+                  },
+                  "equivalent": {
+                    "n": 8,
+                    "act_micro": {
+                      "tp": 3,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.42857142857142855,
+                      "recall": 0.42857142857142855,
+                      "f1": 0.42857142857142855
+                    },
+                    "slot_value_micro": {
+                      "tp": 4,
+                      "fp": 3,
+                      "fn": 3,
+                      "precision": 0.5714285714285714,
+                      "recall": 0.5714285714285714,
+                      "f1": 0.5714285714285714
+                    },
+                    "attribute_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 4,
+                        "fp": 3,
+                        "fn": 3,
+                        "precision": 0.5714285714285714,
+                        "recall": 0.5714285714285714,
+                        "f1": 0.5714285714285714
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.5714285714285714,
+                    "exact_turn_accuracy": 0.5,
+                    "exact_questions": 4,
+                    "gold_questions": 8,
+                    "exact_question_accuracy": 0.5
+                  }
+                }
+              },
+              "indirect": {
+                "gold_spans": 15,
+                "coverage": 1.0,
+                "macro_f1": 0.75,
+                "per_type": {
+                  "pergunta": {
+                    "tp": 6,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "resposta": {
+                    "tp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "relato_espontaneo": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "outra_fala": {
+                    "tp": 8,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  }
+                },
+                "gate": {
+                  "tp": 6,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "cmas": {
+                  "attempts": 6,
+                  "invalid": 0,
+                  "valid_rate": 1.0,
+                  "exact": {
+                    "n": 6,
+                    "act_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "slot_value_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "attribute_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 2,
+                        "fp": 4,
+                        "fn": 4,
+                        "precision": 0.3333333333333333,
+                        "recall": 0.3333333333333333,
+                        "f1": 0.3333333333333333
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.3333333333333333,
+                    "exact_turn_accuracy": 0.3333333333333333,
+                    "exact_questions": 2,
+                    "gold_questions": 6,
+                    "exact_question_accuracy": 0.3333333333333333
+                  },
+                  "equivalent": {
+                    "n": 6,
+                    "act_micro": {
+                      "tp": 4,
+                      "fp": 2,
+                      "fn": 2,
+                      "precision": 0.6666666666666666,
+                      "recall": 0.6666666666666666,
+                      "f1": 0.6666666666666666
+                    },
+                    "slot_value_micro": {
+                      "tp": 4,
+                      "fp": 2,
+                      "fn": 2,
+                      "precision": 0.6666666666666666,
+                      "recall": 0.6666666666666666,
+                      "f1": 0.6666666666666666
+                    },
+                    "attribute_micro": {
+                      "tp": 4,
+                      "fp": 2,
+                      "fn": 2,
+                      "precision": 0.6666666666666666,
+                      "recall": 0.6666666666666666,
+                      "f1": 0.6666666666666666
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 4,
+                        "fp": 2,
+                        "fn": 2,
+                        "precision": 0.6666666666666666,
+                        "recall": 0.6666666666666666,
+                        "f1": 0.6666666666666666
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.6666666666666666,
+                    "exact_turn_accuracy": 0.6666666666666666,
+                    "exact_questions": 4,
+                    "gold_questions": 6,
+                    "exact_question_accuracy": 0.6666666666666666
+                  }
+                }
+              },
+              "contextual": {
+                "gold_spans": 7,
+                "coverage": 1.0,
+                "macro_f1": 0.25,
+                "per_type": {
+                  "pergunta": {
+                    "tp": 7,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "resposta": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "relato_espontaneo": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "outra_fala": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  }
+                },
+                "gate": {
+                  "tp": 7,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "cmas": {
+                  "attempts": 7,
+                  "invalid": 0,
+                  "valid_rate": 1.0,
+                  "exact": {
+                    "n": 7,
+                    "act_micro": {
+                      "tp": 2,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.2857142857142857,
+                      "recall": 0.2857142857142857,
+                      "f1": 0.2857142857142857
+                    },
+                    "slot_value_micro": {
+                      "tp": 2,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.2857142857142857,
+                      "recall": 0.2857142857142857,
+                      "f1": 0.2857142857142857
+                    },
+                    "attribute_micro": {
+                      "tp": 2,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.2857142857142857,
+                      "recall": 0.2857142857142857,
+                      "f1": 0.2857142857142857
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 2,
+                        "fp": 5,
+                        "fn": 5,
+                        "precision": 0.2857142857142857,
+                        "recall": 0.2857142857142857,
+                        "f1": 0.2857142857142857
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.2857142857142857,
+                    "exact_turn_accuracy": 0.2857142857142857,
+                    "exact_questions": 2,
+                    "gold_questions": 7,
+                    "exact_question_accuracy": 0.2857142857142857
+                  },
+                  "equivalent": {
+                    "n": 7,
+                    "act_micro": {
+                      "tp": 2,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.2857142857142857,
+                      "recall": 0.2857142857142857,
+                      "f1": 0.2857142857142857
+                    },
+                    "slot_value_micro": {
+                      "tp": 3,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.42857142857142855,
+                      "recall": 0.42857142857142855,
+                      "f1": 0.42857142857142855
+                    },
+                    "attribute_micro": {
+                      "tp": 2,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.2857142857142857,
+                      "recall": 0.2857142857142857,
+                      "f1": 0.2857142857142857
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 3,
+                        "fp": 4,
+                        "fn": 4,
+                        "precision": 0.42857142857142855,
+                        "recall": 0.42857142857142855,
+                        "f1": 0.42857142857142855
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.42857142857142855,
+                    "exact_turn_accuracy": 0.2857142857142857,
+                    "exact_questions": 2,
+                    "gold_questions": 7,
+                    "exact_question_accuracy": 0.2857142857142857
+                  }
+                }
+              },
+              "same_turn": {
+                "gold_spans": 6,
+                "coverage": 1.0,
+                "macro_f1": 0.25,
+                "per_type": {
+                  "pergunta": {
+                    "tp": 6,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "resposta": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "relato_espontaneo": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "outra_fala": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  }
+                },
+                "gate": {
+                  "tp": 6,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "cmas": {
+                  "attempts": 6,
+                  "invalid": 0,
+                  "valid_rate": 1.0,
+                  "exact": {
+                    "n": 6,
+                    "act_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "slot_value_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "attribute_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 2,
+                        "fp": 4,
+                        "fn": 4,
+                        "precision": 0.3333333333333333,
+                        "recall": 0.3333333333333333,
+                        "f1": 0.3333333333333333
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.3333333333333333,
+                    "exact_turn_accuracy": 0.3333333333333333,
+                    "exact_questions": 2,
+                    "gold_questions": 6,
+                    "exact_question_accuracy": 0.3333333333333333
+                  },
+                  "equivalent": {
+                    "n": 6,
+                    "act_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "slot_value_micro": {
+                      "tp": 3,
+                      "fp": 3,
+                      "fn": 3,
+                      "precision": 0.5,
+                      "recall": 0.5,
+                      "f1": 0.5
+                    },
+                    "attribute_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 3,
+                        "fp": 3,
+                        "fn": 3,
+                        "precision": 0.5,
+                        "recall": 0.5,
+                        "f1": 0.5
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.5,
+                    "exact_turn_accuracy": 0.3333333333333333,
+                    "exact_questions": 2,
+                    "gold_questions": 6,
+                    "exact_question_accuracy": 0.3333333333333333
+                  }
+                }
+              },
+              "noise": {
+                "gold_spans": 1,
+                "coverage": 1.0,
+                "macro_f1": 0.25,
+                "per_type": {
+                  "pergunta": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "resposta": {
+                    "tp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "relato_espontaneo": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "outra_fala": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  }
+                },
+                "gate": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "cmas": {
+                  "attempts": 0,
+                  "invalid": 0,
+                  "valid_rate": null,
+                  "exact": null,
+                  "equivalent": null
+                }
+              }
+            },
+            "error_count": 33,
+            "error_reasons": {
+              "baixa_confianca_tipo": 6,
+              "fala_inaudivel": 1
+            },
+            "errors": [
+              {
+                "dialogue_id": "pilotov-frio",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 42,
+                "tipo_esperado": "relato_espontaneo",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-frio",
+                "turn_id": "4",
+                "inicio": 38,
+                "fim": 58,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-frio",
+                "turn_id": "6",
+                "inicio": 0,
+                "fim": 49,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-frio",
+                "turn_id": "8",
+                "inicio": 0,
+                "fim": 25,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-ouvido",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 46,
+                "tipo_esperado": "relato_espontaneo",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-ouvido",
+                "turn_id": "2",
+                "inicio": 0,
+                "fim": 35,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-ouvido",
+                "turn_id": "5",
+                "inicio": 10,
+                "fim": 29,
+                "tipo_esperado": "outra_fala",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-ouvido",
+                "turn_id": "6",
+                "inicio": 0,
+                "fim": 33,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-bicicleta",
+                "turn_id": "3",
+                "inicio": 0,
+                "fim": 22,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 23,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "2",
+                "inicio": 0,
+                "fim": 4,
+                "tipo_esperado": null,
+                "tipo_previsto": "resposta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "2",
+                "inicio": 0,
+                "fim": 16,
+                "tipo_esperado": "resposta",
+                "tipo_previsto": null,
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "2",
+                "inicio": 5,
+                "fim": 16,
+                "tipo_esperado": null,
+                "tipo_previsto": "relato_espontaneo",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "2",
+                "inicio": 17,
+                "fim": 38,
+                "tipo_esperado": "relato_espontaneo",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "3",
+                "inicio": 0,
+                "fim": 32,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "5",
+                "inicio": 29,
+                "fim": 42,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "8",
+                "inicio": 0,
+                "fim": 38,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-madrugada",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 57,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-madrugada",
+                "turn_id": "3",
+                "inicio": 0,
+                "fim": 31,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-madrugada",
+                "turn_id": "5",
+                "inicio": 0,
+                "fim": 35,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-madrugada",
+                "turn_id": "7",
+                "inicio": 0,
+                "fim": 43,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-roupa",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 60,
+                "tipo_esperado": "outra_fala",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-roupa",
+                "turn_id": "2",
+                "inicio": 0,
+                "fim": 27,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-roupa",
+                "turn_id": "4",
+                "inicio": 22,
+                "fim": 41,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-roupa",
+                "turn_id": "6",
+                "inicio": 0,
+                "fim": 30,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-roupa",
+                "turn_id": "8",
+                "inicio": 0,
+                "fim": 35,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-escada",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 44,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-escada",
+                "turn_id": "3",
+                "inicio": 0,
+                "fim": 56,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-escada",
+                "turn_id": "5",
+                "inicio": 50,
+                "fim": 78,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gosto",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 27,
+                "tipo_esperado": "relato_espontaneo",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-gosto",
+                "turn_id": "2",
+                "inicio": 0,
+                "fim": 57,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gosto",
+                "turn_id": "4",
+                "inicio": 0,
+                "fim": 47,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gosto",
+                "turn_id": "8",
+                "inicio": 0,
+                "fim": 35,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              }
+            ],
+            "batch_inference": {
+              "unique_requests": 49,
+              "seconds": 262.59554995800136
+            }
+          },
+          "mesma_fala": {
+            "gold_spans": 83,
+            "coverage": 0.9156626506024096,
+            "macro_f1": 0.8285353535353536,
+            "per_type": {
+              "pergunta": {
+                "tp": 33,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "resposta": {
+                "tp": 32,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.9696969696969697,
+                "recall": 0.9696969696969697,
+                "f1": 0.9696969696969697
+              },
+              "relato_espontaneo": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 4,
+                "precision": 0.6666666666666666,
+                "recall": 0.3333333333333333,
+                "f1": 0.4444444444444444
+              },
+              "outra_fala": {
+                "tp": 9,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.8181818181818182,
+                "f1": 0.9
+              }
+            },
+            "gate": {
+              "tp": 32,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cmas": {
+              "attempts": 32,
+              "invalid": 0,
+              "valid_rate": 1.0,
+              "exact": {
+                "n": 32,
+                "act_micro": {
+                  "tp": 5,
+                  "fp": 25,
+                  "fn": 25,
+                  "precision": 0.16666666666666666,
+                  "recall": 0.16666666666666666,
+                  "f1": 0.16666666666666666
+                },
+                "slot_value_micro": {
+                  "tp": 6,
+                  "fp": 24,
+                  "fn": 24,
+                  "precision": 0.2,
+                  "recall": 0.2,
+                  "f1": 0.20000000000000004
+                },
+                "attribute_micro": {
+                  "tp": 4,
+                  "fp": 21,
+                  "fn": 20,
+                  "precision": 0.16,
+                  "recall": 0.16666666666666666,
+                  "f1": 0.16326530612244897
+                },
+                "per_slot": {
+                  "exposure": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "family history": {
+                    "tp": 0,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "habit": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "medication": {
+                    "tp": 0,
+                    "fp": 4,
+                    "fn": 2,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "symptom": {
+                    "tp": 6,
+                    "fp": 19,
+                    "fn": 19,
+                    "precision": 0.24,
+                    "recall": 0.24,
+                    "f1": 0.24
+                  }
+                },
+                "macro_slots": [
+                  "exposure",
+                  "family history",
+                  "habit",
+                  "medication",
+                  "symptom"
+                ],
+                "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                "slot_value_macro_f1": 0.048,
+                "exact_turn_accuracy": 0.21875,
+                "exact_questions": 7,
+                "gold_questions": 32,
+                "exact_question_accuracy": 0.21875
+              },
+              "equivalent": {
+                "n": 32,
+                "act_micro": {
+                  "tp": 7,
+                  "fp": 23,
+                  "fn": 23,
+                  "precision": 0.23333333333333334,
+                  "recall": 0.23333333333333334,
+                  "f1": 0.23333333333333334
+                },
+                "slot_value_micro": {
+                  "tp": 11,
+                  "fp": 19,
+                  "fn": 19,
+                  "precision": 0.36666666666666664,
+                  "recall": 0.36666666666666664,
+                  "f1": 0.36666666666666664
+                },
+                "attribute_micro": {
+                  "tp": 6,
+                  "fp": 19,
+                  "fn": 18,
+                  "precision": 0.24,
+                  "recall": 0.25,
+                  "f1": 0.24489795918367346
+                },
+                "per_slot": {
+                  "exposure": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "family history": {
+                    "tp": 0,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "habit": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "medication": {
+                    "tp": 0,
+                    "fp": 4,
+                    "fn": 2,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "symptom": {
+                    "tp": 11,
+                    "fp": 14,
+                    "fn": 14,
+                    "precision": 0.44,
+                    "recall": 0.44,
+                    "f1": 0.44
+                  }
+                },
+                "macro_slots": [
+                  "exposure",
+                  "family history",
+                  "habit",
+                  "medication",
+                  "symptom"
+                ],
+                "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                "slot_value_macro_f1": 0.088,
+                "exact_turn_accuracy": 0.28125,
+                "exact_questions": 9,
+                "gold_questions": 32,
+                "exact_question_accuracy": 0.28125
+              }
+            },
+            "slices": {
+              "mixed": {
+                "gold_spans": 28,
+                "coverage": 0.8928571428571429,
+                "macro_f1": 0.861842105263158,
+                "per_type": {
+                  "pergunta": {
+                    "tp": 9,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "resposta": {
+                    "tp": 5,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.8333333333333334,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.8333333333333334
+                  },
+                  "relato_espontaneo": {
+                    "tp": 2,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.6666666666666666,
+                    "recall": 0.6666666666666666,
+                    "f1": 0.6666666666666666
+                  },
+                  "outra_fala": {
+                    "tp": 9,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 1.0,
+                    "recall": 0.9,
+                    "f1": 0.9473684210526316
+                  }
+                },
+                "gate": {
+                  "tp": 8,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "cmas": {
+                  "attempts": 8,
+                  "invalid": 0,
+                  "valid_rate": 1.0,
+                  "exact": {
+                    "n": 8,
+                    "act_micro": {
+                      "tp": 2,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.2857142857142857,
+                      "recall": 0.2857142857142857,
+                      "f1": 0.2857142857142857
+                    },
+                    "slot_value_micro": {
+                      "tp": 2,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.2857142857142857,
+                      "recall": 0.2857142857142857,
+                      "f1": 0.2857142857142857
+                    },
+                    "attribute_micro": {
+                      "tp": 1,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.16666666666666666,
+                      "recall": 0.16666666666666666,
+                      "f1": 0.16666666666666666
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 2,
+                        "fp": 5,
+                        "fn": 5,
+                        "precision": 0.2857142857142857,
+                        "recall": 0.2857142857142857,
+                        "f1": 0.2857142857142857
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.2857142857142857,
+                    "exact_turn_accuracy": 0.375,
+                    "exact_questions": 3,
+                    "gold_questions": 8,
+                    "exact_question_accuracy": 0.375
+                  },
+                  "equivalent": {
+                    "n": 8,
+                    "act_micro": {
+                      "tp": 2,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.2857142857142857,
+                      "recall": 0.2857142857142857,
+                      "f1": 0.2857142857142857
+                    },
+                    "slot_value_micro": {
+                      "tp": 3,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.42857142857142855,
+                      "recall": 0.42857142857142855,
+                      "f1": 0.42857142857142855
+                    },
+                    "attribute_micro": {
+                      "tp": 1,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.16666666666666666,
+                      "recall": 0.16666666666666666,
+                      "f1": 0.16666666666666666
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 3,
+                        "fp": 4,
+                        "fn": 4,
+                        "precision": 0.42857142857142855,
+                        "recall": 0.42857142857142855,
+                        "f1": 0.42857142857142855
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.42857142857142855,
+                    "exact_turn_accuracy": 0.375,
+                    "exact_questions": 3,
+                    "gold_questions": 8,
+                    "exact_question_accuracy": 0.375
+                  }
+                }
+              },
+              "indirect": {
+                "gold_spans": 15,
+                "coverage": 1.0,
+                "macro_f1": 0.75,
+                "per_type": {
+                  "pergunta": {
+                    "tp": 6,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "resposta": {
+                    "tp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "relato_espontaneo": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "outra_fala": {
+                    "tp": 8,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  }
+                },
+                "gate": {
+                  "tp": 6,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "cmas": {
+                  "attempts": 6,
+                  "invalid": 0,
+                  "valid_rate": 1.0,
+                  "exact": {
+                    "n": 6,
+                    "act_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "slot_value_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "attribute_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 2,
+                        "fp": 4,
+                        "fn": 4,
+                        "precision": 0.3333333333333333,
+                        "recall": 0.3333333333333333,
+                        "f1": 0.3333333333333333
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.3333333333333333,
+                    "exact_turn_accuracy": 0.3333333333333333,
+                    "exact_questions": 2,
+                    "gold_questions": 6,
+                    "exact_question_accuracy": 0.3333333333333333
+                  },
+                  "equivalent": {
+                    "n": 6,
+                    "act_micro": {
+                      "tp": 4,
+                      "fp": 2,
+                      "fn": 2,
+                      "precision": 0.6666666666666666,
+                      "recall": 0.6666666666666666,
+                      "f1": 0.6666666666666666
+                    },
+                    "slot_value_micro": {
+                      "tp": 4,
+                      "fp": 2,
+                      "fn": 2,
+                      "precision": 0.6666666666666666,
+                      "recall": 0.6666666666666666,
+                      "f1": 0.6666666666666666
+                    },
+                    "attribute_micro": {
+                      "tp": 4,
+                      "fp": 2,
+                      "fn": 2,
+                      "precision": 0.6666666666666666,
+                      "recall": 0.6666666666666666,
+                      "f1": 0.6666666666666666
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 4,
+                        "fp": 2,
+                        "fn": 2,
+                        "precision": 0.6666666666666666,
+                        "recall": 0.6666666666666666,
+                        "f1": 0.6666666666666666
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.6666666666666666,
+                    "exact_turn_accuracy": 0.6666666666666666,
+                    "exact_questions": 4,
+                    "gold_questions": 6,
+                    "exact_question_accuracy": 0.6666666666666666
+                  }
+                }
+              },
+              "contextual": {
+                "gold_spans": 7,
+                "coverage": 1.0,
+                "macro_f1": 0.25,
+                "per_type": {
+                  "pergunta": {
+                    "tp": 7,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "resposta": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "relato_espontaneo": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "outra_fala": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  }
+                },
+                "gate": {
+                  "tp": 7,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "cmas": {
+                  "attempts": 7,
+                  "invalid": 0,
+                  "valid_rate": 1.0,
+                  "exact": {
+                    "n": 7,
+                    "act_micro": {
+                      "tp": 1,
+                      "fp": 6,
+                      "fn": 6,
+                      "precision": 0.14285714285714285,
+                      "recall": 0.14285714285714285,
+                      "f1": 0.14285714285714285
+                    },
+                    "slot_value_micro": {
+                      "tp": 1,
+                      "fp": 6,
+                      "fn": 6,
+                      "precision": 0.14285714285714285,
+                      "recall": 0.14285714285714285,
+                      "f1": 0.14285714285714285
+                    },
+                    "attribute_micro": {
+                      "tp": 1,
+                      "fp": 6,
+                      "fn": 6,
+                      "precision": 0.14285714285714285,
+                      "recall": 0.14285714285714285,
+                      "f1": 0.14285714285714285
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 1,
+                        "fp": 6,
+                        "fn": 6,
+                        "precision": 0.14285714285714285,
+                        "recall": 0.14285714285714285,
+                        "f1": 0.14285714285714285
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.14285714285714285,
+                    "exact_turn_accuracy": 0.14285714285714285,
+                    "exact_questions": 1,
+                    "gold_questions": 7,
+                    "exact_question_accuracy": 0.14285714285714285
+                  },
+                  "equivalent": {
+                    "n": 7,
+                    "act_micro": {
+                      "tp": 1,
+                      "fp": 6,
+                      "fn": 6,
+                      "precision": 0.14285714285714285,
+                      "recall": 0.14285714285714285,
+                      "f1": 0.14285714285714285
+                    },
+                    "slot_value_micro": {
+                      "tp": 2,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.2857142857142857,
+                      "recall": 0.2857142857142857,
+                      "f1": 0.2857142857142857
+                    },
+                    "attribute_micro": {
+                      "tp": 1,
+                      "fp": 6,
+                      "fn": 6,
+                      "precision": 0.14285714285714285,
+                      "recall": 0.14285714285714285,
+                      "f1": 0.14285714285714285
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 2,
+                        "fp": 5,
+                        "fn": 5,
+                        "precision": 0.2857142857142857,
+                        "recall": 0.2857142857142857,
+                        "f1": 0.2857142857142857
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.2857142857142857,
+                    "exact_turn_accuracy": 0.14285714285714285,
+                    "exact_questions": 1,
+                    "gold_questions": 7,
+                    "exact_question_accuracy": 0.14285714285714285
+                  }
+                }
+              },
+              "same_turn": {
+                "gold_spans": 6,
+                "coverage": 1.0,
+                "macro_f1": 0.25,
+                "per_type": {
+                  "pergunta": {
+                    "tp": 6,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "resposta": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "relato_espontaneo": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "outra_fala": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  }
+                },
+                "gate": {
+                  "tp": 6,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "cmas": {
+                  "attempts": 6,
+                  "invalid": 0,
+                  "valid_rate": 1.0,
+                  "exact": {
+                    "n": 6,
+                    "act_micro": {
+                      "tp": 1,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.16666666666666666,
+                      "recall": 0.16666666666666666,
+                      "f1": 0.16666666666666666
+                    },
+                    "slot_value_micro": {
+                      "tp": 1,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.16666666666666666,
+                      "recall": 0.16666666666666666,
+                      "f1": 0.16666666666666666
+                    },
+                    "attribute_micro": {
+                      "tp": 1,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.16666666666666666,
+                      "recall": 0.16666666666666666,
+                      "f1": 0.16666666666666666
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 1,
+                        "fp": 5,
+                        "fn": 5,
+                        "precision": 0.16666666666666666,
+                        "recall": 0.16666666666666666,
+                        "f1": 0.16666666666666666
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.16666666666666666,
+                    "exact_turn_accuracy": 0.16666666666666666,
+                    "exact_questions": 1,
+                    "gold_questions": 6,
+                    "exact_question_accuracy": 0.16666666666666666
+                  },
+                  "equivalent": {
+                    "n": 6,
+                    "act_micro": {
+                      "tp": 1,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.16666666666666666,
+                      "recall": 0.16666666666666666,
+                      "f1": 0.16666666666666666
+                    },
+                    "slot_value_micro": {
+                      "tp": 2,
+                      "fp": 4,
+                      "fn": 4,
+                      "precision": 0.3333333333333333,
+                      "recall": 0.3333333333333333,
+                      "f1": 0.3333333333333333
+                    },
+                    "attribute_micro": {
+                      "tp": 1,
+                      "fp": 5,
+                      "fn": 5,
+                      "precision": 0.16666666666666666,
+                      "recall": 0.16666666666666666,
+                      "f1": 0.16666666666666666
+                    },
+                    "per_slot": {
+                      "symptom": {
+                        "tp": 2,
+                        "fp": 4,
+                        "fn": 4,
+                        "precision": 0.3333333333333333,
+                        "recall": 0.3333333333333333,
+                        "f1": 0.3333333333333333
+                      }
+                    },
+                    "macro_slots": [
+                      "symptom"
+                    ],
+                    "macro_convention": "Mean over gold-supported slots, fixed across systems; zero_division=0",
+                    "slot_value_macro_f1": 0.3333333333333333,
+                    "exact_turn_accuracy": 0.16666666666666666,
+                    "exact_questions": 1,
+                    "gold_questions": 6,
+                    "exact_question_accuracy": 0.16666666666666666
+                  }
+                }
+              },
+              "noise": {
+                "gold_spans": 1,
+                "coverage": 1.0,
+                "macro_f1": 0.25,
+                "per_type": {
+                  "pergunta": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "resposta": {
+                    "tp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "relato_espontaneo": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  },
+                  "outra_fala": {
+                    "tp": 0,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0
+                  }
+                },
+                "gate": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "cmas": {
+                  "attempts": 0,
+                  "invalid": 0,
+                  "valid_rate": null,
+                  "exact": null,
+                  "equivalent": null
+                }
+              }
+            },
+            "error_count": 34,
+            "error_reasons": {
+              "baixa_confianca_tipo": 6,
+              "fala_inaudivel": 1
+            },
+            "errors": [
+              {
+                "dialogue_id": "pilotov-frio",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 42,
+                "tipo_esperado": "relato_espontaneo",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-frio",
+                "turn_id": "4",
+                "inicio": 38,
+                "fim": 58,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-frio",
+                "turn_id": "6",
+                "inicio": 0,
+                "fim": 49,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-frio",
+                "turn_id": "8",
+                "inicio": 0,
+                "fim": 25,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-ouvido",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 46,
+                "tipo_esperado": "relato_espontaneo",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-ouvido",
+                "turn_id": "2",
+                "inicio": 0,
+                "fim": 35,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-ouvido",
+                "turn_id": "5",
+                "inicio": 10,
+                "fim": 29,
+                "tipo_esperado": "outra_fala",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-ouvido",
+                "turn_id": "6",
+                "inicio": 0,
+                "fim": 33,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-bicicleta",
+                "turn_id": "3",
+                "inicio": 0,
+                "fim": 22,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-bicicleta",
+                "turn_id": "7",
+                "inicio": 22,
+                "fim": 66,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 23,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "2",
+                "inicio": 0,
+                "fim": 4,
+                "tipo_esperado": null,
+                "tipo_previsto": "resposta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "2",
+                "inicio": 0,
+                "fim": 16,
+                "tipo_esperado": "resposta",
+                "tipo_previsto": null,
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "2",
+                "inicio": 5,
+                "fim": 16,
+                "tipo_esperado": null,
+                "tipo_previsto": "relato_espontaneo",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "2",
+                "inicio": 17,
+                "fim": 38,
+                "tipo_esperado": "relato_espontaneo",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "3",
+                "inicio": 0,
+                "fim": 32,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "5",
+                "inicio": 29,
+                "fim": 42,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gotas",
+                "turn_id": "8",
+                "inicio": 0,
+                "fim": 38,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-madrugada",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 57,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-madrugada",
+                "turn_id": "3",
+                "inicio": 0,
+                "fim": 31,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-madrugada",
+                "turn_id": "5",
+                "inicio": 0,
+                "fim": 35,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-madrugada",
+                "turn_id": "7",
+                "inicio": 0,
+                "fim": 43,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-roupa",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 60,
+                "tipo_esperado": "outra_fala",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-roupa",
+                "turn_id": "2",
+                "inicio": 0,
+                "fim": 27,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-roupa",
+                "turn_id": "4",
+                "inicio": 22,
+                "fim": 41,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-roupa",
+                "turn_id": "6",
+                "inicio": 0,
+                "fim": 30,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-roupa",
+                "turn_id": "8",
+                "inicio": 0,
+                "fim": 35,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-escada",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 44,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-escada",
+                "turn_id": "3",
+                "inicio": 0,
+                "fim": 56,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-escada",
+                "turn_id": "5",
+                "inicio": 50,
+                "fim": 78,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gosto",
+                "turn_id": "1",
+                "inicio": 0,
+                "fim": 27,
+                "tipo_esperado": "relato_espontaneo",
+                "tipo_previsto": null,
+                "motivos": [
+                  "baixa_confianca_tipo"
+                ]
+              },
+              {
+                "dialogue_id": "pilotov-gosto",
+                "turn_id": "2",
+                "inicio": 0,
+                "fim": 57,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gosto",
+                "turn_id": "4",
+                "inicio": 0,
+                "fim": 47,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              },
+              {
+                "dialogue_id": "pilotov-gosto",
+                "turn_id": "8",
+                "inicio": 0,
+                "fim": 35,
+                "tipo_esperado": "pergunta",
+                "tipo_previsto": "pergunta",
+                "motivos": []
+              }
+            ],
+            "batch_inference": {
+              "unique_requests": 49,
+              "seconds": 262.59554995800136
+            }
+          }
+        }
+      }
+    }
+  },
+  "paired_training": {}
+}

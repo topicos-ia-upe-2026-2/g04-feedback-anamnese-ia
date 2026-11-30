@@ -1,0 +1,105 @@
+{
+  "threshold": 0.3,
+  "validation": {
+    "n": 92,
+    "coverage": 0.967391304347826,
+    "macro_f1": 0.9436520376175549,
+    "confusion": {
+      "pergunta": {
+        "pergunta": 35,
+        "resposta": 0,
+        "relato_espontaneo": 0,
+        "outra_fala": 0,
+        "inconclusivo": 0
+      },
+      "resposta": {
+        "pergunta": 0,
+        "resposta": 28,
+        "relato_espontaneo": 2,
+        "outra_fala": 0,
+        "inconclusivo": 0
+      },
+      "relato_espontaneo": {
+        "pergunta": 0,
+        "resposta": 0,
+        "relato_espontaneo": 9,
+        "outra_fala": 0,
+        "inconclusivo": 0
+      },
+      "outra_fala": {
+        "pergunta": 0,
+        "resposta": 0,
+        "relato_espontaneo": 0,
+        "outra_fala": 15,
+        "inconclusivo": 3
+      }
+    },
+    "per_type": {
+      "pergunta": {
+        "support": 35,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "resposta": {
+        "support": 30,
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104
+      },
+      "relato_espontaneo": {
+        "support": 9,
+        "precision": 0.8181818181818182,
+        "recall": 1.0,
+        "f1": 0.9
+      },
+      "outra_fala": {
+        "support": 18,
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091
+      }
+    },
+    "correct": 87,
+    "full_turn_coverage": 0.9456521739130435,
+    "student_questions": {
+      "positive_turns": 25,
+      "negative_turns": 24,
+      "forwarded_correctly": 25,
+      "missed": 0,
+      "forwarded_indebidamente": 0,
+      "recall": 1.0,
+      "false_rate": 0.0
+    }
+  },
+  "train_span_counts": {
+    "outra_fala": 74,
+    "relato_espontaneo": 61,
+    "pergunta": 141,
+    "resposta": 140
+  },
+  "validation_span_counts": {
+    "outra_fala": 21,
+    "pergunta": 35,
+    "resposta": 39,
+    "relato_espontaneo": 17
+  },
+  "train_dialogues": 40,
+  "validation_dialogues": 12,
+  "experiment": {
+    "dataset_sha256": {
+      "train": "80d73ae99ae19bf57b74b10cc2fc879a489e6480810654aac402052b7c9342fe",
+      "valid": "44b936f63ad32e0127a2bb1962a9f8678cd049e0d1c29bb5d207c65c6c6fb96b",
+      "test": "f0efc4f60dc51c795917e9cf763180d000f327fded51b860a1701a9eda779c7e"
+    },
+    "reference_sha256": "ca38f33a910826bb119387d2a639cc1024687ceaa9620979f8318ef83a97a490",
+    "critical_sha256": "90e1fdb002db0d554ed5a5822816e798dfa98fa4d9e511aca64d780bed850fd1",
+    "implementation_sha256": {
+      "segment_type.py": "4851d6668c8240acbf69d5655c9faa32e1664c6707a2121a516ee826498ce766",
+      "turn_type.py": "bd3bb02c4c72e76ffb54abc57c0b796c9c8a480eaa35a0372576e8d82ed9e3b9",
+      "segments.py": "381964aefa3ecf3cc0a62f5275bdc2ec7a9e78898be3f8ce3dc62d57206cc837",
+      "anamnese.py": "139077b0833696be3fc42c6cc3992fb5754b7dee16ed19f72e98f5eb05843005"
+    }
+  },
+  "artifact_sha256": "0becb906ec7d514131befe6cc684a6a75501cccd9edb666ea409cfa5b7ec735f"
+}

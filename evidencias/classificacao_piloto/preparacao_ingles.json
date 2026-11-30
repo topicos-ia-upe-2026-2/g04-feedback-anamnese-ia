@@ -1,0 +1,86 @@
+{
+  "seed": 42,
+  "source_sha256": {
+    "dialogs.json": "9d79ecaa10e8da630f9accdb52a1be9a7b9bd812b9e3d19b77579e320a4123b6",
+    "train_rows.jsonl": "b7a28679bb5f689f5995d125e40dde3681381ade3199ee5602e9a31d755143f7",
+    "valid_rows.jsonl": "34aba5b162f78a90878e9a64a927e6fbc1ac9c8c21f645978933a78229380e9a",
+    "test_rows.jsonl": "882818ea2ba4c9add25afba973bf8e4b51653749b70be9b65f7940ca5efc5553"
+  },
+  "recipe_sha256": "3e55ddff3a9ff0e48cb0921046e10f304f5afa0046e6c533df9d810a23b9e4bc",
+  "unmatched_source_train_turns": 3588,
+  "train_turns_over_length": 7,
+  "files": {
+    "balanced_en/train_rows.jsonl": {
+      "rows": 1000,
+      "groups": 169,
+      "language_counts": {
+        "en": 1000
+      },
+      "empty_targets": 200,
+      "multiple_acts": 50,
+      "rows_with_attributes": 300,
+      "slots": {
+        "symptom": 485,
+        "habit": 58,
+        "symptom (dermatology)": 22,
+        "medication": 44,
+        "exposure": 44,
+        "medical history": 104,
+        "basic information": 3,
+        "residence": 15,
+        "other": 10,
+        "family history": 28,
+        "medical test": 10,
+        "occupation": 10,
+        "travel": 18
+      },
+      "attributes": {
+        "when check": 70,
+        "progression check": 14,
+        "characteristics check": 21,
+        "duration check": 5,
+        "location check": 52,
+        "ana factors check": 53,
+        "frequency check": 27,
+        "other check": 12,
+        "value check": 7,
+        "color check": 8,
+        "where check": 6,
+        "volume check": 7,
+        "destination check": 3,
+        "status check": 10,
+        "response to check": 6,
+        "since when check": 5,
+        "impact check": 5,
+        "exposure check": 1,
+        "how check": 2
+      },
+      "sha256": "f17d0b65a978e8b56ead7138e1d8edfd75cc531123606a2fdbec5901aa80eb9b"
+    },
+    "valid_loss_rows.jsonl": {
+      "rows": 32,
+      "groups": 9,
+      "language_counts": {
+        "en": 32
+      },
+      "empty_targets": 5,
+      "multiple_acts": 1,
+      "rows_with_attributes": 6,
+      "slots": {
+        "exposure": 1,
+        "habit": 2,
+        "symptom": 20,
+        "symptom (dermatology)": 1,
+        "medical history": 4,
+        "medication": 1
+      },
+      "attributes": {
+        "location check": 3,
+        "when check": 2,
+        "ana factors check": 1,
+        "frequency check": 1
+      },
+      "sha256": "902ed56e893fbea6c570a4b8900f795387ef605d0d442a7a70a5698d7aba0df1"
+    }
+  }
+}
