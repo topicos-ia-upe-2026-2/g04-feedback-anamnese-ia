@@ -131,15 +131,15 @@ def test_training_metrics_are_written_without_external_telemetry(tmp_path):
 
 
 def test_real_tokenizer_supervised_target_is_json_without_hidden_reasoning():
-    from huggingface_hub import try_to_load_from_cache
-    from transformers import AutoTokenizer
+    hub = pytest.importorskip('huggingface_hub')
+    transformers = pytest.importorskip('transformers')
 
     model = importlib.import_module('motor.model')
-    cached = try_to_load_from_cache(model.MODEL_ID, 'tokenizer_config.json', revision=model.MODEL_REVISION)
+    cached = hub.try_to_load_from_cache(model.MODEL_ID, 'tokenizer_config.json', revision=model.MODEL_REVISION)
     if not isinstance(cached, str):
         pytest.skip('Integration test requires the pinned tokenizer in local HF cache')
     from pathlib import Path
-    tokenizer = AutoTokenizer.from_pretrained(str(Path(cached).parent), local_files_only=True)
+    tokenizer = transformers.AutoTokenizer.from_pretrained(str(Path(cached).parent), local_files_only=True)
     messages = model.build_messages('Do you smoke?')
     original_prefix = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_dict=False)
     if hasattr(model, 'configure_tokenizer'):
