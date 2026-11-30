@@ -6,13 +6,11 @@ Projeto aplicado da disciplina **Tópicos Avançados em Inteligência Artificial
 |---|---|
 | G04 | Leonardo Marcelo (@LeonardoMarcelo), André Lucas (@andredutradev) |
 
-**Etapa atual:** E2 · Dados preparados e primeira adaptação. Relatório: [`docs/E2-modelo-dados.md`](docs/E2-modelo-dados.md) · [PDF](docs/E2-modelo-dados.pdf).
-Definição do projeto (E1): [`docs/E1-definicao.md`](docs/E1-definicao.md) · [PDF](docs/E1-definicao.pdf).
+**Etapa atual** · [E3 — Protótipo de feedback em português, resultados e pendências](docs/E3-aplicacao.md).
 
-> **Em uma frase:** a partir do áudio da anamnese que o estudante de medicina faz com um paciente real, o sistema
-> transcreve a entrevista, identifica o que cada pergunta do estudante investigou (Qwen3-4B-Instruct-2507 ajustado com
-> LoRA sobre o corpus MediTOD) e devolve um feedback sobre cada interação, com o que ele acertou, o que precisa melhorar
-> e o que deixou de investigar. **Não diagnostica, não prescreve e não recomenda conduta.**
+[Definição do projeto (E1)](docs/E1-definicao.md) · [Dados preparados e primeira adaptação (E2)](docs/E2-modelo-dados.md) · [Executar o protótipo](docs/classificacao-piloto-pt.md#base-de-classificação-em-português)
+
+> **Protótipo da E3.** A partir da transcrição revisada de uma anamnese, o motor identifica o que cada pergunta do estudante investigou e cruza os resultados com um roteiro. O feedback indica as evidências de cada item e sinaliza trechos que precisam de revisão.
 
 | Ficha rápida | |
 |---|---|
@@ -22,7 +20,7 @@ Definição do projeto (E1): [`docs/E1-definicao.md`](docs/E1-definicao.md) · [
 | Saída | Feedback sobre cada interação e pergunta + resumo: acertos, o que errou ou precisa melhorar, o que deixou de fazer |
 | Artigo-base | Saley et al. (2024). *MediTOD*. EMNLP. [doi:10.18653/v1/2024.emnlp-main.936](https://doi.org/10.18653/v1/2024.emnlp-main.936) |
 | Modelo | [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) (Apache-2.0), LoRA sobre pesos 4-bit em MLX · Whisper large-v3-turbo (MIT) na transcrição, sem ajuste |
-| Dados | MediTOD `raw_data/` (diálogos + anotações CMAS) · Fareez et al. (2022), CC0, áudios simulados · versão em português por tradução (hipótese) |
+| Dados | MediTOD `raw_data/` (diálogos + anotações CMAS) · Fareez et al. (2022), CC0, áudios simulados · subconjuntos traduzidos para português e diálogos simulados escritos em português |
 | Baseline | Mesmo Qwen sem adaptador (+ regras simples, se executadas) |
 | Métricas | Precisão, recall e F1 dos rótulos `inquire` (inglês e português traduzido); validade de JSON; latência e memória |
 
