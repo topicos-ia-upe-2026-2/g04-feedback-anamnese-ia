@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "status": "candidato_validacao",
+  "model_id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "type_model": {
+    "path": "configs/tipo_trechos_pt_limiar_028.json",
+    "sha256": "bffc10186424a29dfbe12e8d4a9ec0c57241a8c1f62103104587f0b9cfa20c39"
+  },
+  "aliases": {
+    "path": "configs/cmas_equivalencias_v4.json",
+    "sha256": "6fc85d0ad489966ca746faf7273003ed3cc92d4c0bfe7e5b07a8deb01cd9c272"
+  },
+  "systems": {
+    "candidate": {
+      "weights": "artifacts/classificacao-piloto-v2/balanced_pt/adapters/0000700_adapters.safetensors",
+      "context": "presenca_temporal",
+      "adapter_hashes": {
+        "adapter_config.json": "ea6c4443d43933e420a1190c3051c4cf5af0d5196db8c299452aa2f5df6db982",
+        "0000700_adapters.safetensors": "d9064e0fcc28c7a3be2b25f8978bf8a22250fbebcea55d89d863245f7efe1b06"
+      }
+    },
+    "lora04": {
+      "weights": "artifacts/lora04/melhor/adapters.safetensors",
+      "context": "duas_falas",
+      "adapter_hashes": {
+        "adapter_config.json": "d4052f8ec435d71e915a2c00462a98e0880ef3d4a81c9bf32757c0cc96d51dcd",
+        "adapters.safetensors": "3ff4981e945af18080bd4e2373192201348249267f9fa091314608d49844a38d"
+      }
+    }
+  },
+  "canonicalize_values": true
+}

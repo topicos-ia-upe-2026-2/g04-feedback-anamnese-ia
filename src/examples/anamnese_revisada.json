@@ -1,0 +1,14 @@
+{
+  "dialogue_id": "demonstracao-respiratoria",
+  "turns": [
+    {"id": "1", "speaker": "student", "text": "Boa tarde, fique à vontade."},
+    {"id": "2", "speaker": "patient", "text": "Vim porque estou tossindo bastante."},
+    {"id": "3", "speaker": "student", "text": "Quando a tosse começou?"},
+    {"id": "4", "speaker": "patient", "text": "Começou no domingo."},
+    {"id": "5", "speaker": "student", "text": "E a tosse já dura quantos dias?"},
+    {"id": "6", "speaker": "patient", "text": "Quatro dias. Posso beber água?"},
+    {"id": "7", "speaker": "student", "text": "Claro. Você está usando algum medicamento?"},
+    {"id": "8", "speaker": "patient", "text": "Não, nenhum medicamento."},
+    {"id": "9", "speaker": "student", "text": "Obrigada. Vou anotar aqui."}
+  ]
+}
