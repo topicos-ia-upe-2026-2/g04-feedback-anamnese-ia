@@ -1,0 +1,1201 @@
+[
+  {
+    "dialogue_id": "pilotot-cozinha",
+    "contrast_group": "pilotot-cozinha",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Quando fico na cozinha fecho um olho para ler a receita.",
+        "source_role": "patient"
+      },
+      {
+        "id": "2",
+        "text": "Qual olho fica com a visão borrada?",
+        "source_role": "student"
+      },
+      {
+        "id": "3",
+        "text": "O esquerdo.",
+        "source_role": "patient"
+      },
+      {
+        "id": "4",
+        "text": "Diga quando começou a visão borrada.",
+        "source_role": "student"
+      },
+      {
+        "id": "5",
+        "text": "No começo de outubro.",
+        "source_role": "patient"
+      },
+      {
+        "id": "6",
+        "text": "Usa óculos para ler?",
+        "source_role": "student"
+      },
+      {
+        "id": "7",
+        "text": "Uso uns que ganhei.",
+        "source_role": "patient"
+      },
+      {
+        "id": "8",
+        "text": "Falamos da visão borrada. E quanto tempo dura de cada vez?",
+        "source_role": "student"
+      },
+      {
+        "id": "9",
+        "text": "Até eu sair daquele lugar.",
+        "source_role": "patient"
+      },
+      {
+        "id": "10",
+        "text": "A luz da cozinha piora a visão borrada?",
+        "source_role": "student"
+      },
+      {
+        "id": "11",
+        "text": "Não sei, de dia também acontece.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-marcenaria",
+    "contrast_group": "pilotot-marcenaria",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Com o que você trabalha?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Trabalho fazendo estantes.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Você fica exposto ao pó da madeira?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Na parte do corte. Sinto o nariz fechar depois.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "Conte com que frequência o nariz entope.",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Uma vez ou outra, na hora de voltar.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Quero retomar o nariz entupido. Quanto tempo dura?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Uns quarenta minutos.",
+        "source_role": "patient"
+      },
+      {
+        "id": "9",
+        "text": "O nariz entupido piora perto da serra?",
+        "source_role": "student"
+      },
+      {
+        "id": "10",
+        "text": "Sim. Só vou afastar a caixa daqui.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-vistoria",
+    "contrast_group": "pilotot-vistoria",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Vou abrir uma página para as suas respostas.",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Guardei os papéis naquela bolsa.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Você mediu a pressão hoje?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Medi. O papel está dobrado.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "E que valor apareceu?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Apareceu 135 por 85.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Você usa remédio para pressão?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Uso.",
+        "source_role": "patient"
+      },
+      {
+        "id": "9",
+        "text": "Com que frequência usa o remédio para pressão?",
+        "source_role": "student"
+      },
+      {
+        "id": "10",
+        "text": "Tomo todo dia. Tenho sentido a mão fria.",
+        "source_role": "patient"
+      },
+      {
+        "id": "11",
+        "text": "Pode colocar o papel na mesa?",
+        "source_role": "student"
+      },
+      {
+        "id": "12",
+        "text": "Posso.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-mata",
+    "contrast_group": "pilotot-mata",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Achei uma mancha vermelha na pele quando voltei da trilha.",
+        "source_role": "patient"
+      },
+      {
+        "id": "2",
+        "text": "Onde você foi nessa viagem?",
+        "source_role": "student"
+      },
+      {
+        "id": "3",
+        "text": "Fui para uma vila perto de Piranhas.",
+        "source_role": "patient"
+      },
+      {
+        "id": "4",
+        "text": "Você percebeu picada de inseto na trilha?",
+        "source_role": "student"
+      },
+      {
+        "id": "5",
+        "text": "Não, não percebi.",
+        "source_role": "patient"
+      },
+      {
+        "id": "6",
+        "text": "Em que parte do corpo apareceu a mancha?",
+        "source_role": "student"
+      },
+      {
+        "id": "7",
+        "text": "Na cintura.",
+        "source_role": "patient"
+      },
+      {
+        "id": "8",
+        "text": "A cor da mancha mudou desde então?",
+        "source_role": "student"
+      },
+      {
+        "id": "9",
+        "text": "Ficou mais escura.",
+        "source_role": "patient"
+      },
+      {
+        "id": "10",
+        "text": "Me descreva a superfície da mancha.",
+        "source_role": "student"
+      },
+      {
+        "id": "11",
+        "text": "É lisa, sem casca.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-barca",
+    "contrast_group": "pilotot-barca",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Você sentiu enjoo na barca?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Senti. Quando desci, tive um suor frio.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Desde quando o enjoo aparece em travessias?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Lembro de sentir no ano passado.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "Sobre aquele enjoo. Quanto tempo dura depois de descer?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Meia hora, por aí.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "O enjoo muda quando você olha pela janela?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Às vezes melhora.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-aluguel",
+    "contrast_group": "pilotot-aluguel",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Em que tipo de moradia você vive hoje?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Num apartamento. Mudei de lugar os documentos.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Tem mofo no quarto?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Atrás do armário.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "Seu nariz escorre quando fica no quarto?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Quando arrumo o armário, sim.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Descreva a cor do que sai do nariz.",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "É transparente.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-acordeom",
+    "contrast_group": "pilotot-acordeom",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Percebi um chiadinho no ouvido depois de ensaiar.",
+        "source_role": "patient"
+      },
+      {
+        "id": "2",
+        "text": "Em qual ouvido você ouve esse chiado?",
+        "source_role": "student"
+      },
+      {
+        "id": "3",
+        "text": "No direito.",
+        "source_role": "patient"
+      },
+      {
+        "id": "4",
+        "text": "O chiado no ouvido acontece quantas vezes no mês?",
+        "source_role": "student"
+      },
+      {
+        "id": "5",
+        "text": "Umas quatro vezes.",
+        "source_role": "patient"
+      },
+      {
+        "id": "6",
+        "text": "A música alta costuma piorar o chiado?",
+        "source_role": "student"
+      },
+      {
+        "id": "7",
+        "text": "Quando fico perto da caixa, piora.",
+        "source_role": "patient"
+      },
+      {
+        "id": "8",
+        "text": "Pode me dizer se o chiado atrapalha o sono?",
+        "source_role": "student"
+      },
+      {
+        "id": "9",
+        "text": "Às vezes eu demoro mais para dormir.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-travesseiro",
+    "contrast_group": "pilotot-travesseiro",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Alguém na sua família tem asma?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Meu irmão.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Você sente falta de ar quando deita?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Só quando estou de costas.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "Desde quando você percebe falta de ar nessa posição?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Não lembro direito. [interrompido].",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Foi feito algum exame do pulmão?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Fiz uma radiografia há dois anos.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-torneio",
+    "contrast_group": "pilotot-torneio",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Tive uma dor no tornozelo durante um jogo.",
+        "source_role": "patient"
+      },
+      {
+        "id": "2",
+        "text": "Onde exatamente a dor ficou no tornozelo?",
+        "source_role": "student"
+      },
+      {
+        "id": "3",
+        "text": "Do lado de fora.",
+        "source_role": "patient"
+      },
+      {
+        "id": "4",
+        "text": "Quando começou a dor no tornozelo?",
+        "source_role": "student"
+      },
+      {
+        "id": "5",
+        "text": "No começo do segundo tempo.",
+        "source_role": "patient"
+      },
+      {
+        "id": "6",
+        "text": "Diga o que faz piorar a dor no tornozelo.",
+        "source_role": "student"
+      },
+      {
+        "id": "7",
+        "text": "Pisar em falso.",
+        "source_role": "patient"
+      },
+      {
+        "id": "8",
+        "text": "A dor no tornozelo impediu você de voltar ao jogo?",
+        "source_role": "student"
+      },
+      {
+        "id": "9",
+        "text": "Sim, fiquei no banco.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-alpendre",
+    "contrast_group": "pilotot-alpendre",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Eu ouvi a vizinha dizer “Foi lá de novo?” antes de trazer o chá.",
+        "source_role": "patient"
+      },
+      {
+        "id": "2",
+        "text": "Entendi. Você fuma?",
+        "source_role": "student"
+      },
+      {
+        "id": "3",
+        "text": "Não fumo.",
+        "source_role": "patient"
+      },
+      {
+        "id": "4",
+        "text": "Alguém fuma dentro de casa?",
+        "source_role": "student"
+      },
+      {
+        "id": "5",
+        "text": "Meu cunhado, só na cozinha.",
+        "source_role": "patient"
+      },
+      {
+        "id": "6",
+        "text": "Você sente tosse quando tem fumaça por perto?",
+        "source_role": "student"
+      },
+      {
+        "id": "7",
+        "text": "Às vezes.",
+        "source_role": "patient"
+      },
+      {
+        "id": "8",
+        "text": "Qual é a frequência da tosse?",
+        "source_role": "student"
+      },
+      {
+        "id": "9",
+        "text": "Três vezes na semana, talvez.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-lanche",
+    "contrast_group": "pilotot-lanche",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Como descreveria a sensação de queimação?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "É como calor atrás do peito.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "O que piora a queimação?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Deitar depois de comer.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "Sobre a queimação. Quanto tempo dura?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Uma hora.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Você usa algum antiácido?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Não usei nenhum.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-feira",
+    "contrast_group": "pilotot-feira",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Fale da cor das fezes nessa última semana.",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Ficaram mais claras.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Notou sangue nas fezes?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Não.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "Quando começou a ter diarreia?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Depois da feira.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Quantas vezes por dia tem diarreia?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Três vezes. Vou guardar o recibo.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-noturno",
+    "contrast_group": "pilotot-noturno",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Você trabalha de madrugada?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Faço turno no hospital.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Quantas horas você dorme depois do plantão?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Cinco horas.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "O sono no trabalho piorou este mês?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Sim, fiquei sonolento duas vezes enquanto escrevia.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Isso atrapalhou seu trabalho?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Atrasei o relatório.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-casaco",
+    "contrast_group": "pilotot-casaco",
+    "turns": [
+      {
+        "id": "1",
+        "text": "No ônibus, a pele ficou cheia de bolinhas.",
+        "source_role": "patient"
+      },
+      {
+        "id": "2",
+        "text": "As bolinhas apareceram em qual parte do corpo?",
+        "source_role": "student"
+      },
+      {
+        "id": "3",
+        "text": "Aqui nos cotovelos.",
+        "source_role": "patient"
+      },
+      {
+        "id": "4",
+        "text": "Quando as bolinhas começaram a aparecer?",
+        "source_role": "student"
+      },
+      {
+        "id": "5",
+        "text": "Depois que peguei o ônibus.",
+        "source_role": "patient"
+      },
+      {
+        "id": "6",
+        "text": "O contato com o casaco piorou as bolinhas?",
+        "source_role": "student"
+      },
+      {
+        "id": "7",
+        "text": "Não sei.",
+        "source_role": "patient"
+      },
+      {
+        "id": "8",
+        "text": "Me descreva se as bolinhas têm algum líquido.",
+        "source_role": "student"
+      },
+      {
+        "id": "9",
+        "text": "Não tem líquido.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-oficina",
+    "contrast_group": "pilotot-oficina",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Você lembra o nome do produto que usou para limpar a peça?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Era um desengordurante.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Você teve ardor nos olhos depois do contato com o produto?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "No esquerdo.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "Quando começou o ardor no olho?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Na hora de lavar a peça.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "O ardor melhorou depois de enxaguar com água?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Diminuiu um pouco. Posso sentar mais perto?",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-retorno",
+    "contrast_group": "pilotot-retorno",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Você já tomou antibiótico para a infecção no ouvido?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Tomei no mês passado.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Por quantos dias tomou o antibiótico?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Por oito dias.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "Houve melhora com o antibiótico?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Só no início.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Você teve alguma cirurgia no ouvido?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Quando era criança, sim.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-pomar",
+    "contrast_group": "pilotot-pomar",
+    "turns": [
+      {
+        "id": "1",
+        "text": "A boca coçou depois que comi uma fruta no sítio.",
+        "source_role": "patient"
+      },
+      {
+        "id": "2",
+        "text": "Qual foi a fruta que você comeu?",
+        "source_role": "student"
+      },
+      {
+        "id": "3",
+        "text": "Um pedaço de caju.",
+        "source_role": "patient"
+      },
+      {
+        "id": "4",
+        "text": "Quais partes da boca coçaram?",
+        "source_role": "student"
+      },
+      {
+        "id": "5",
+        "text": "O céu da boca e a língua.",
+        "source_role": "patient"
+      },
+      {
+        "id": "6",
+        "text": "Quanto tempo durou a coceira?",
+        "source_role": "student"
+      },
+      {
+        "id": "7",
+        "text": "Dez minutos. Tive vontade de espirrar também.",
+        "source_role": "patient"
+      },
+      {
+        "id": "8",
+        "text": "Você já teve reação alérgica a alimentos?",
+        "source_role": "student"
+      },
+      {
+        "id": "9",
+        "text": "Não lembro de nenhuma.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-leitura",
+    "contrast_group": "pilotot-leitura",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Você tem dores de cabeça?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Vêm quase sempre no fim do dia.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "A dor de cabeça fica em que ponto?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Na testa.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "A leitura piora a dor de cabeça?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Se leio por bastante tempo, sim.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Qual é o efeito da dor de cabeça nas suas tarefas?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Eu paro o que estou fazendo.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-viagem",
+    "contrast_group": "pilotot-viagem",
+    "turns": [
+      {
+        "id": "1",
+        "text": "A que cidade você viajou na semana passada?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Fui a São Luís.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Onde você ficou hospedado?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Na casa de um amigo.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "Quando você sentiu febre pela primeira vez?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "No dia da volta.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "A que temperatura chegou a febre?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Medi 38,4 °C.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-lentes",
+    "contrast_group": "pilotot-lentes",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Meu olho fica vermelho quando tiro a lente.",
+        "source_role": "patient"
+      },
+      {
+        "id": "2",
+        "text": "Desde quando usa lentes de contato?",
+        "source_role": "student"
+      },
+      {
+        "id": "3",
+        "text": "Há dois anos.",
+        "source_role": "patient"
+      },
+      {
+        "id": "4",
+        "text": "Você lava as lentes com qual solução?",
+        "source_role": "student"
+      },
+      {
+        "id": "5",
+        "text": "Com uma solução transparente, não sei o nome.",
+        "source_role": "patient"
+      },
+      {
+        "id": "6",
+        "text": "A vermelhidão mudou nesses últimos dias?",
+        "source_role": "student"
+      },
+      {
+        "id": "7",
+        "text": "Aumentou de ontem para hoje.",
+        "source_role": "patient"
+      },
+      {
+        "id": "8",
+        "text": "Quanto tempo o olho permanece vermelho?",
+        "source_role": "student"
+      },
+      {
+        "id": "9",
+        "text": "Umas duas horas.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-cardapio",
+    "contrast_group": "pilotot-cardapio",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Você costuma ficar muito tempo sem comer?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Às vezes pulo o almoço.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Com que frequência pula o almoço?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Duas vezes na semana.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "Sente tontura nesses dias?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Sinto.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Você falou da tontura. E comer melhora?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Melhora depois que eu como alguma coisa.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-frasco",
+    "contrast_group": "pilotot-frasco",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Qual remédio você tomou para a dor?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "Um frasco de 0,5 mL por dose. [inaudível].",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "Fale de quanto em quanto tempo tomou esse remédio.",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "A cada seis horas.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "A dor melhorou depois do remédio?",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Não, não passou.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Em que parte do corpo estava a dor?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Na lombar.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-arquivo",
+    "contrast_group": "pilotot-arquivo",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Deixei na mesa uma ficha com “Assinou?” no rodapé.",
+        "source_role": "patient"
+      },
+      {
+        "id": "2",
+        "text": "Você fez exame de glicose no mês passado?",
+        "source_role": "student"
+      },
+      {
+        "id": "3",
+        "text": "Fiz.",
+        "source_role": "patient"
+      },
+      {
+        "id": "4",
+        "text": "Qual resultado veio?",
+        "source_role": "student"
+      },
+      {
+        "id": "5",
+        "text": "Acho que veio 94.",
+        "source_role": "patient"
+      },
+      {
+        "id": "6",
+        "text": "Além desse exame, fez ultrassom ou radiografia?",
+        "source_role": "student"
+      },
+      {
+        "id": "7",
+        "text": "Nenhum dos dois.",
+        "source_role": "patient"
+      },
+      {
+        "id": "8",
+        "text": "Posso registrar o que você lembra?",
+        "source_role": "student"
+      },
+      {
+        "id": "9",
+        "text": "Pode.",
+        "source_role": "patient"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "pilotot-garrafa",
+    "contrast_group": "pilotot-garrafa",
+    "turns": [
+      {
+        "id": "1",
+        "text": "Em que lugar você sente a dor ao engolir?",
+        "source_role": "student"
+      },
+      {
+        "id": "2",
+        "text": "No meio da garganta.",
+        "source_role": "patient"
+      },
+      {
+        "id": "3",
+        "text": "É a primeira vez que tem dor ao engolir?",
+        "source_role": "student"
+      },
+      {
+        "id": "4",
+        "text": "Tive algo parecido no inverno.",
+        "source_role": "patient"
+      },
+      {
+        "id": "5",
+        "text": "Diga se a dor ao engolir está piorando ou melhorando.",
+        "source_role": "student"
+      },
+      {
+        "id": "6",
+        "text": "Não piorou desde ontem.",
+        "source_role": "patient"
+      },
+      {
+        "id": "7",
+        "text": "Beber gelado muda a dor ao engolir?",
+        "source_role": "student"
+      },
+      {
+        "id": "8",
+        "text": "Água gelada alivia. Vou pegar minha garrafa.",
+        "source_role": "patient"
+      }
+    ]
+  }
+]

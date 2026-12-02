@@ -45,6 +45,9 @@ src/artifacts/
 # E2: manifestos, métricas, partições e IDs do piloto são evidência pequena e versionada
 !evidencias/**/*.json
 !src/configs/*.json
+!src/examples/classificacao_piloto/pacote_cego.json
+!src/examples/anamnese_revisada.json
+!src/examples/roteiro_respiratorio.json
 
 # Sistema operacional / editor
 .DS_Store

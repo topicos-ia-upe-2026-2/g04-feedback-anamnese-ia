@@ -1,0 +1,9 @@
+Estudante: Gostaria que me contasse quando a tosse começou.
+Paciente: Na terça. Depois de carregar as compras.
+Entrevistadora: Sobre a tosse.
+  E quanto tempo durou?
+Paciente: Uns dez minutos.
+Médico(a): Você não tomou
+   0,5 mL do xarope ontem?
+Paciente: Não tomei. [inaudível].
+Estudante: Posso anotar agora?

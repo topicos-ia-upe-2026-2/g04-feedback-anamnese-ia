@@ -32,6 +32,10 @@ SYSTEM_PROMPT = (
 class ModelOutputError(ValueError):
     """Generation cannot be trusted as a valid list of inquiry acts."""
 
+    def __init__(self, message, code='esquema_cmas_invalido'):
+        super().__init__(message)
+        self.code = code
+
 
 def configure_tokenizer(tokenizer):
     template = (Path(__file__).resolve().parents[1] / 'configs/chat_template_oficial.jinja').read_text()
@@ -52,10 +56,12 @@ def build_messages(text, history=None):
             raise TypeError('Invalid history turn')
         if turn.get('speaker') not in ('doctor', 'student', 'patient'):
             raise ValueError('Invalid history speaker')
+    recent = [{**turn, 'speaker': 'doctor' if turn['speaker'] == 'student' else turn['speaker']}
+              for turn in history[-2:]]
     return [
         {'role': 'system', 'content': SYSTEM_PROMPT},
         {'role': 'user', 'content': json.dumps(
-            {'history': history[-2:], 'current_doctor_turn': text}, ensure_ascii=False)},
+            {'history': recent, 'current_doctor_turn': text}, ensure_ascii=False)},
     ]
 
 
@@ -71,7 +77,11 @@ def parse_output(raw):
     try:
         acts = json.loads(raw, object_pairs_hook=strict_object)
     except (TypeError, json.JSONDecodeError) as exc:
-        raise ModelOutputError('Model output is not strict JSON') from exc
+        raise ModelOutputError('Model output is not strict JSON', 'json_cmas_invalido') from exc
+    return validate_acts(acts)
+
+
+def validate_acts(acts):
     if not isinstance(acts, list):
         raise ModelOutputError('Expected JSON array')
     for act in acts:
@@ -86,21 +96,28 @@ def parse_output(raw):
     return acts
 
 
+def pinned_model_path():
+    from huggingface_hub import snapshot_download
+
+    return snapshot_download(MODEL_ID, revision=MODEL_REVISION)
+
+
 class MLXExtractor:
     """Callable backend; loads weights once and serializes GPU access."""
 
     def __init__(self, adapter_path=None, model_path=None, max_tokens=192):
-        from huggingface_hub import snapshot_download
         from mlx_lm import load
 
         self.lock = RLock()
         self.max_tokens = max_tokens
-        path = model_path or os.environ.get('CMAS_MODEL_PATH') or snapshot_download(
-            MODEL_ID, revision=MODEL_REVISION)
+        path = model_path or os.environ.get('CMAS_MODEL_PATH') or pinned_model_path()
         self.model, self.tokenizer = load(path, adapter_path=adapter_path)
         configure_tokenizer(self.tokenizer)
 
     def generate_raw(self, text, history=None):
+        return self.generate_messages(build_messages(text, history))
+
+    def generate_messages(self, messages):
         import mlx.core as mx
         from mlx_lm import generate
         from mlx_lm.sample_utils import make_sampler
@@ -108,7 +125,7 @@ class MLXExtractor:
         with self.lock:
             mx.random.seed(42)
             prompt = self.tokenizer.apply_chat_template(
-                build_messages(text, history), tokenize=False, add_generation_prompt=True)
+                messages, tokenize=False, add_generation_prompt=True)
             return generate(self.model, self.tokenizer, prompt=prompt,
                             max_tokens=self.max_tokens, sampler=make_sampler(temp=0),
                             verbose=False)

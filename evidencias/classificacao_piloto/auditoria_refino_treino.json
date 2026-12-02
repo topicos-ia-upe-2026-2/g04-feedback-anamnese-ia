@@ -1,0 +1,1293 @@
+{
+  "source_sha256": {
+    "data/prepared/train_rows.jsonl": "b7a28679bb5f689f5995d125e40dde3681381ade3199ee5602e9a31d755143f7",
+    "data/raw/dialogs.json": "9d79ecaa10e8da630f9accdb52a1be9a7b9bd812b9e3d19b77579e320a4123b6",
+    "data/classificacao-piloto-v2/bilingue/balanced_pt/train_rows.jsonl": "e3f82b8ad65f120f8fae6a1c341c8a89b559b638e8c773eb01993c3db492eaa8",
+    "data/classificacao-piloto-v2/bilingue/valid_loss_rows.jsonl": "902ed56e893fbea6c570a4b8900f795387ef605d0d442a7a70a5698d7aba0df1",
+    "examples/classificacao_piloto/valid.jsonl": "f51239300a69cf3f16fe4d7d63a3009e858cb54c314564f014373c9e4afec2ea",
+    "../evidencias/classificacao_piloto/validacao_cmas_candidato_v1.json": "9f3fcc325db36d0af7b362d6f0b3bc923aae45de4223bf7294c86ad1cd104e13",
+    "../evidencias/classificacao_piloto/auditoria_bilingue_700.json": "bda7887d060eeff59c7bd88177c6d85bd9cbc195b83640f21930b277f9282517",
+    "artifacts/classificacao-piloto-v2/balanced_pt/training.json": "4a985887a5d149ec9a687652c2fce3ce9715f0ec69eacb2e9c9c1fb35578d46c",
+    "examples/anamneses_trechos_pt/train.jsonl": "80d73ae99ae19bf57b74b10cc2fc879a489e6480810654aac402052b7c9342fe",
+    "examples/classificacao_piloto/train_extra.jsonl": "016b7641747bbbcbffe839fc006a94de857b6ec20cf4a4782bc1ca66862c2fe3"
+  },
+  "meditod_train": {
+    "prepared": 8940,
+    "validated": 8940,
+    "source_exclusions": 0,
+    "excluded_by_segment_filter": 3588,
+    "more_than_one_segment": 3495,
+    "over_token_limit": 7,
+    "eligible": {
+      "rows": 5345,
+      "dialogues": 186,
+      "empty": 639,
+      "attributes_focus": {
+        "duration check": 17,
+        "since when check": 9,
+        "impact check": 9,
+        "characteristics check": 80,
+        "progression check": 60,
+        "when check": 265,
+        "ana factors check": 161
+      },
+      "attribute_dialogues": {
+        "duration check": 17,
+        "since when check": 9,
+        "impact check": 9,
+        "characteristics check": 69,
+        "progression check": 51,
+        "when check": 134,
+        "ana factors check": 88
+      },
+      "categories_focus": {
+        "symptom": 2615,
+        "exposure": 230,
+        "family history": 208,
+        "medication": 255,
+        "habit": 390
+      }
+    },
+    "eligible_unused": {
+      "rows": 4345,
+      "dialogues": 186,
+      "empty": 439,
+      "attributes_focus": {
+        "duration check": 12,
+        "since when check": 4,
+        "impact check": 4,
+        "characteristics check": 59,
+        "progression check": 46,
+        "when check": 195,
+        "ana factors check": 108
+      },
+      "attribute_dialogues": {
+        "duration check": 12,
+        "since when check": 4,
+        "impact check": 4,
+        "characteristics check": 49,
+        "progression check": 41,
+        "when check": 115,
+        "ana factors check": 77
+      },
+      "categories_focus": {
+        "symptom": 2162,
+        "exposure": 186,
+        "family history": 181,
+        "medication": 212,
+        "habit": 332
+      }
+    },
+    "selected_en": {
+      "rows": 500,
+      "dialogues": 172,
+      "empty": 100,
+      "attributes_focus": {
+        "duration check": 4,
+        "since when check": 3,
+        "impact check": 3,
+        "characteristics check": 7,
+        "progression check": 6,
+        "when check": 38,
+        "ana factors check": 25
+      },
+      "attribute_dialogues": {
+        "duration check": 4,
+        "since when check": 3,
+        "impact check": 3,
+        "characteristics check": 7,
+        "progression check": 6,
+        "when check": 33,
+        "ana factors check": 21
+      },
+      "categories_focus": {
+        "symptom": 230,
+        "exposure": 22,
+        "family history": 14,
+        "medication": 23,
+        "habit": 30
+      }
+    },
+    "selected_pt": {
+      "rows": 500,
+      "dialogues": 165,
+      "empty": 100,
+      "attributes_focus": {
+        "duration check": 1,
+        "since when check": 2,
+        "impact check": 2,
+        "characteristics check": 14,
+        "progression check": 8,
+        "when check": 32,
+        "ana factors check": 28
+      },
+      "attribute_dialogues": {
+        "duration check": 1,
+        "since when check": 2,
+        "impact check": 2,
+        "characteristics check": 14,
+        "progression check": 7,
+        "when check": 30,
+        "ana factors check": 26
+      },
+      "categories_focus": {
+        "symptom": 223,
+        "exposure": 22,
+        "family history": 13,
+        "medication": 20,
+        "habit": 28
+      }
+    },
+    "loss_en": {
+      "rows": 32,
+      "dialogues": 11,
+      "empty": 5,
+      "attributes_focus": {
+        "duration check": 0,
+        "since when check": 0,
+        "impact check": 0,
+        "characteristics check": 0,
+        "progression check": 0,
+        "when check": 2,
+        "ana factors check": 1
+      },
+      "attribute_dialogues": {
+        "duration check": 0,
+        "since when check": 0,
+        "impact check": 0,
+        "characteristics check": 0,
+        "progression check": 0,
+        "when check": 2,
+        "ana factors check": 1
+      },
+      "categories_focus": {
+        "symptom": 19,
+        "exposure": 1,
+        "family history": 0,
+        "medication": 1,
+        "habit": 2
+      }
+    },
+    "trained_examples_at_800": 800,
+    "candidate_step": 700
+  },
+  "pilot_router": {
+    "train": {
+      "dialogues": 52,
+      "types": {
+        "outra_fala": 90,
+        "relato_espontaneo": 69,
+        "pergunta": 166,
+        "resposta": 165
+      },
+      "contextual_student_questions": 0,
+      "same_turn_student_questions": 0
+    },
+    "validation": {
+      "dialogues": 8,
+      "types": {
+        "relato_espontaneo": 6,
+        "pergunta": 33,
+        "resposta": 33,
+        "outra_fala": 11
+      },
+      "contextual_student_questions": 7,
+      "same_turn_student_questions": 6
+    },
+    "metrics": {
+      "macro_f1": 0.8285353535353536,
+      "coverage": 0.9156626506024096,
+      "gate": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "per_type": {
+        "pergunta": {
+          "tp": 33,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "resposta": {
+          "tp": 32,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9696969696969697,
+          "recall": 0.9696969696969697,
+          "f1": 0.9696969696969697
+        },
+        "relato_espontaneo": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.6666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.4444444444444444
+        },
+        "outra_fala": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8181818181818182,
+          "f1": 0.9
+        }
+      },
+      "error_reasons": {
+        "baixa_confianca_tipo": 6,
+        "fala_inaudivel": 1
+      }
+    },
+    "type_errors": {
+      "relato_espontaneo -> sem_tipo": 4,
+      "outra_fala -> sem_tipo": 2,
+      "sem_tipo -> resposta": 1,
+      "resposta -> sem_tipo": 1,
+      "sem_tipo -> relato_espontaneo": 1
+    }
+  },
+  "cmas_validation": {
+    "raw_attribute_f1": 0.4081632653061225,
+    "raw_attribute_label_only_f1": 0.7755102040816326,
+    "questions": 32,
+    "exact_concept_f1": 0.6333333333333333,
+    "exact_attribute_f1": 0.625,
+    "equivalent_concept_f1": 1.0,
+    "equivalent_attribute_f1": 1.0,
+    "exact_questions": 21
+  },
+  "router_threshold_experiment": {
+    "evaluation": "Apenas tipos e encaminhamento. Rastros com extrator simulado, sem inferência CMAS.",
+    "classifier_sha256": "6577e4ae225e9fe0f41f8b486b957174b20adc925a88f52f9ea8616c2d7bfc4f",
+    "profile_sha256": "2b8e8eb93fa42cb64f4f1a02940ae89642bababf063465968def29fa2594e2f9",
+    "pilot_validation_sha256": "f51239300a69cf3f16fe4d7d63a3009e858cb54c314564f014373c9e4afec2ea",
+    "historical_validation_sha256": "44b936f63ad32e0127a2bb1962a9f8678cd049e0d1c29bb5d207c65c6c6fb96b",
+    "pilot_dialogues": 8,
+    "historical_dialogues": 12,
+    "disjoint_from_training_and_each_other": true,
+    "conditions": {
+      "0.3": {
+        "pilot": {
+          "macro_f1": 0.8285353535353536,
+          "coverage": 0.9156626506024096,
+          "per_type": {
+            "pergunta": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 32,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9696969696969697,
+              "recall": 0.9696969696969697,
+              "f1": 0.9696969696969697
+            },
+            "relato_espontaneo": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 4,
+              "precision": 0.6666666666666666,
+              "recall": 0.3333333333333333,
+              "f1": 0.4444444444444444
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.8181818181818182,
+              "f1": 0.9
+            }
+          },
+          "gate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 48
+        },
+        "legacy": {
+          "macro_f1": 0.9599624060150376,
+          "coverage": 0.9553571428571429,
+          "per_type": {
+            "pergunta": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 37,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.9487179487179487,
+              "f1": 0.9736842105263158
+            },
+            "relato_espontaneo": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "f1": 0.9714285714285714
+            },
+            "outra_fala": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1.0,
+              "recall": 0.8095238095238095,
+              "f1": 0.8947368421052632
+            }
+          },
+          "gate": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 26
+        },
+        "critical": {
+          "passed": 19,
+          "total": 19
+        }
+      },
+      "0.295": {
+        "pilot": {
+          "macro_f1": 0.8674242424242424,
+          "coverage": 0.927710843373494,
+          "per_type": {
+            "pergunta": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 32,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9696969696969697,
+              "recall": 0.9696969696969697,
+              "f1": 0.9696969696969697
+            },
+            "relato_espontaneo": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 3,
+              "precision": 0.75,
+              "recall": 0.5,
+              "f1": 0.6
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.8181818181818182,
+              "f1": 0.9
+            }
+          },
+          "gate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 48
+        },
+        "legacy": {
+          "macro_f1": 0.9599624060150376,
+          "coverage": 0.9553571428571429,
+          "per_type": {
+            "pergunta": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 37,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.9487179487179487,
+              "f1": 0.9736842105263158
+            },
+            "relato_espontaneo": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "f1": 0.9714285714285714
+            },
+            "outra_fala": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1.0,
+              "recall": 0.8095238095238095,
+              "f1": 0.8947368421052632
+            }
+          },
+          "gate": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 26
+        },
+        "critical": {
+          "passed": 19,
+          "total": 19
+        }
+      },
+      "0.29": {
+        "pilot": {
+          "macro_f1": 0.8992424242424242,
+          "coverage": 0.9397590361445783,
+          "per_type": {
+            "pergunta": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 32,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9696969696969697,
+              "recall": 0.9696969696969697,
+              "f1": 0.9696969696969697
+            },
+            "relato_espontaneo": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.8,
+              "recall": 0.6666666666666666,
+              "f1": 0.7272727272727272
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.8181818181818182,
+              "f1": 0.9
+            }
+          },
+          "gate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 48
+        },
+        "legacy": {
+          "macro_f1": 0.9670474262579526,
+          "coverage": 0.9642857142857143,
+          "per_type": {
+            "pergunta": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 37,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.9487179487179487,
+              "f1": 0.9736842105263158
+            },
+            "relato_espontaneo": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "f1": 0.9714285714285714
+            },
+            "outra_fala": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.923076923076923
+            }
+          },
+          "gate": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 26
+        },
+        "critical": {
+          "passed": 19,
+          "total": 19
+        }
+      },
+      "0.285": {
+        "pilot": {
+          "macro_f1": 0.9097319347319347,
+          "coverage": 0.963855421686747,
+          "per_type": {
+            "pergunta": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 32,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9696969696969697,
+              "recall": 0.9696969696969697,
+              "f1": 0.9696969696969697
+            },
+            "relato_espontaneo": {
+              "tp": 5,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.7142857142857143,
+              "recall": 0.8333333333333334,
+              "f1": 0.7692307692307692
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.8181818181818182,
+              "f1": 0.9
+            }
+          },
+          "gate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 48
+        },
+        "legacy": {
+          "macro_f1": 0.9737781954887218,
+          "coverage": 0.9732142857142857,
+          "per_type": {
+            "pergunta": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 37,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.9487179487179487,
+              "f1": 0.9736842105263158
+            },
+            "relato_espontaneo": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "f1": 0.9714285714285714
+            },
+            "outra_fala": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.9047619047619048,
+              "f1": 0.9500000000000001
+            }
+          },
+          "gate": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 26
+        },
+        "critical": {
+          "passed": 19,
+          "total": 19
+        }
+      },
+      "0.28": {
+        "pilot": {
+          "macro_f1": 0.9097319347319347,
+          "coverage": 0.963855421686747,
+          "per_type": {
+            "pergunta": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 32,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9696969696969697,
+              "recall": 0.9696969696969697,
+              "f1": 0.9696969696969697
+            },
+            "relato_espontaneo": {
+              "tp": 5,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.7142857142857143,
+              "recall": 0.8333333333333334,
+              "f1": 0.7692307692307692
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.8181818181818182,
+              "f1": 0.9
+            }
+          },
+          "gate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 48
+        },
+        "legacy": {
+          "macro_f1": 0.9862781954887219,
+          "coverage": 0.9910714285714286,
+          "per_type": {
+            "pergunta": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 37,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.9487179487179487,
+              "f1": 0.9736842105263158
+            },
+            "relato_espontaneo": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "f1": 0.9714285714285714
+            },
+            "outra_fala": {
+              "tp": 21,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "gate": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 26
+        },
+        "critical": {
+          "passed": 19,
+          "total": 19
+        }
+      },
+      "0.275": {
+        "pilot": {
+          "macro_f1": 0.9097319347319347,
+          "coverage": 0.963855421686747,
+          "per_type": {
+            "pergunta": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 32,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9696969696969697,
+              "recall": 0.9696969696969697,
+              "f1": 0.9696969696969697
+            },
+            "relato_espontaneo": {
+              "tp": 5,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.7142857142857143,
+              "recall": 0.8333333333333334,
+              "f1": 0.7692307692307692
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.8181818181818182,
+              "f1": 0.9
+            }
+          },
+          "gate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 48
+        },
+        "legacy": {
+          "macro_f1": 0.9804642420003498,
+          "coverage": 1.0,
+          "per_type": {
+            "pergunta": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 37,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.9487179487179487,
+              "f1": 0.9736842105263158
+            },
+            "relato_espontaneo": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "f1": 0.9714285714285714
+            },
+            "outra_fala": {
+              "tp": 21,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9545454545454546,
+              "recall": 1.0,
+              "f1": 0.9767441860465117
+            }
+          },
+          "gate": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 26
+        },
+        "critical": {
+          "passed": 19,
+          "total": 19
+        }
+      },
+      "0.27": {
+        "pilot": {
+          "macro_f1": 0.9097319347319347,
+          "coverage": 0.963855421686747,
+          "per_type": {
+            "pergunta": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 32,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9696969696969697,
+              "recall": 0.9696969696969697,
+              "f1": 0.9696969696969697
+            },
+            "relato_espontaneo": {
+              "tp": 5,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.7142857142857143,
+              "recall": 0.8333333333333334,
+              "f1": 0.7692307692307692
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.8181818181818182,
+              "f1": 0.9
+            }
+          },
+          "gate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 48
+        },
+        "legacy": {
+          "macro_f1": 0.9804642420003498,
+          "coverage": 1.0,
+          "per_type": {
+            "pergunta": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 37,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.9487179487179487,
+              "f1": 0.9736842105263158
+            },
+            "relato_espontaneo": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "f1": 0.9714285714285714
+            },
+            "outra_fala": {
+              "tp": 21,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9545454545454546,
+              "recall": 1.0,
+              "f1": 0.9767441860465117
+            }
+          },
+          "gate": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 26
+        },
+        "critical": {
+          "passed": 19,
+          "total": 19
+        }
+      },
+      "0.26": {
+        "pilot": {
+          "macro_f1": 0.9174242424242425,
+          "coverage": 0.9879518072289156,
+          "per_type": {
+            "pergunta": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 32,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9696969696969697,
+              "recall": 0.9696969696969697,
+              "f1": 0.9696969696969697
+            },
+            "relato_espontaneo": {
+              "tp": 6,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.8181818181818182,
+              "f1": 0.9
+            }
+          },
+          "gate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 48
+        },
+        "legacy": {
+          "macro_f1": 0.9804642420003498,
+          "coverage": 1.0,
+          "per_type": {
+            "pergunta": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 37,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.9487179487179487,
+              "f1": 0.9736842105263158
+            },
+            "relato_espontaneo": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "f1": 0.9714285714285714
+            },
+            "outra_fala": {
+              "tp": 21,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9545454545454546,
+              "recall": 1.0,
+              "f1": 0.9767441860465117
+            }
+          },
+          "gate": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 26
+        },
+        "critical": {
+          "passed": 19,
+          "total": 19
+        }
+      },
+      "0.25": {
+        "pilot": {
+          "macro_f1": 0.9174242424242425,
+          "coverage": 0.9879518072289156,
+          "per_type": {
+            "pergunta": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 32,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9696969696969697,
+              "recall": 0.9696969696969697,
+              "f1": 0.9696969696969697
+            },
+            "relato_espontaneo": {
+              "tp": 6,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            "outra_fala": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.8181818181818182,
+              "f1": 0.9
+            }
+          },
+          "gate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 48
+        },
+        "legacy": {
+          "macro_f1": 0.9804642420003498,
+          "coverage": 1.0,
+          "per_type": {
+            "pergunta": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "resposta": {
+              "tp": 37,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.9487179487179487,
+              "f1": 0.9736842105263158
+            },
+            "relato_espontaneo": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "f1": 0.9714285714285714
+            },
+            "outra_fala": {
+              "tp": 21,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9545454545454546,
+              "recall": 1.0,
+              "f1": 0.9767441860465117
+            }
+          },
+          "gate": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "same_routed_spans": true,
+          "same_cmas_prompt_trace_with_stub": true,
+          "cmas_prompt_trace_length_with_stub": 26
+        },
+        "critical": {
+          "passed": 19,
+          "total": 19
+        }
+      }
+    }
+  },
+  "attribute_by_slot": {
+    "all_eligible": {
+      "duration check": {
+        "symptom": 17
+      },
+      "since when check": {
+        "medication": 9
+      },
+      "impact check": {
+        "medication": 9
+      }
+    },
+    "eligible_unused": {
+      "duration check": {
+        "symptom": 12
+      },
+      "since when check": {
+        "medication": 4
+      },
+      "impact check": {
+        "medication": 4
+      }
+    },
+    "selected_pt": {
+      "duration check": {
+        "symptom": 1
+      },
+      "since when check": {
+        "medication": 2
+      },
+      "impact check": {
+        "medication": 2
+      }
+    }
+  },
+  "sampling_feasibility": {
+    "scope": "Simulação no conjunto de treino; os sete textos substitutos têm rótulos MediTOD em inglês.",
+    "replacement_count": 7,
+    "same_portuguese_budget": true,
+    "same_categories_and_act_shapes": true,
+    "same_rows_with_attributes": true,
+    "pending": "Traduzir e revisar alvo e contexto, reconferir comprimento e treinar um adaptador separado.",
+    "simulated_pt_after_translation": {
+      "rows": 500,
+      "dialogues": 165,
+      "empty": 100,
+      "attributes_focus": {
+        "duration check": 8,
+        "since when check": 2,
+        "impact check": 2,
+        "characteristics check": 14,
+        "progression check": 8,
+        "when check": 28,
+        "ana factors check": 25
+      },
+      "attribute_dialogues": {
+        "duration check": 8,
+        "since when check": 2,
+        "impact check": 2,
+        "characteristics check": 14,
+        "progression check": 7,
+        "when check": 28,
+        "ana factors check": 23
+      },
+      "categories_focus": {
+        "symptom": 223,
+        "exposure": 22,
+        "family history": 13,
+        "medication": 20,
+        "habit": 28
+      }
+    }
+  },
+  "scope": {
+    "data": "Treino MediTOD local, treino simulado do classificador de tipos e duas partições brasileiras de validação.",
+    "path_base": "src/",
+    "training_run_in_this_audit": false,
+    "final_test_used": false,
+    "candidate_profile_changed": false
+  }
+}

@@ -3,4 +3,4 @@
 # A lista exata, resolvida no ambiente da execução registrada, está em src/requirements-ml.txt:
 #   uv venv --python 3.12 .venv
 #   uv pip install --python .venv/bin/python -r src/requirements-ml.txt
-# Este arquivo fica sem pacotes porque a CI (Ubuntu) só compila a sintaxe de src/ e o MLX-Metal não instala em Linux.
+# A CI instala pytest e NumPy à parte para testar o motor sem MLX-Metal.

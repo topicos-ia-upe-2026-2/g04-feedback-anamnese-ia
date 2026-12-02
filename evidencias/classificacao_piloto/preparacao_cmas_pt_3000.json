@@ -1,0 +1,422 @@
+{
+  "source_sha256": {
+    "dialogs.json": "9d79ecaa10e8da630f9accdb52a1be9a7b9bd812b9e3d19b77579e320a4123b6",
+    "train_rows.jsonl": "b7a28679bb5f689f5995d125e40dde3681381ade3199ee5602e9a31d755143f7",
+    "valid_rows.jsonl": "34aba5b162f78a90878e9a64a927e6fbc1ac9c8c21f645978933a78229380e9a",
+    "test_rows.jsonl": "882818ea2ba4c9add25afba973bf8e4b51653749b70be9b65f7940ca5efc5553"
+  },
+  "previous_train_sha256": "4a86485672a4c484eea24e0d50ce3a20b75b48f7ebb0b1019ba9663bb14a2b77",
+  "seed": 317,
+  "previous_reviewed_train_sha256": "d3debbbe537f1ae104e398b684c7c6d1ad4bcf9a62dbd62d93c0f6dc84026228",
+  "preparation_sha256": "1935b3b6f976d5a4d151386931c46f7aaa326eb5836d2e5011a845e7c7087f08",
+  "max_tokens": 512,
+  "new_pt": {
+    "rows": 1550,
+    "groups": 170,
+    "language_counts": {
+      "pt": 1550
+    },
+    "empty_targets": 185,
+    "multiple_acts": 24,
+    "rows_with_attributes": 480,
+    "slots": {
+      "medication": 76,
+      "symptom": 817,
+      "exposure": 73,
+      "residence": 29,
+      "symptom (dermatology)": 19,
+      "occupation": 17,
+      "travel": 23,
+      "medical history": 160,
+      "habit": 106,
+      "medical test": 15,
+      "family history": 48,
+      "other": 6
+    },
+    "attributes": {
+      "since when check": 2,
+      "impact check": 2,
+      "location check": 89,
+      "where check": 16,
+      "color check": 20,
+      "when check": 100,
+      "value check": 10,
+      "frequency check": 51,
+      "ana factors check": 74,
+      "status check": 19,
+      "progression check": 28,
+      "characteristics check": 41,
+      "other check": 17,
+      "response to check": 22,
+      "how check": 1,
+      "volume check": 1
+    }
+  },
+  "new_en": {
+    "rows": 250,
+    "groups": 127,
+    "language_counts": {
+      "en": 250
+    },
+    "empty_targets": 50,
+    "multiple_acts": 13,
+    "rows_with_attributes": 75,
+    "slots": {
+      "symptom": 129,
+      "medical history": 31,
+      "occupation": 4,
+      "habit": 8,
+      "symptom (dermatology)": 4,
+      "medication": 14,
+      "travel": 2,
+      "exposure": 5,
+      "other": 2,
+      "residence": 8,
+      "family history": 4,
+      "medical test": 2
+    },
+    "attributes": {
+      "location check": 16,
+      "when check": 15,
+      "other check": 7,
+      "frequency check": 8,
+      "characteristics check": 4,
+      "progression check": 1,
+      "status check": 1,
+      "ana factors check": 11,
+      "value check": 5,
+      "color check": 2,
+      "response to check": 5,
+      "duration check": 1,
+      "where check": 1,
+      "volume check": 1
+    }
+  },
+  "selection": {
+    "rows": 361,
+    "groups": 17,
+    "language_counts": {
+      "pt": 361
+    },
+    "empty_targets": 60,
+    "multiple_acts": 13,
+    "rows_with_attributes": 65,
+    "slots": {
+      "symptom": 186,
+      "medical history": 39,
+      "exposure": 17,
+      "medical test": 2,
+      "family history": 17,
+      "travel": 8,
+      "symptom (dermatology)": 5,
+      "medication": 21,
+      "occupation": 2,
+      "habit": 15,
+      "residence": 2
+    },
+    "attributes": {
+      "when check": 16,
+      "progression check": 6,
+      "ana factors check": 9,
+      "status check": 6,
+      "location check": 11,
+      "frequency check": 5,
+      "characteristics check": 4,
+      "color check": 1,
+      "since when check": 3,
+      "response to check": 4,
+      "other check": 1,
+      "impact check": 1,
+      "how check": 1,
+      "duration check": 1,
+      "volume check": 1
+    },
+    "sha256": "656e3e157189170d772ef118a99516a0f5f2e2378ab30000cf98bb051293a522"
+  },
+  "selection_not_in_previous_checkpoint_selection": {
+    "rows": 207,
+    "groups": 17,
+    "language_counts": {
+      "pt": 207
+    },
+    "empty_targets": 27,
+    "multiple_acts": 8,
+    "rows_with_attributes": 25,
+    "slots": {
+      "symptom": 109,
+      "medical history": 27,
+      "medical test": 1,
+      "family history": 12,
+      "exposure": 8,
+      "travel": 5,
+      "symptom (dermatology)": 5,
+      "medication": 11,
+      "habit": 7,
+      "residence": 2,
+      "occupation": 1
+    },
+    "attributes": {
+      "when check": 6,
+      "progression check": 1,
+      "ana factors check": 5,
+      "status check": 3,
+      "location check": 7,
+      "frequency check": 2,
+      "response to check": 2,
+      "since when check": 1,
+      "characteristics check": 1
+    }
+  },
+  "selection_outside_previous_monitor_groups": {
+    "rows": 205,
+    "groups": 11,
+    "language_counts": {
+      "pt": 205
+    },
+    "empty_targets": 34,
+    "multiple_acts": 9,
+    "rows_with_attributes": 41,
+    "slots": {
+      "symptom": 110,
+      "medical history": 18,
+      "exposure": 9,
+      "travel": 4,
+      "medication": 15,
+      "family history": 9,
+      "occupation": 1,
+      "habit": 11,
+      "symptom (dermatology)": 2,
+      "medical test": 1
+    },
+    "attributes": {
+      "when check": 10,
+      "progression check": 5,
+      "ana factors check": 4,
+      "characteristics check": 3,
+      "color check": 1,
+      "since when check": 3,
+      "location check": 4,
+      "frequency check": 3,
+      "response to check": 3,
+      "other check": 1,
+      "status check": 3,
+      "impact check": 1,
+      "how check": 1,
+      "duration check": 1,
+      "volume check": 1
+    }
+  },
+  "translations": {
+    "translations_opus.jsonl": "c95438885bd5f28fb4c8e2be27c9d7d8f827062cb1b80fce8157ee4cc3b07c40",
+    "translation_opus_exclusions.json": "3f608c492f328ec64c9da4eb7a0fcc19bb03ab934fab2d1cb5bf8c495b58275d",
+    "translation_opus_provenance.json": "ea729c57f209902e050641c0223ffb021272418d32e423bb34b448aa5a3e7c03",
+    "translation_requests.jsonl": "18a91f826a57ce1a3170f06812350775e093b6441b83d932d447d7e54bc06299"
+  },
+  "review_sha256": "9b87f0046936444533f7b58195d0801d6d9ca9c309b858968374a6a6340463fa",
+  "review_count": 61,
+  "review_sample_sha256": "bb5344b5f9544fc76503440ae21887360b551a2acbc30a16e4d57b9a499bd6d2",
+  "annotation_exclusions_count": 13,
+  "quality_exclusions": {
+    "new_train": 503,
+    "loss": 40,
+    "selection": 60
+  },
+  "files": {
+    "balanced_pt/train_rows.jsonl": {
+      "rows": 3000,
+      "groups": 171,
+      "language_counts": {
+        "en": 450,
+        "pt": 2550
+      },
+      "empty_targets": 475,
+      "multiple_acts": 94,
+      "rows_with_attributes": 923,
+      "slots": {
+        "medical history": 312,
+        "exposure": 129,
+        "symptom": 1523,
+        "family history": 87,
+        "occupation": 34,
+        "other": 22,
+        "symptom (dermatology)": 46,
+        "habit": 187,
+        "medication": 147,
+        "medical test": 27,
+        "travel": 53,
+        "residence": 52,
+        "basic information": 3
+      },
+      "attributes": {
+        "location check": 167,
+        "when check": 201,
+        "status check": 36,
+        "other check": 40,
+        "frequency check": 89,
+        "volume check": 10,
+        "where check": 28,
+        "color check": 33,
+        "ana factors check": 142,
+        "progression check": 49,
+        "response to check": 36,
+        "characteristics check": 67,
+        "since when check": 9,
+        "duration check": 15,
+        "value check": 21,
+        "impact check": 9,
+        "destination check": 3,
+        "how check": 2,
+        "exposure check": 1
+      },
+      "sha256": "f70e0898ad6077550badf258878d1ce3a54b5229dc9bab539fb166986a87df84"
+    },
+    "valid_loss_rows.jsonl": {
+      "rows": 32,
+      "groups": 4,
+      "language_counts": {
+        "pt": 32
+      },
+      "empty_targets": 6,
+      "multiple_acts": 1,
+      "rows_with_attributes": 12,
+      "slots": {
+        "symptom": 18,
+        "medication": 2,
+        "habit": 2,
+        "medical history": 1,
+        "exposure": 1,
+        "medical test": 1,
+        "basic information": 1,
+        "symptom (dermatology)": 1
+      },
+      "attributes": {
+        "when check": 4,
+        "frequency check": 3,
+        "location check": 3,
+        "ana factors check": 2
+      },
+      "sha256": "475ad35ef2462e1675b39c06b2edbbb9bd6252d9fe519abad458649a741e8986"
+    }
+  },
+  "manifest_sha256": "b4efbbc68c7c2898a49aa1aed09ddef0f0c60a2907273e887939d9b029395bdc",
+  "translation_diagnostics": {
+    "model": "Helsinki-NLP/opus-mt-tc-big-en-pt",
+    "revision": "9f2863d807ecf91a374bdbecb8d01e402e90622e",
+    "target_language": "pob",
+    "compute_type": "int8",
+    "beam_size": 4,
+    "ctranslate2_version": "4.9.1",
+    "model_sha256": "f1772ec97f6cb5b942bb6a5555a04272960a228a523f7ed47e24014236aa1716",
+    "converted_sha256": "5c2b607d9f0c00e935a00a497aa4c523225288697fbca57ddb7f9ee96fe80006"
+  },
+  "translation_requests": 7519,
+  "translation_outputs": 7474,
+  "audit_sample_rows": 135,
+  "translation_reviews_by_source": {
+    "conferencia_da_rodada_anterior": 17,
+    "conferencia_bilingue": 24,
+    "normalizacao_terminologica": 20
+  },
+  "reused_rows_revised": 7,
+  "explicit_current_annotation_exclusions": 5,
+  "removed_context_translations": 1,
+  "verified_disjoint_dialogue_groups": [
+    "training",
+    "loss_monitor",
+    "checkpoint_selection",
+    "meditod_historical_test"
+  ],
+  "languages": {
+    "pt": {
+      "rows": 2550,
+      "groups": 171,
+      "language_counts": {
+        "pt": 2550
+      },
+      "empty_targets": 385,
+      "multiple_acts": 71,
+      "rows_with_attributes": 784,
+      "slots": {
+        "exposure": 112,
+        "symptom": 1302,
+        "family history": 77,
+        "occupation": 28,
+        "other": 16,
+        "medical history": 259,
+        "symptom (dermatology)": 38,
+        "habit": 171,
+        "medication": 124,
+        "medical test": 23,
+        "travel": 47,
+        "residence": 41,
+        "basic information": 1
+      },
+      "attributes": {
+        "location check": 146,
+        "when check": 167,
+        "status check": 34,
+        "other check": 30,
+        "frequency check": 78,
+        "color check": 29,
+        "ana factors check": 120,
+        "progression check": 47,
+        "characteristics check": 59,
+        "since when check": 8,
+        "duration check": 12,
+        "value check": 14,
+        "where check": 25,
+        "response to check": 29,
+        "impact check": 8,
+        "volume check": 6,
+        "destination check": 2,
+        "how check": 1
+      }
+    },
+    "en": {
+      "rows": 450,
+      "groups": 153,
+      "language_counts": {
+        "en": 450
+      },
+      "empty_targets": 90,
+      "multiple_acts": 23,
+      "rows_with_attributes": 139,
+      "slots": {
+        "medical history": 53,
+        "symptom": 221,
+        "exposure": 17,
+        "habit": 16,
+        "family history": 10,
+        "medication": 23,
+        "basic information": 2,
+        "occupation": 6,
+        "other": 6,
+        "residence": 11,
+        "symptom (dermatology)": 8,
+        "medical test": 4,
+        "travel": 6
+      },
+      "attributes": {
+        "volume check": 4,
+        "where check": 3,
+        "response to check": 7,
+        "location check": 21,
+        "progression check": 2,
+        "color check": 4,
+        "when check": 34,
+        "frequency check": 11,
+        "ana factors check": 22,
+        "characteristics check": 8,
+        "other check": 10,
+        "how check": 1,
+        "value check": 7,
+        "duration check": 3,
+        "status check": 2,
+        "exposure check": 1,
+        "impact check": 1,
+        "destination check": 1,
+        "since when check": 1
+      }
+    }
+  }
+}

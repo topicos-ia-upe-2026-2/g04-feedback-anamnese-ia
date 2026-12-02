@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "concepts": [
+    {"slot": "symptom", "id": "shortness of breath", "aliases": ["dyspnea", "dyspnoea", "breathlessness", "falta de ar", "dispneia"]},
+    {"slot": "symptom", "id": "cough", "aliases": ["tosse"]},
+    {"slot": "symptom", "id": "itching", "aliases": ["pruritus", "coceira", "prurido"]},
+    {"slot": "symptom", "id": "nasal congestion", "aliases": ["stuffy nose", "blocked nose", "nariz entupido"]},
+    {"slot": "symptom", "id": "runny nose", "aliases": ["rhinorrhea", "rhinorrhoea", "coriza"]},
+    {"slot": "symptom", "id": "dizziness", "aliases": ["tontura"]},
+    {"slot": "symptom", "id": "nausea", "aliases": ["náusea", "enjoo"]},
+    {"slot": "symptom", "id": "headache", "aliases": ["dor de cabeça", "cefaleia"]},
+    {"slot": "symptom", "id": "tinnitus", "aliases": ["zumbido", "ringing in the ear", "ringing in the ears"]},
+    {"slot": "symptom (dermatology)", "id": "itching", "aliases": ["pruritus", "coceira", "prurido"]},
+    {"slot": "medication", "id": "eye drops", "aliases": ["eyedrops", "colírio"]},
+    {"slot": "medical test", "id": "x-ray", "aliases": ["x ray", "xray", "radiografia", "raio-x"]},
+    {"slot": "medical test", "id": "ultrasound", "aliases": ["ultrassom", "ultrasonography", "ultrassonografia"]}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "aligned_utterances": 1411,
+  "translated_training_targets": 500,
+  "generated_cache_count": 1373,
+  "reused_cache_count": 30,
+  "manually_recovered_count": 8,
+  "reviewed_count": 117,
+  "missing_count": 0,
+  "unresolved_review_count": 0,
+  "review_queue_reasons": {
+    "amostra_de_conceitos_e_atributos": 29,
+    "negacao": 13
+  },
+  "translation_provenance": {
+    "method": "local translation",
+    "model_id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "local_model_override": false,
+    "prompt_sha256": "a3c9e4bd8004aa71f7eda42c217efa41edc1c1eb0591e2a1c6e3161a5a013a32"
+  },
+  "hashes": {
+    "translation_requests.jsonl": "50178e2da5c969b7bd91f6bcfc3cdba70534905872ef051da4394ff99a0c2d06",
+    "translations.jsonl": "aeded262277b71c76cb689958fac1ab0f7d6ea18896c098622f744d44d52c8f7",
+    "translations_reused.jsonl": "6545528917d520d7ac4ccb0df8db0d7c3c025916a1af363705dcba41544575aa",
+    "revisadas.jsonl": "26ac711b6a5fc4d293b6ebc1a4fbb19e2df3ad2ac668735c7d4f37b5fd3aa829",
+    "translation_review.jsonl": "c4fed57bed4cb8e5427d3f93dee9d868e373483b95da091f0e7c2d1e4a57033a",
+    "bilingue/manifest.json": "5ae870bc007162461ed908d779d8fe272aac0f12fee559a00cc5218d41a6a69e"
+  }
+}

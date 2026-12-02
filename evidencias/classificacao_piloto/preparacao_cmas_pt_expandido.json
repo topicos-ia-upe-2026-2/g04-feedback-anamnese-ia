@@ -1,0 +1,297 @@
+{
+  "manifest_sha256": "1ad6443b60af44bd19a58564934d19a6c9ddb012fefdd3d24b629fc5bf034f62",
+  "source_sha256": {
+    "dialogs.json": "9d79ecaa10e8da630f9accdb52a1be9a7b9bd812b9e3d19b77579e320a4123b6",
+    "train_rows.jsonl": "b7a28679bb5f689f5995d125e40dde3681381ade3199ee5602e9a31d755143f7",
+    "valid_rows.jsonl": "34aba5b162f78a90878e9a64a927e6fbc1ac9c8c21f645978933a78229380e9a",
+    "test_rows.jsonl": "882818ea2ba4c9add25afba973bf8e4b51653749b70be9b65f7940ca5efc5553"
+  },
+  "previous_train_sha256": "e3f82b8ad65f120f8fae6a1c341c8a89b559b638e8c773eb01993c3db492eaa8",
+  "preparation_sha256": "fe751e742340f4101edc4ab53ddc648ae6f7ac30c5632a0f717d5aac25f6535c",
+  "translation": {
+    "model": "Helsinki-NLP/opus-mt-tc-big-en-pt",
+    "revision": "9f2863d807ecf91a374bdbecb8d01e402e90622e",
+    "target_language": "pob",
+    "compute_type": "int8",
+    "beam_size": 4,
+    "ctranslate2_version": "4.9.1",
+    "model_sha256": "f1772ec97f6cb5b942bb6a5555a04272960a228a523f7ed47e24014236aa1716",
+    "converted_sha256": "5c2b607d9f0c00e935a00a497aa4c523225288697fbca57ddb7f9ee96fe80006",
+    "requests": 2571,
+    "aligned_outputs": 2552,
+    "assistant_corrections": 26,
+    "assistant_corrections_sha256": "dfe9856f9bba13c57df715845e577d366757b5e74e49f6c618e4ce647ec55667",
+    "quality_checks": [
+      "source_sha256",
+      "numerical_tokens",
+      "negation",
+      "units",
+      "question_boundary",
+      "position_of_context",
+      "512_token_limit"
+    ],
+    "row_exclusions": {
+      "new_train": 134,
+      "loss": 16,
+      "selection": 33
+    },
+    "source_annotation_exclusions": {
+      "count": 8,
+      "sha256": "7011eabad94be75f2741dcedbbafbc7c0ef403baf2824e62a81736c75dee04f8"
+    }
+  },
+  "verified_disjoint_dialogue_groups": [
+    "training",
+    "loss_monitor",
+    "checkpoint_selection",
+    "meditod_historical_test"
+  ],
+  "new_pt": {
+    "rows": 500,
+    "groups": 161,
+    "language_counts": {
+      "pt": 500
+    },
+    "empty_targets": 100,
+    "multiple_acts": 25,
+    "rows_with_attributes": 152,
+    "slots": {
+      "medical history": 47,
+      "habit": 37,
+      "symptom": 246,
+      "exposure": 17,
+      "medication": 28,
+      "family history": 16,
+      "residence": 5,
+      "medical test": 3,
+      "occupation": 6,
+      "travel": 11,
+      "symptom (dermatology)": 6,
+      "other": 5
+    },
+    "attributes": {
+      "other check": 8,
+      "frequency check": 12,
+      "since when check": 4,
+      "impact check": 4,
+      "when check": 35,
+      "location check": 23,
+      "duration check": 11,
+      "ana factors check": 18,
+      "color check": 5,
+      "status check": 7,
+      "progression check": 11,
+      "where check": 7,
+      "characteristics check": 4,
+      "response to check": 6,
+      "value check": 2,
+      "volume check": 2
+    }
+  },
+  "previous_pt": {
+    "rows": 500,
+    "groups": 152,
+    "language_counts": {
+      "pt": 500
+    },
+    "empty_targets": 100,
+    "multiple_acts": 22,
+    "rows_with_attributes": 152,
+    "slots": {
+      "symptom": 239,
+      "habit": 28,
+      "exposure": 22,
+      "medical history": 52,
+      "symptom (dermatology)": 13,
+      "medication": 20,
+      "residence": 7,
+      "other": 5,
+      "family history": 13,
+      "medical test": 5,
+      "occupation": 5,
+      "travel": 13,
+      "basic information": 1
+    },
+    "attributes": {
+      "when check": 32,
+      "progression check": 8,
+      "ana factors check": 28,
+      "location check": 34,
+      "value check": 2,
+      "characteristics check": 14,
+      "color check": 4,
+      "where check": 2,
+      "other check": 5,
+      "volume check": 3,
+      "destination check": 2,
+      "status check": 8,
+      "since when check": 2,
+      "impact check": 2,
+      "frequency check": 15,
+      "duration check": 1,
+      "response to check": 1
+    }
+  },
+  "total_pt": {
+    "rows": 1000,
+    "groups": 168,
+    "language_counts": {
+      "pt": 1000
+    },
+    "empty_targets": 200,
+    "multiple_acts": 47,
+    "rows_with_attributes": 304,
+    "slots": {
+      "medication": 48,
+      "symptom": 485,
+      "medical history": 99,
+      "residence": 12,
+      "exposure": 39,
+      "habit": 65,
+      "travel": 24,
+      "family history": 29,
+      "occupation": 11,
+      "symptom (dermatology)": 19,
+      "other": 10,
+      "medical test": 8,
+      "basic information": 1
+    },
+    "attributes": {
+      "location check": 57,
+      "status check": 15,
+      "when check": 67,
+      "ana factors check": 46,
+      "characteristics check": 18,
+      "since when check": 6,
+      "duration check": 12,
+      "frequency check": 27,
+      "volume check": 5,
+      "other check": 13,
+      "where check": 9,
+      "progression check": 19,
+      "color check": 9,
+      "value check": 4,
+      "impact check": 6,
+      "response to check": 7,
+      "destination check": 2
+    }
+  },
+  "dataset_files": {
+    "balanced_pt/train_rows.jsonl": {
+      "rows": 1200,
+      "groups": 171,
+      "language_counts": {
+        "pt": 1000,
+        "en": 200
+      },
+      "empty_targets": 240,
+      "multiple_acts": 57,
+      "rows_with_attributes": 368,
+      "slots": {
+        "medication": 57,
+        "symptom": 577,
+        "medical history": 121,
+        "residence": 15,
+        "exposure": 51,
+        "habit": 73,
+        "travel": 28,
+        "family history": 35,
+        "occupation": 13,
+        "symptom (dermatology)": 23,
+        "other": 14,
+        "medical test": 10,
+        "basic information": 3
+      },
+      "attributes": {
+        "location check": 62,
+        "since when check": 7,
+        "status check": 16,
+        "when check": 86,
+        "duration check": 14,
+        "ana factors check": 57,
+        "characteristics check": 22,
+        "frequency check": 30,
+        "volume check": 8,
+        "destination check": 3,
+        "response to check": 9,
+        "other check": 16,
+        "where check": 11,
+        "progression check": 20,
+        "color check": 11,
+        "value check": 6,
+        "impact check": 7,
+        "exposure check": 1,
+        "how check": 1
+      },
+      "sha256": "4a86485672a4c484eea24e0d50ce3a20b75b48f7ebb0b1019ba9663bb14a2b77"
+    },
+    "valid_loss_rows.jsonl": {
+      "rows": 32,
+      "groups": 10,
+      "language_counts": {
+        "pt": 32
+      },
+      "empty_targets": 0,
+      "multiple_acts": 2,
+      "rows_with_attributes": 32,
+      "slots": {
+        "symptom": 23,
+        "medication": 3,
+        "habit": 2,
+        "medical history": 2,
+        "exposure": 1,
+        "travel": 1,
+        "symptom (dermatology)": 2
+      },
+      "attributes": {
+        "ana factors check": 8,
+        "when check": 9,
+        "frequency check": 5,
+        "location check": 8,
+        "status check": 1,
+        "characteristics check": 1,
+        "progression check": 1
+      },
+      "sha256": "f25248c4eb41da15d73f9d584bc15a84a8996bfd786f60397d2d4cf19e5baf60"
+    }
+  },
+  "checkpoint_selection": {
+    "rows": 160,
+    "groups": 11,
+    "language_counts": {
+      "pt": 160
+    },
+    "empty_targets": 34,
+    "multiple_acts": 5,
+    "rows_with_attributes": 41,
+    "slots": {
+      "symptom": 80,
+      "medication": 11,
+      "habit": 9,
+      "travel": 3,
+      "medical history": 12,
+      "exposure": 9,
+      "family history": 5,
+      "medical test": 1,
+      "occupation": 1
+    },
+    "attributes": {
+      "characteristics check": 3,
+      "response to check": 3,
+      "since when check": 3,
+      "impact check": 1,
+      "when check": 10,
+      "ana factors check": 4,
+      "status check": 3,
+      "location check": 4,
+      "progression check": 5,
+      "frequency check": 3,
+      "other check": 1,
+      "volume check": 1,
+      "duration check": 1,
+      "how check": 1,
+      "color check": 1
+    },
+    "sha256": "8a2b8eebd38e31b75120453e8d2e32e884177f2dd6f9755201dd383d4aadf77f"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "default_cmas_context": "duas_falas",
+  "remove_isolated_hesitations": false,
+  "targets": {
+    "type_macro_f1": 0.90,
+    "gate_precision": 0.95,
+    "gate_recall": 0.95,
+    "coverage": 0.90,
+    "concept_f1": 0.70,
+    "attribute_f1": 0.60,
+    "valid_cmas": 0.99,
+    "critical": 1.0
+  }
+}

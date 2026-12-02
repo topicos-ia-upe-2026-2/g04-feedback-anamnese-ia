@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-11-29T20:54:32.915403+00:00",
+  "variant": "balanced_en",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "model_config_sha256": "574349e5a343236546fda55e4744a76e181f534182d7dc60ff1bad7e7a502849",
+  "template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "recipe_sha256": "3e55ddff3a9ff0e48cb0921046e10f304f5afa0046e6c533df9d810a23b9e4bc",
+  "mlx_lm_version": "0.32.2",
+  "data_sha256": "f17d0b65a978e8b56ead7138e1d8edfd75cc531123606a2fdbec5901aa80eb9b",
+  "data_manifest_sha256": "82bdaac7241c0d9db1bffa1dcb27417074bf4d6700685a91edfebc093810f6ce",
+  "validation_sha256": "902ed56e893fbea6c570a4b8900f795387ef605d0d442a7a70a5698d7aba0df1",
+  "source_rows_ids_sha256": "f3a1b740b0343e2575d11fbab464ae57557faa12e9a4b394cce47af8e637dd89",
+  "wall_seconds": 3216.0629579580127,
+  "exit_code": 0,
+  "iterations_completed": 800,
+  "examples_seen": 800,
+  "example_coverage": "amostragem sem reposição em lote unitário no mlx-lm",
+  "trained_tokens": 17417,
+  "log_sha256": "2eb0b74b624ae8c7a950e3a213abecb95aa8c554dc3474a5e15849513948f58c"
+}

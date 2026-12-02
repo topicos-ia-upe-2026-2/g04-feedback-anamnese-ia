@@ -1,0 +1,12 @@
+{
+  "id": "demonstracao-respiratoria-v1",
+  "itens": [
+    {"id": "queixa_principal_tosse", "slot": "symptom", "value": "cough", "attributes": ["when check", "duration check"]},
+    {"id": "outros_sintomas", "slot": "symptom"},
+    {"id": "antecedentes_pessoais", "slot": "medical history"},
+    {"id": "medicamentos", "slot": "medication"},
+    {"id": "habitos", "slot": "habit"},
+    {"id": "historia_familiar", "slot": "family history"},
+    {"id": "exposicoes", "slot": "exposure"}
+  ]
+}

@@ -1,8 +1,6 @@
-# Experimento local da Etapa 2
+# Executar o motor de feedback de anamnese
 
-Extração retrospectiva de atos `inquire` de falas do médico no MediTOD, em inglês.
-Não reproduz a tarefa NLU de falas do paciente nem a métrica do artigo. Não há
-validação humana, tradução ou avaliação clínica neste piloto.
+O protótipo da E3 recebe transcrição revisada em português e devolve feedback estruturado por roteiro. O experimento da E2 mede a extração retrospectiva de atos `inquire` das falas do entrevistador no MediTOD em inglês. [Relatório da E3](../docs/E3-aplicacao.md) · [Validação em português](../docs/classificacao-piloto-pt.md)
 
 ## Ambiente e execução
 
@@ -40,8 +38,7 @@ Os comandos acima reproduzem a primeira adaptação (LoRA-02). As rodadas de cor
   --rows data/prepared/test_rows.jsonl --evidence ../evidencias/teste_completo --tag lora04
 ```
 
-Sem o tokenizer do modelo no cache do Hugging Face, os testes terminam com 17
-aprovados e 1 ignorado (o teste de integração do template); com o cache, 18 aprovados.
+O teste de integração do template usa o tokenizer local quando ele está no cache. Os testes HTTP usam as dependências da API e `httpx2==2.16.0`. Para rodar essas checagens sem carregar as matrizes do modelo, instale dependências conforme a [configuração da CI](../.github/workflows/ci.yml).
 
 Os comandos de dados e modelo baixam as revisões fixadas no código. Arquivos
 brutos existentes são conferidos contra SHA-256 conhecido. As variáveis acima
@@ -149,3 +146,128 @@ O contrato também está disponível como
 `extract_turn(text, history=None, adapter_path=None)`. Sem adaptador, usa B1.
 Retorna lista de `{slot, value, attributes}`; falhas lançam exceção explícita.
 Um objeto `MLXExtractor` pode ser mantido pela aplicação para reutilizar a carga.
+
+### API HTTP local com LoRA-04
+
+Em `src/`, use o ambiente MLX acima e o adaptador concluído em
+`artifacts/lora04/melhor`. Instale as dependências da API em um diretório
+próprio para poder usar o mesmo ambiente Python durante o treino.
+
+```sh
+uv pip install --python .venv/bin/python --target .venv/api-deps -r requirements-api.txt
+HF_HUB_OFFLINE=1 PYTHONPATH=.venv/api-deps .venv/bin/python -m uvicorn motor.api:app \
+  --host 127.0.0.1 --port 8000 --workers 1
+```
+
+O servidor carrega o modelo uma vez na inicialização. Use o cache local do
+modelo base ou defina `CMAS_MODEL_PATH` com o caminho dos pesos locais.
+Abra `http://127.0.0.1:8000/docs` ou faça uma requisição em outro terminal.
+
+```sh
+curl --fail-with-body http://127.0.0.1:8000/extract \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"When did the cough start?","history":[]}'
+```
+
+Envie uma fala em `text`. O campo opcional `history` aceita uma lista de objetos
+com `speaker` (`doctor`, `student` ou `patient`) e `text`. O motor considera as
+duas falas mais recentes. A resposta contém `acts`, uma lista de objetos com
+`slot`, `value` e `attributes`. Uma extração válida pode retornar `{"acts":[]}`.
+Entradas inválidas retornam HTTP 422. Uma saída inválida do modelo retorna HTTP
+500 com o código de erro do motor em `detail.code`.
+
+## Classificar uma anamnese revisada em português
+
+O motor recebe texto com papéis marcados, preserva os intervalos na transcrição original
+e usa a base de classificação por trecho com o CMAS bilíngue padronizado. Consulte o [guia de execução e avaliação](../docs/classificacao-piloto-pt.md).
+
+O classificador usa texto com os falantes revisados (`student` ou `patient`). Em cada trecho,
+identifica `pergunta`, `resposta`, `relato_espontaneo` ou `outra_fala`. O extrator CMAS
+detalha as perguntas do estudante e o roteiro do caso organiza os itens investigados.
+
+Execute a partir de `src/`, com o ambiente acima e o checkpoint bilíngue local.
+
+```sh
+.venv/bin/python -m motor.anamnese examples/anamnese_revisada.json \
+  --roteiro examples/roteiro_respiratorio.json
+```
+
+No JSON de entrada, `dialogue_id` identifica a entrevista e `turns` contém as falas em ordem,
+cada uma com `id`, `speaker` e `text`. Use `qualidade: "interrompida"` ou `"inaudivel"` para
+assinalar falas cujo texto ficou incompleto. No roteiro, cada item tem `id` e `slot`. `value`, quando
+informado, delimita o conceito CMAS em inglês. `attributes` indica os aspectos exigidos para
+considerar aquele item investigado. Um item específico prevalece sobre um item genérico do mesmo `slot`.
+
+`status_tipo` e `status_cmas` distinguem classificações válidas de falhas. `atos_cmas: null`
+acompanha os estados `nao_aplicavel` e `inconclusivo`, enquanto `[]` corresponde a uma extração
+válida e vazia. O resumo liga os itens às falas que os sustentam. Uma falha numa fala potencialmente
+investigativa deixa inconclusivos os itens cuja cobertura ainda estava indeterminada.
+
+### Reproduzir a configuração por fala com LoRA-04
+
+```sh
+.venv/bin/python -m motor.turn_type fit --artifact artifacts/pt-v1/tipo.json \
+  --output artifacts/pt-v1/ajuste_tipo.json
+.venv/bin/python -m motor.turn_type evaluate --artifact artifacts/pt-v1/tipo.json \
+  --output artifacts/pt-v1/teste_tipo.json
+.venv/bin/python -m motor.anamnese examples/anamnese_revisada.json \
+  --roteiro examples/roteiro_respiratorio.json --type-model artifacts/pt-v1/tipo.json \
+  --adapter artifacts/lora04/melhor
+```
+
+### Classificação por trecho
+
+O corpus `examples/anamneses_trechos_pt/` inclui diálogos contrastantes em português brasileiro.
+O candidato classifica os trechos na ordem da fala e usa as duas unidades anteriores disponíveis como contexto.
+Para treinar e comparar com o classificador por fala, execute a partir de `src/`:
+
+```sh
+.venv/bin/python -m motor.segment_type fit --dataset examples/anamneses_trechos_pt \
+  --artifact artifacts/pt-trechos-v2/tipo.json --report artifacts/pt-trechos-v2/ajuste.json
+.venv/bin/python -m motor.segment_type evaluate --dataset examples/anamneses_trechos_pt \
+  --artifact artifacts/pt-trechos-v2/tipo.json --report artifacts/pt-trechos-v2/avaliacao.json \
+  --predictions artifacts/pt-trechos-v2/predicoes.json
+```
+
+Os padrões usam `artifacts/pt-v1/tipo.json` como referência e
+`examples/anamneses_trechos_criticos.jsonl` como suíte crítica. A comparação e o treino dos tipos rodam em CPU.
+Para inspecionar o candidato na aplicação, informe seu caminho com `--type-model` e o adaptador com `--adapter` em `motor.anamnese`.
+A saída acrescenta `trechos` a cada fala. Os índices `inicio` e `fim` fatiam o texto original em Python,
+com `inicio` incluso e `fim` exclusivo. No resumo, `evidencias_trechos` rastreia cada item ao ID e intervalo de origem.
+Uma fala pode ter `status_cmas` inconclusivo e ainda trazer os atos válidos de seus outros trechos.
+
+A comparação classifica os mesmos diálogos novos com os três métodos. O relatório mede também se as perguntas do
+estudante seriam encaminhadas ao CMAS. A avaliação de qualidade dos rótulos CMAS traduzidos é uma etapa própria.
+
+### Repetir o experimento de extração em português
+
+```sh
+.venv/bin/python -m motor.prepare_pt plan --output data/pt-v1
+.venv/bin/python -m motor.prepare_pt audit --output data/pt-v1 --limit 180 --batch-size 16
+.venv/bin/python -m motor.prepare_pt translate --output data/pt-v1
+```
+
+`audit` gera `validation_error_review.jsonl` para revisar 50 erros do LoRA‑04 na validação.
+`translate` salva o progresso localmente e pode ser retomado no mesmo diretório. Acompanhe
+os textos e IDs selecionados em `translation_review.jsonl`, confira negações, referências e
+atributos e salve as traduções conferidas em outro JSONL com `dialogue_id`, `uid`,
+`source_sha256` e `translation`. Para casos que falharem na tradução, inclua a correção no mesmo arquivo.
+
+```sh
+.venv/bin/python -m motor.prepare_pt build --output data/pt-v1 --reviewed data/pt-v1/revisadas.jsonl
+for variant in natural_en balanced_en balanced_pt; do
+  .venv/bin/python -m motor.experiment_pt train --data data/pt-v1 --variant "$variant" || break
+done
+.venv/bin/python -m motor.experiment_pt select --data data/pt-v1 \
+  --independent examples/anamneses_pt/test.jsonl \
+  --type-model artifacts/pt-v1/tipo.json
+.venv/bin/python -m motor.experiment_pt evaluate --data data/pt-v1 \
+  --independent examples/anamneses_pt/test.jsonl \
+  --type-model artifacts/pt-v1/tipo.json
+```
+
+Use um novo nome de rodada ao alterar dados, configuração ou revisão. Repetir um treino interrompido
+arquiva a tentativa anterior e permite reaproveitar as outras rodadas concluídas. Separe os resultados históricos
+em inglês, os dados traduzidos e os diálogos simulados originalmente em português. As anotações
+originais dos exemplos simulados são provisórias até revisão independente. Os textos traduzidos,
+predições e adaptadores permanecem em `data/` e `artifacts/`, fora do Git.
