@@ -108,8 +108,9 @@ def iter_gold_spans(dialogues):
                 history.append({'speaker': speaker, 'text': text})
 
 
-def classify_for_evaluation(dialogues, model):
-    return [classify_dialogue(dialogue, model, lambda text, history: [], EVALUATION_RUBRIC)
+def classify_for_evaluation(dialogues, model, *, inference=None):
+    return [classify_dialogue(dialogue, model, lambda text, history: [], EVALUATION_RUBRIC,
+                              **(inference or {}))
             for dialogue in dialogues]
 
 
@@ -236,8 +237,8 @@ def fit_segment_model(train, validation, experiment):
     }
 
 
-def score_critical(dialogues, model):
-    predictions = classify_for_evaluation(dialogues, model)
+def score_critical(dialogues, model, *, inference=None):
+    predictions = classify_for_evaluation(dialogues, model, inference=inference)
     failures = []
     for dialogue, actual_dialogue in zip(dialogues, predictions):
         cases = []

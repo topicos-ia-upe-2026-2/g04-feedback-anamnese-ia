@@ -11,6 +11,10 @@ PROFILE = CODE_ROOT / 'configs/cmas_candidato_v1.json'
 CLASSIFICATION_BASELINE = CODE_ROOT / 'configs/cmas_candidato_nomes_v4.json'
 VALIDATION = CODE_ROOT / 'examples/classificacao_piloto/valid.jsonl'
 BASELINE = EVIDENCE / 'classificacao_piloto/ablacao_presenca_temporal_700.json'
+INFERENCE_FLAGS = (
+    'patient_context', 'student_scope', 'scoped_cmas', 'room_organization_guard',
+    'boundary_r10', 'boundary_r10_joins', 'boundary_r10_patient',
+)
 
 
 def load_profile(path, system='candidate'):
@@ -38,7 +42,67 @@ def load_profile(path, system='candidate'):
         raise ValueError(f'Adaptador do perfil divergente do checkpoint registrado: {system}')
     if spec['context'] not in CMAS_CONTEXTS:
         raise ValueError(f'Contexto CMAS inválido no perfil: {spec["context"]}')
+    if 'terminology' in spec:
+        asset = spec['terminology']
+        terminology = CODE_ROOT / asset['path']
+        if sha256(terminology) != asset['sha256']:
+            raise ValueError('Arquivo de terminologia do perfil divergente do hash registrado')
+        resolved['terminology'] = terminology
+    for name, label in (('patient_boundary_model', 'segmentação do paciente'),
+                        ('training_groups', 'grupos de treino do extrator')):
+        if name in spec:
+            asset = spec[name]
+            path = CODE_ROOT / asset['path']
+            if sha256(path) != asset['sha256']:
+                raise ValueError(f'Arquivo de {label} divergente do hash registrado')
+            resolved[name] = path
+    for name in INFERENCE_FLAGS:
+        if name in spec:
+            if not isinstance(spec[name], bool):
+                raise TypeError(f'{name} precisa ser booleano')
+            resolved[name] = spec[name]
+    if 'patient_boundary_policy' in spec:
+        from motor.patient_segmentation_context import POLICY
+
+        if spec['patient_boundary_policy'] != POLICY or 'patient_boundary_model' not in resolved:
+            raise ValueError('Política de segmentação do paciente inválida ou sem modelo associado')
+        resolved['patient_boundary_policy'] = POLICY
     return {**resolved, 'weights': weights, 'context': spec['context']}
+
+
+def inference_options(profile, aliases):
+    from motor.anamnese import load_aliases
+
+    options = {}
+    if profile.get('terminology'):
+        terminology = load_aliases(profile['terminology'])
+        if any(terminology.get(key, value) != value for key, value in aliases.items()):
+            raise ValueError('A terminologia de inferência diverge do dicionário de avaliação')
+        options['cmas_terminology'] = {**terminology, **aliases}
+    for flag in INFERENCE_FLAGS:
+        if profile.get(flag):
+            options[flag] = True
+    if profile.get('patient_boundary_model'):
+        from motor.patient_segmentation import make_patient_resegmenter
+        from motor.patient_segmentation_context import make_contextual_resegmenter
+
+        factory = make_contextual_resegmenter if profile.get('patient_boundary_policy') else make_patient_resegmenter
+        options['patient_segmenter'] = factory(
+            patient_boundary_model(profile), options.get('cmas_terminology', aliases),
+        )
+    return options
+
+
+def patient_boundary_model(profile):
+    from motor.patient_segmentation import PatientBoundaryModel
+
+    model = PatientBoundaryModel.load(profile['patient_boundary_model'])
+    if model.provenance.get('shared_type_sha256') != sha256(profile['type_model']):
+        raise ValueError('O modelo de segmentação precisa do classificador usado no treino')
+    terminology = sha256(profile['terminology']) if profile.get('terminology') else None
+    if model.provenance.get('terminology_sha256') != terminology:
+        raise ValueError('O modelo de segmentação precisa da terminologia usada no treino')
+    return model
 
 
 def compare(profile_path):

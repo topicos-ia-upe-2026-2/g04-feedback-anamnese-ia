@@ -29,7 +29,7 @@ def main(argv=None):
     try:
         first = read_review(args.first, args.packet)
         second = read_review(args.second, args.packet)
-        if first['reviewer_id'] == second['reviewer_id']:
+        if first['reviewer_id'].strip().casefold() == second['reviewer_id'].strip().casefold():
             raise ValueError('Forneça a revisão de duas pessoas distintas')
         review_hashes = {'first': sha256(args.first), 'second': sha256(args.second)}
         if args.command == 'preparar':

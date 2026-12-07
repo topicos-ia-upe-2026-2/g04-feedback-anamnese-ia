@@ -1,0 +1,783 @@
+{
+  "status": "otimizacao_aberta",
+  "review": {
+    "record": {
+      "path_from_src": "artifacts/cmas-otimizacao-r9/revisao_erros.json",
+      "sha256": "826f7edfd780c186a28eb1f83e616bde49582978f69fa426cbe9a692e3e59351"
+    },
+    "summary": {
+      "trechos": 241,
+      "trechos_com_classificacao_alterada": 131,
+      "por_classe_preliminar": {
+        "ato_ausente": 13,
+        "ato_clinico_indevido": 2,
+        "atributo_ligado_incorretamente": 14,
+        "categoria_errada": 3,
+        "conceito_amplo": 34,
+        "referente_errado": 181
+      },
+      "por_classe_revisada": {
+        "ato_ausente": 18,
+        "ato_clinico_indevido": 2,
+        "ato_fragmentado": 1,
+        "atributo_ligado_incorretamente": 48,
+        "categoria_errada": 20,
+        "conceito_amplo": 82,
+        "equivalencia_v4_a_revisar": 48,
+        "especificacao_inadequada": 4,
+        "falha_json": 3,
+        "referente_errado": 85
+      },
+      "json_invalido": 3,
+      "trechos_com_cautela": 19,
+      "trechos_com_equivalencia_para_revisao": 48,
+      "pares_de_equivalencia_para_revisao": 49,
+      "por_rodada": {
+        "6": {
+          "trechos": 80,
+          "trechos_com_classificacao_alterada": 34,
+          "por_classe_preliminar": {
+            "ato_ausente": 5,
+            "atributo_ligado_incorretamente": 6,
+            "categoria_errada": 3,
+            "conceito_amplo": 16,
+            "referente_errado": 53
+          },
+          "por_classe_revisada": {
+            "ato_ausente": 5,
+            "atributo_ligado_incorretamente": 15,
+            "categoria_errada": 9,
+            "conceito_amplo": 26,
+            "equivalencia_v4_a_revisar": 14,
+            "falha_json": 2,
+            "referente_errado": 30
+          },
+          "json_invalido": 2,
+          "trechos_com_cautela": 10,
+          "trechos_com_equivalencia_para_revisao": 14,
+          "pares_de_equivalencia_para_revisao": 14
+        },
+        "7": {
+          "trechos": 76,
+          "trechos_com_classificacao_alterada": 46,
+          "por_classe_preliminar": {
+            "ato_ausente": 3,
+            "atributo_ligado_incorretamente": 5,
+            "conceito_amplo": 8,
+            "referente_errado": 62
+          },
+          "por_classe_revisada": {
+            "ato_ausente": 5,
+            "atributo_ligado_incorretamente": 18,
+            "categoria_errada": 5,
+            "conceito_amplo": 30,
+            "equivalencia_v4_a_revisar": 14,
+            "especificacao_inadequada": 1,
+            "referente_errado": 28
+          },
+          "json_invalido": 0,
+          "trechos_com_cautela": 4,
+          "trechos_com_equivalencia_para_revisao": 14,
+          "pares_de_equivalencia_para_revisao": 14
+        },
+        "8": {
+          "trechos": 85,
+          "trechos_com_classificacao_alterada": 51,
+          "por_classe_preliminar": {
+            "ato_ausente": 5,
+            "ato_clinico_indevido": 2,
+            "atributo_ligado_incorretamente": 3,
+            "conceito_amplo": 10,
+            "referente_errado": 66
+          },
+          "por_classe_revisada": {
+            "ato_ausente": 8,
+            "ato_clinico_indevido": 2,
+            "ato_fragmentado": 1,
+            "atributo_ligado_incorretamente": 15,
+            "categoria_errada": 6,
+            "conceito_amplo": 26,
+            "equivalencia_v4_a_revisar": 20,
+            "especificacao_inadequada": 3,
+            "falha_json": 1,
+            "referente_errado": 27
+          },
+          "json_invalido": 1,
+          "trechos_com_cautela": 5,
+          "trechos_com_equivalencia_para_revisao": 20,
+          "pares_de_equivalencia_para_revisao": 21
+        }
+      },
+      "triagem_v4": {
+        "sinalizados_pela_heuristica": 147,
+        "sinalizados_com_candidato_apos_revisao": 33,
+        "sinalizados_sem_candidato_apos_revisao": 114,
+        "nao_sinalizados_com_candidato_apos_revisao": 15,
+        "pares_distintos_por_slot_e_nome": 43
+      }
+    }
+  },
+  "training": {
+    "record": {
+      "path_from_src": "artifacts/cmas-otimizacao-r9/balanced_pt/training.json",
+      "sha256": "08d1ba3368c7086e3e8369ac879b4dda701fdd14bdfcf0b951767f0079c13195"
+    },
+    "inputs": {
+      "path_from_src": "data/cmas-otimizacao-r9/manifest.json",
+      "sha256": "063eabab0d60a43eccf5ce223908f94f0557d59f3acdc804cf4d199d871a64c9"
+    },
+    "steps": 300,
+    "examples": 600,
+    "reviewed": 300,
+    "contrasts": 150,
+    "rehearsal": 150,
+    "checkpoints": {
+      "150": {
+        "adapter_config.json": "e7e8693d7c92a246bdbc67f321558b9795505041c62fa84bfe543faec40b1abf",
+        "0000150_adapters.safetensors": "eba2e1f889497aa1b1e221bd7f8265db6f7276f06f3c697af8b8ef56c9bfb483"
+      },
+      "300": {
+        "adapter_config.json": "e7e8693d7c92a246bdbc67f321558b9795505041c62fa84bfe543faec40b1abf",
+        "0000300_adapters.safetensors": "0be4c6c6f601804b20ec86217d3a1206a7ccd02e8572d42cfe908bb6904e930b"
+      }
+    }
+  },
+  "selection": {
+    "record": {
+      "path_from_src": "artifacts/cmas-otimizacao-r9/selecao.json",
+      "sha256": "4867d7cb6d697b1e35f46406016dbb782851d3dd8d4610d50715a102217de93d"
+    },
+    "selected": "300_guard",
+    "dialogues": 10,
+    "questions": 61,
+    "checks": {
+      "150": {
+        "concept_gain": true,
+        "link_gain": false,
+        "regression_thresholds": true,
+        "routing_false_positives": true,
+        "clinical_false_positives": false
+      },
+      "150_guard": {
+        "concept_gain": true,
+        "link_gain": false,
+        "regression_thresholds": true,
+        "routing_false_positives": true,
+        "clinical_false_positives": false
+      },
+      "300": {
+        "concept_gain": true,
+        "link_gain": true,
+        "regression_thresholds": true,
+        "routing_false_positives": true,
+        "clinical_false_positives": true
+      },
+      "300_guard": {
+        "concept_gain": true,
+        "link_gain": true,
+        "regression_thresholds": true,
+        "routing_false_positives": true,
+        "clinical_false_positives": true
+      }
+    },
+    "controls": {
+      "r8_predictions": {
+        "path_from_src": "artifacts/cmas-otimizacao-r8/predicoes_r8_candidato.json",
+        "sha256": "5faa1b6eeb8a0fabca05eb412342bb1d261c0be1ff606c340b88dfd52cc4bcb5"
+      },
+      "student_threshold": 0.28
+    },
+    "systems": {
+      "r8": {
+        "segmentation_macro_f1": 0.9232329273597216,
+        "coverage": 0.9455782312925171,
+        "routing": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9836065573770492,
+          "f1": 0.9917355371900827
+        },
+        "strict_json": {
+          "valid_rate": 1.0,
+          "attempts": 60,
+          "invalid": 0
+        },
+        "concept": {
+          "tp": 25,
+          "fp": 32,
+          "fn": 35,
+          "precision": 0.43859649122807015,
+          "recall": 0.4166666666666667,
+          "f1": 0.4273504273504274
+        },
+        "link": {
+          "tp": 22,
+          "fp": 30,
+          "fn": 33,
+          "precision": 0.4230769230769231,
+          "recall": 0.4,
+          "f1": 0.4112149532710281
+        },
+        "multi_concept": {
+          "exact_questions": 0,
+          "gold_questions": 9
+        },
+        "distinct_attributes": {
+          "exact_questions": 0,
+          "gold_questions": 6
+        },
+        "unexpected_clinical_outputs": 0,
+        "unwarranted_acts": 0,
+        "critical": {
+          "passed": 19,
+          "total": 19
+        },
+        "failed_criteria": [
+          "concept_f1",
+          "attribute_f1"
+        ]
+      },
+      "150": {
+        "segmentation_macro_f1": 0.9232329273597216,
+        "coverage": 0.9455782312925171,
+        "routing": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9836065573770492,
+          "f1": 0.9917355371900827
+        },
+        "strict_json": {
+          "valid_rate": 1.0,
+          "attempts": 60,
+          "invalid": 0
+        },
+        "concept": {
+          "tp": 26,
+          "fp": 32,
+          "fn": 34,
+          "precision": 0.4482758620689655,
+          "recall": 0.43333333333333335,
+          "f1": 0.44067796610169496
+        },
+        "link": {
+          "tp": 22,
+          "fp": 36,
+          "fn": 33,
+          "precision": 0.3793103448275862,
+          "recall": 0.4,
+          "f1": 0.3893805309734513
+        },
+        "multi_concept": {
+          "exact_questions": 0,
+          "gold_questions": 9
+        },
+        "distinct_attributes": {
+          "exact_questions": 0,
+          "gold_questions": 6
+        },
+        "unexpected_clinical_outputs": 1,
+        "unwarranted_acts": 1,
+        "critical": {
+          "passed": 19,
+          "total": 19
+        },
+        "failed_criteria": [
+          "concept_f1",
+          "attribute_f1"
+        ]
+      },
+      "150_guard": {
+        "segmentation_macro_f1": 0.9232329273597216,
+        "coverage": 0.9455782312925171,
+        "routing": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9836065573770492,
+          "f1": 0.9917355371900827
+        },
+        "strict_json": {
+          "valid_rate": 1.0,
+          "attempts": 60,
+          "invalid": 0
+        },
+        "concept": {
+          "tp": 26,
+          "fp": 32,
+          "fn": 34,
+          "precision": 0.4482758620689655,
+          "recall": 0.43333333333333335,
+          "f1": 0.44067796610169496
+        },
+        "link": {
+          "tp": 22,
+          "fp": 36,
+          "fn": 33,
+          "precision": 0.3793103448275862,
+          "recall": 0.4,
+          "f1": 0.3893805309734513
+        },
+        "multi_concept": {
+          "exact_questions": 0,
+          "gold_questions": 9
+        },
+        "distinct_attributes": {
+          "exact_questions": 0,
+          "gold_questions": 6
+        },
+        "unexpected_clinical_outputs": 1,
+        "unwarranted_acts": 1,
+        "critical": {
+          "passed": 19,
+          "total": 19
+        },
+        "failed_criteria": [
+          "concept_f1",
+          "attribute_f1"
+        ]
+      },
+      "300": {
+        "segmentation_macro_f1": 0.9232329273597216,
+        "coverage": 0.9455782312925171,
+        "routing": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9836065573770492,
+          "f1": 0.9917355371900827
+        },
+        "strict_json": {
+          "valid_rate": 1.0,
+          "attempts": 60,
+          "invalid": 0
+        },
+        "concept": {
+          "tp": 26,
+          "fp": 31,
+          "fn": 34,
+          "precision": 0.45614035087719296,
+          "recall": 0.43333333333333335,
+          "f1": 0.4444444444444444
+        },
+        "link": {
+          "tp": 25,
+          "fp": 31,
+          "fn": 30,
+          "precision": 0.44642857142857145,
+          "recall": 0.45454545454545453,
+          "f1": 0.45045045045045046
+        },
+        "multi_concept": {
+          "exact_questions": 0,
+          "gold_questions": 9
+        },
+        "distinct_attributes": {
+          "exact_questions": 0,
+          "gold_questions": 6
+        },
+        "unexpected_clinical_outputs": 0,
+        "unwarranted_acts": 0,
+        "critical": {
+          "passed": 19,
+          "total": 19
+        },
+        "failed_criteria": [
+          "concept_f1",
+          "attribute_f1"
+        ]
+      },
+      "300_guard": {
+        "segmentation_macro_f1": 0.9232329273597216,
+        "coverage": 0.9455782312925171,
+        "routing": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9836065573770492,
+          "f1": 0.9917355371900827
+        },
+        "strict_json": {
+          "valid_rate": 1.0,
+          "attempts": 60,
+          "invalid": 0
+        },
+        "concept": {
+          "tp": 26,
+          "fp": 31,
+          "fn": 34,
+          "precision": 0.45614035087719296,
+          "recall": 0.43333333333333335,
+          "f1": 0.4444444444444444
+        },
+        "link": {
+          "tp": 25,
+          "fp": 31,
+          "fn": 30,
+          "precision": 0.44642857142857145,
+          "recall": 0.45454545454545453,
+          "f1": 0.45045045045045046
+        },
+        "multi_concept": {
+          "exact_questions": 0,
+          "gold_questions": 9
+        },
+        "distinct_attributes": {
+          "exact_questions": 0,
+          "gold_questions": 6
+        },
+        "unexpected_clinical_outputs": 0,
+        "unwarranted_acts": 0,
+        "critical": {
+          "passed": 19,
+          "total": 19
+        },
+        "failed_criteria": [
+          "concept_f1",
+          "attribute_f1"
+        ]
+      }
+    },
+    "organization_ablation_fixtures": {
+      "150": {
+        "admin_acts_without_guard": 3,
+        "admin_acts_with_guard": 0,
+        "clinical_spans_changed": 0,
+        "gate_unchanged": true
+      },
+      "300": {
+        "admin_acts_without_guard": 0,
+        "admin_acts_with_guard": 0,
+        "clinical_spans_changed": 0,
+        "gate_unchanged": true
+      }
+    }
+  },
+  "unseen": {
+    "record": {
+      "path_from_src": "artifacts/cmas-otimizacao-r9/validacao_inedita.json",
+      "sha256": "b92b0416d7b0c6641ff2956becb8e813363cb36c219031fa012a8179cd5cee8e"
+    },
+    "independent_human_reference": false,
+    "dialogues": 24,
+    "questions": 149,
+    "systems": {
+      "candidato": {
+        "segmentation_macro_f1": 0.788339137915493,
+        "coverage": 0.9242424242424242,
+        "routing": {
+          "tp": 134,
+          "fp": 16,
+          "fn": 15,
+          "precision": 0.8933333333333333,
+          "recall": 0.8993288590604027,
+          "f1": 0.8963210702341138
+        },
+        "strict_json": {
+          "valid_rate": 1.0,
+          "attempts": 150,
+          "invalid": 0
+        },
+        "concept": {
+          "tp": 72,
+          "fp": 81,
+          "fn": 81,
+          "precision": 0.47058823529411764,
+          "recall": 0.47058823529411764,
+          "f1": 0.47058823529411764
+        },
+        "link": {
+          "tp": 51,
+          "fp": 78,
+          "fn": 84,
+          "precision": 0.3953488372093023,
+          "recall": 0.37777777777777777,
+          "f1": 0.38636363636363635
+        },
+        "multi_concept": {
+          "exact_questions": 8,
+          "gold_questions": 28
+        },
+        "distinct_attributes": {
+          "exact_questions": 8,
+          "gold_questions": 25
+        },
+        "unexpected_clinical_outputs": 18,
+        "unwarranted_acts": 21,
+        "critical": {
+          "passed": 19,
+          "total": 19
+        },
+        "failed_criteria": [
+          "type_macro_f1",
+          "gate_precision",
+          "gate_recall",
+          "concept_f1",
+          "attribute_f1"
+        ]
+      },
+      "r8": {
+        "segmentation_macro_f1": 0.788339137915493,
+        "coverage": 0.9242424242424242,
+        "routing": {
+          "tp": 134,
+          "fp": 16,
+          "fn": 15,
+          "precision": 0.8933333333333333,
+          "recall": 0.8993288590604027,
+          "f1": 0.8963210702341138
+        },
+        "strict_json": {
+          "valid_rate": 1.0,
+          "attempts": 150,
+          "invalid": 0
+        },
+        "concept": {
+          "tp": 61,
+          "fp": 88,
+          "fn": 92,
+          "precision": 0.40939597315436244,
+          "recall": 0.39869281045751637,
+          "f1": 0.40397350993377484
+        },
+        "link": {
+          "tp": 40,
+          "fp": 80,
+          "fn": 95,
+          "precision": 0.3333333333333333,
+          "recall": 0.2962962962962963,
+          "f1": 0.3137254901960785
+        },
+        "multi_concept": {
+          "exact_questions": 3,
+          "gold_questions": 28
+        },
+        "distinct_attributes": {
+          "exact_questions": 3,
+          "gold_questions": 25
+        },
+        "unexpected_clinical_outputs": 20,
+        "unwarranted_acts": 22,
+        "critical": {
+          "passed": 19,
+          "total": 19
+        },
+        "failed_criteria": [
+          "type_macro_f1",
+          "gate_precision",
+          "gate_recall",
+          "concept_f1",
+          "attribute_f1"
+        ]
+      },
+      "bilingue_700": {
+        "segmentation_macro_f1": 0.5271105705888315,
+        "coverage": 0.6909090909090909,
+        "routing": {
+          "tp": 134,
+          "fp": 16,
+          "fn": 15,
+          "precision": 0.8933333333333333,
+          "recall": 0.8993288590604027,
+          "f1": 0.8963210702341138
+        },
+        "strict_json": {
+          "valid_rate": 0.9933333333333333,
+          "attempts": 150,
+          "invalid": 1
+        },
+        "concept": {
+          "tp": 35,
+          "fp": 101,
+          "fn": 118,
+          "precision": 0.25735294117647056,
+          "recall": 0.22875816993464052,
+          "f1": 0.24221453287197234
+        },
+        "link": {
+          "tp": 8,
+          "fp": 88,
+          "fn": 127,
+          "precision": 0.08333333333333333,
+          "recall": 0.05925925925925926,
+          "f1": 0.06926406926406925
+        },
+        "multi_concept": {
+          "exact_questions": 0,
+          "gold_questions": 28
+        },
+        "distinct_attributes": {
+          "exact_questions": 0,
+          "gold_questions": 25
+        },
+        "unexpected_clinical_outputs": 17,
+        "unwarranted_acts": 18,
+        "critical": {
+          "passed": 19,
+          "total": 19
+        },
+        "failed_criteria": [
+          "type_macro_f1",
+          "gate_precision",
+          "gate_recall",
+          "coverage",
+          "concept_f1",
+          "attribute_f1"
+        ]
+      }
+    },
+    "paired_bootstrap": {
+      "r8": {
+        "concept_f1": {
+          "delta": 0.0666147253603428,
+          "intervalo_95": [
+            0.012229566257165333,
+            0.12040133779264217
+          ]
+        },
+        "attribute_f1": {
+          "delta": 0.07263814616755787,
+          "intervalo_95": [
+            0.029023798947145584,
+            0.11762137730860842
+          ]
+        }
+      },
+      "bilingue_700": {
+        "concept_f1": {
+          "delta": 0.2283737024221453,
+          "intervalo_95": [
+            0.12903409870793522,
+            0.33777262081260345
+          ]
+        },
+        "attribute_f1": {
+          "delta": 0.3170995670995671,
+          "intervalo_95": [
+            0.23274961730284924,
+            0.4022315956424909
+          ]
+        }
+      }
+    },
+    "promotion": {
+      "control": "bilingue_700",
+      "checks": {
+        "attribute_gain": {
+          "value": 0.3170995670995671,
+          "min": 0.05,
+          "passed": true
+        },
+        "attribute_interval_lower": {
+          "value": 0.23274961730284924,
+          "exclusive_min": 0,
+          "passed": true
+        },
+        "concept_delta": {
+          "value": 0.2283737024221453,
+          "min": -0.01,
+          "passed": true
+        },
+        "gate_false_positives_delta": {
+          "value": 0,
+          "max": 0,
+          "passed": true
+        },
+        "unexpected_clinical_outputs_delta": {
+          "value": 1,
+          "max": 0,
+          "passed": false
+        },
+        "pilot_targets": {
+          "passed": false
+        },
+        "unwarranted_act_delta": {
+          "value": 3,
+          "max": 0,
+          "passed": false
+        },
+        "individual_batch_agreement": {
+          "dialogues": 3,
+          "disagreements": [],
+          "passed": true
+        }
+      },
+      "eligible": false
+    },
+    "candidate_audit": {
+      "spans": 109,
+      "preliminary_classes": {
+        "referente_errado": 47,
+        "ato_clinico_indevido": 21,
+        "ato_ausente": 17,
+        "atributo_ligado_incorretamente": 21,
+        "conceito_amplo": 7,
+        "categoria_errada": 1
+      },
+      "sha256": "cf62010f4f28e7b220502553cfcda5dd83096531e23160c9af85a5f6fe11ee23"
+    },
+    "boundary_diagnosis": {
+      "record": {
+        "path_from_src": "artifacts/cmas-otimizacao-r9/diagnostico_limites_r9.json",
+        "sha256": "8133acd8b327f6922c5efd441d43bb97d5bc4be696a2a144b222c91db822df3f"
+      },
+      "routing_false_positive_breakdown": {
+        "sobrepoe_pergunta": 16
+      },
+      "unwarranted_acts_breakdown": {
+        "pergunta_clinica_com_limite_diferente": 19,
+        "pergunta_administrativa": 2
+      }
+    },
+    "error_review": {
+      "path_from_src": "artifacts/cmas-otimizacao-r9/diagnostico_r9.json",
+      "sha256": "4dff4cef2561b3ef56516626ae100cb22d1dde5c29e6c130b9faed05d2a9446d"
+    }
+  },
+  "next_reserved_sample": {
+    "record": {
+      "path_from_src": "artifacts/cmas-otimizacao-r9/registro_proxima_amostra.json",
+      "sha256": "1d0db607d5b65e72cb9813848d5fcb2768c80d6faef1ce40892ef8c173f8d588"
+    },
+    "status": "reservada",
+    "independent_human_reference": false,
+    "evaluated": false,
+    "dialogues": 24,
+    "questions": 147,
+    "r9_unseen_sha256": "b92b0416d7b0c6641ff2956becb8e813363cb36c219031fa012a8179cd5cee8e",
+    "references": [
+      {
+        "file": "artifacts/cmas-otimizacao-r9/proxima-confirmacao-a.jsonl",
+        "sha256": "dc98f345f4c66fb3243b606fb1a75e624f59ca1fc3d5033d8fd7af77bfc17d60",
+        "dialogues": 12,
+        "questions": 74
+      },
+      {
+        "file": "artifacts/cmas-otimizacao-r9/proxima-confirmacao-b.jsonl",
+        "sha256": "4d887e1eff5189fb2908bd680ec9606fdb85fe71ee72b08aaddc132f1eef8c66",
+        "dialogues": 12,
+        "questions": 73
+      }
+    ]
+  },
+  "blind": {
+    "status": "aguardando_revisoes_humanas",
+    "registration": {
+      "path_from_src": "../data/revisao-classificacao-piloto/confirmacao-r2/manifesto-entrega.json",
+      "sha256": "ad85594b5bbc97d8cac90044735d198e2414dc067da37c36219395e7fedeeaa7"
+    },
+    "missing": [
+      "revisao-a.json",
+      "revisao-b.json",
+      "conciliacao.json"
+    ],
+    "v4_reviewed": false,
+    "evaluated": false
+  }
+}

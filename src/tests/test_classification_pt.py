@@ -755,3 +755,30 @@ def test_canonicalize_cmas_output_uses_only_declared_slot_specific_equivalences(
     }
     assert turn['trechos'][1] == {'atos_cmas': None}
     assert output['turns'][0]['atos_cmas'] == acts and 'atos_cmas_brutos' not in span
+
+
+@pytest.mark.parametrize('lead, wording, expected', [
+    ('Sobre a tosse.', 'E quanto tempo durou?', 'duration check'),
+    ('Sobre a tosse.', 'Quando começou?', 'when check'),
+    ('Sobre a tosse e a febre.', 'E quanto tempo durou?', 'when check'),
+    ('Sobre a febre.', 'E quanto tempo durou?', 'when check'),
+])
+def test_explicit_duration_profile_repairs_only_single_grounded_followups(lead, wording, expected):
+    dialogue = anamnese.parse_text_dialogue(f'Estudante: {lead} {wording}', 'desenvolvimento')
+    act = {'slot': 'symptom', 'value': 'cough', 'attributes': ['when check']}
+    aliases = anamnese.load_aliases(anamnese.GROUNDED_ALIASES)
+
+    def extract(text, history):
+        return [act] if text.startswith(('E quanto', 'Quando')) else []
+
+    def run(context):
+        return anamnese.classify_dialogue(dialogue, segment_model, extract, RUBRIC,
+                                          cmas_context=context, cmas_aliases=aliases)['turns'][0]['trechos'][-1]
+
+    old = run(anamnese.PRESENCE_CONTEXT)
+    new = run(anamnese.EXPLICIT_DURATION_CONTEXT)
+    assert old['atos_cmas'] == [act]
+    assert new['atos_cmas'] == [dict(act, attributes=[expected])]
+    assert new['origem'] == old['origem']
+    if expected == 'duration check':
+        assert new['atos_cmas_brutos'] == [act]

@@ -387,3 +387,121 @@ O perfil selecionado fica em `src/artifacts/cmas-pt-expandido/perfil_selecionado
 A nova base reúne 2.550 exemplos em português e 450 em inglês, distribuídos por 171 grupos de diálogo no treino. A preparação acrescentou 1.550 exemplos traduzidos, 480 com atributos CMAS. O treino em português inclui 12 ocorrências de `duration check`, oito de `since when check` e oito de `impact check`. A expansão conservou as 12 ocorrências de duração da rodada anterior. A conferência por amostragem registrou 24 correções bilíngues, 20 normalizações terminológicas e sete ajustes em exemplos reaproveitados. [Manifesto e auditoria](../evidencias/classificacao_piloto/preparacao_cmas_pt_3000.json)
 
 A continuação parte do LoRA bilíngue de 700 passos sobre o mesmo Qwen3-4B quantizado. A receita usa rank 16, lote 2 e 1.500 atualizações, com checkpoints a cada 250 passos. A validação traduzida tem 361 falas de 17 grupos, das quais 207 ficaram fora da seleção anterior. Parte dos grupos já havia servido ao monitoramento de perda de rodadas anteriores. Nesta rodada, treino, perda, seleção e teste histórico do MediTOD são disjuntos por grupo. A pontuação registra também os recortes sem uso na seleção anterior e fora do monitoramento anterior.
+
+O treino concluiu as 1.500 atualizações, com 3.000 exemplos processados em 2h19min. O passo 1.000 foi o único checkpoint novo a atender todos os critérios de seleção. A validação exigiu ganho de F1 de atributo, F1 de conceito estável dentro de 0,01, ao menos 99% de JSON válido, ausência de aumento nos falsos positivos e os pisos do piloto. [Resultados completos, critérios e hashes](../evidencias/classificacao_piloto/validacao_cmas_pt_3000.json)
+
+| Adaptador | F1 de conceito | F1 de atributo | F1 de ato completo | Acerto exato | Falsos positivos | JSON válido |
+|---|---:|---:|---:|---:|---:|---:|
+| Bilíngue original, passo 700 | 0,557 | 0,233 | 0,457 | 51,8% | 8/60 | 100% |
+| Combinação anterior com 25% do passo 200 | 0,568 | 0,270 | 0,477 | 53,2% | 8/60 | 100% |
+| Perfil anterior, passo 500 | 0,571 | 0,311 | 0,478 | 54,8% | 8/60 | 100% |
+| Novo, passo 250 | 0,548 | 0,290 | 0,470 | 53,7% | 6/60 | 100% |
+| Novo, passo 500 | 0,576 | 0,331 | 0,499 | 56,0% | 12/60 | 100% |
+| Novo, passo 750 | 0,584 | 0,340 | 0,501 | 56,0% | 11/60 | 100% |
+| **Novo, passo 1.000** | **0,608** | **0,424** | **0,537** | **59,3%** | **7/60** | **100%** |
+| Novo, passo 1.250 | 0,600 | 0,355 | 0,519 | 57,6% | 9/60 | 100% |
+| Novo, passo 1.500 | 0,613 | 0,390 | 0,535 | 58,7% | 9/60 | 100% |
+
+Nas 207 falas que ficaram fora da seleção anterior, o passo 1.000 elevou o F1 de conceito de 0,606 para 0,623 e o de atributo de 0,250 para 0,421. No piloto de oito diálogos, conceito passou de 0,733 para 0,800 e atributo de 0,680 para 0,760 em relação ao perfil anterior. A amostra de validação tem apenas um ato com o atributo de duração, o que limita a leitura desse resultado específico.
+
+O arquivo `src/artifacts/cmas-pt-3000/perfil_selecionado.json` fixa o checkpoint promovido e carrega pela opção `--cmas-profile`. O teste pela interface normal retornou quatro extrações válidas em quatro tentativas. Os dois ZIPs cegos desta rodada foram gerados depois dessa conferência, com o perfil e a seleção identificados pelo hash no manifesto de entrega. Os 24 diálogos do teste humano seguem reservados às duas revisões e à conciliação.
+
+### Revalidação do classificador e comparação sequencial dos perfis
+
+O classificador com limiar 0,28 reproduziu F1 macro de 0,910 nos oito diálogos do piloto e 0,986 nos 12 diálogos da validação anterior. A cobertura foi de 80/83 e 111/112 trechos anotáveis. O encaminhamento acertou as 32 e as 25 perguntas esperadas, sem encaminhamentos indevidos, e os 19 casos críticos passaram. Reduzir a regularização L2 de 0,02 para 0,01 elevou o F1 macro do piloto a 0,961 e reduziu o da validação anterior a 0,980. O resultado manteve o classificador de referência para a comparação. Os casos pendentes de desenvolvimento incluem respostas após uma autorização do estudante e falas do paciente que alternam resposta direta e informação nova.
+
+A variante de duração mantém os pesos do passo 1.000. Em inferência sequencial no exemplo da interface, ela corrigiu a saída de “E quanto tempo durou?” de `when check` para `duration check`, com `cough` preservado. A ablação reutilizou as mesmas entradas e saídas geradas pelo extrator nas duas condições. As quatro extrações da interface foram válidas e as previsões dos oito diálogos de desenvolvimento coincidiram por trecho nas duas condições.
+
+| Perfil na validação sequencial | F1 exato de conceito | F1 exato de atributo | Perguntas exatas | JSON válido |
+|---|---:|---:|---:|---:|
+| Passo 1.000 com a regra de duração | 0,800 | 0,760 | 24/32 | 32/32 |
+| Bilíngue original, passo 700 | 1,000 | 0,958 | 31/32 | 32/32 |
+| LoRA-04 | 0,433 | 0,245 | 9/32 | 32/32 |
+
+A comparação mantém o passo 1.000 como candidato com base também nas 361 falas traduzidas da rodada anterior e preserva o passo 700 como controle principal. A auditoria verificou os IDs de grupo disponíveis e a igualdade de texto-alvo normalizado nas partições locais dos três adaptadores. As métricas desta seção vêm apenas das partições de desenvolvimento. O congelamento final aguarda duas fichas independentes, conciliação e revisão do dicionário v4. [Evidência e hashes](../evidencias/classificacao_piloto/refino_avaliacao_perfis.json) · [Comandos do avaliador por perfis](classificacao-piloto-pt.md#comparação-do-candidato-de-3000-exemplos)
+
+### Rodada de atributos na validação nativa em português
+
+A validação de desenvolvimento reúne 24 diálogos fictícios com 120 perguntas clínicas e 24 perguntas de organização. Cada atributo investigado tem 24 ocorrências. A inferência em lotes usou o mesmo classificador, o dicionário v4 e as mesmas transcrições para todos os perfis. O teste cego permaneceu reservado.
+
+| Perfil | F1 exato de conceito | F1 exato de atributo | Perguntas exatas |
+|---|---:|---:|---:|
+| Bilíngue original, passo 700 | 0,255 | 0,204 | 47/144 |
+| Passo 1.000 sem a regra de duração | 0,289 | 0,230 | 50/144 |
+| Passo 1.000 com a regra de duração | 0,289 | 0,230 | 50/144 |
+| LoRA-04 | 0,186 | 0,145 | 40/144 |
+
+O passo 1.000 ganhou 2,55 pontos de F1 de atributos sobre o passo 700, com limite inferior de −3,36 pontos no IC 95% pareado. Os dois ficaram abaixo dos pisos de conceito e atributos. O passo 1.000 encaminhou corretamente 139 de 144 perguntas, com um encaminhamento indevido. Nos trechos anotados que chegaram ao extrator com limites corretos, o F1 de atributos foi 0,234. Houve 24 falsos negativos em `since when check`. A regra de duração não alterou as previsões neste conjunto.
+
+A conferência das anotações encontrou 79 de 120 atos com conceitos fora do dicionário v4. Por exemplo, “aperto no peito” aparece como `chest tightness` e `chest discomfort`. A referência desta rodada continua fixa. Na seleção dos novos checkpoints, o diagnóstico também mede o rótulo do atributo isolado do conceito para distinguir erros de extração de diferenças de nomenclatura. O aceite continua usando o F1 exato.
+
+A base da próxima rodada conserva 3.000 linhas, com 2.550 em português, 450 em inglês, 475 alvos vazios e 94 exemplos de múltiplos atos. As 150 substituições acrescentam 30 novos exemplos escritos em português por atributo-alvo. A preparação registra os grupos, os hashes e a distribuição dos exemplos retirados. [Resultados e preparação](../evidencias/classificacao_piloto/otimizacao_nativa_r1.json) · [Reprodução](classificacao-piloto-pt.md#rodada-de-otimização-dos-atributos)
+
+O treino percorreu os 1.500 passos e os seis checkpoints foram comparados na mesma validação de desenvolvimento. O passo 1.250 obteve o maior F1 exato de atributos, 0,374 contra 0,204 do passo 700, um ganho de 17,02 pontos. O F1 exato de conceito foi 0,391 contra 0,255 do controle. Nos trechos encaminhados, o F1 ao considerar os rótulos de atributo sem o conceito foi 0,944. A seleção ficou sem um perfil elegível porque os pisos de conceito (0,70) e atributos (0,60) continuaram sem ser atingidos. [Treino, hashes e seleção](../evidencias/classificacao_piloto/otimizacao_nativa_r1_treino.json)
+
+### Comparação diagnóstica com a referência assistida
+
+Com autorização do responsável pelo projeto, a ficha assistida conciliada foi usada como referência diagnóstica nos seus 24 diálogos e 100 perguntas. O passo 1.250 foi escolhido pelos resultados de desenvolvimento antes da inferência nessa referência. Os três perfis usaram o mesmo classificador, o dicionário v4 e inferência em lotes. A execução ficou registrada na mesma trava de transcrição usada pelo avaliador. Uma futura confirmação cega requer diálogos novos e duas anotações humanas independentes.
+
+| Perfil | F1 exato de conceito | F1 exato de atributo | Perguntas exatas |
+|---|---:|---:|---:|
+| Bilíngue original, passo 700 | 0,196 | 0,171 | 16/100 |
+| LoRA-04 | 0,255 | 0,199 | 22/100 |
+| Rodada de atributos, passo 1.250 | 0,349 | 0,266 | 28/100 |
+
+O ganho do passo 1.250 em F1 de atributos foi de 9,43 pontos, com IC 95% pareado de −0,91 a +22,00 pontos. Em conceito, a diferença foi de +15,31 pontos e o intervalo foi de +5,80 a +26,68. Todos os perfis encaminharam as 100 perguntas sem encaminhamentos indevidos. O F1 macro de tipos foi 0,858 com o classificador compartilhado. O relato espontâneo obteve F1 de 0,636. No passo 1.250, o F1 de rótulos de atributos nos trechos encaminhados foi 0,755, e 28 dos 99 atos da referência tinham conceitos cobertos pelo v4. Os pisos de conceito, atributos e classificação ficaram pendentes. O passo 700 segue como padrão. [Evidência da avaliação assistida](../evidencias/classificacao_piloto/otimizacao_r1_avaliacao_assistida.json)
+
+### Associação do conceito nas perguntas em português
+
+A primeira versão do perfil de associação foi avaliada em 24 diálogos sintéticos inéditos, com 145 perguntas. O F1 exato de conceito passou de 0,288 no passo 700 para 0,414 no candidato. O F1 de atributo passou de 0,202 para 0,349, uma diferença de 14,69 pontos percentuais, com IC 95% pareado de +8,52 a +20,89. As perguntas exatas aumentaram de 48 para 65. Ambos os perfis tiveram um encaminhamento indevido e uma saída clínica em pergunta sem ato esperado. Os pisos absolutos de conceito, atributos e tipos ficaram pendentes.
+
+A análise encontrou erros quando a pergunta pede um atributo para dois sintomas ou descreve o sintoma com a localização separada da sensação. A versão experimental usa evidências de composição e coordenação e conserva a extração original diante de ambiguidade de escopo. Depois de ajustar a regra com os erros do R2, a versão registrada para o R3 obteve 0,770 de F1 exato de conceito e 0,697 de atributo no R2. Esses números medem o conjunto usado para o ajuste.
+
+O F1 macro de tipos do perfil R2 foi 0,826. Com os limites de trecho da anotação, o mesmo classificador contextual obteve 0,963. As 25 respostas sem limite correspondente foram separadas pelo sistema em resposta e relato espontâneo. O classificador binário de continuidade subiu a 0,837 no R2 com saídas do estudante idênticas. A classificação de todos os trechos do paciente pelo modelo base obteve 0,762 e foi descartada. [Resultados e hashes](../evidencias/classificacao_piloto/otimizacao_conceitos_r2.json)
+
+### Generalização na terceira amostra em português
+
+Na terceira partição, 24 diálogos distintos somaram 156 perguntas e 149 atos clínicos anotados. A partição ficou fora do ajuste de pesos e das regras. A checagem não encontrou perguntas normalizadas de quatro palavras ou mais em comum com o treino ou com a validação anterior. O vocabulário de inferência, as regras e os critérios foram registrados por hash antes da execução.
+
+| Perfil | F1 exato de conceitos | F1 exato de atributos | Perguntas exatas | F1 macro de tipos |
+|---|---:|---:|---:|---:|
+| Passo 700 | 0,120 | 0,017 | 26/156 | 0,642 |
+| Passo 1.250 com associação R2 | 0,233 | 0,159 | 41/156 | 0,654 |
+| Vocabulário ampliado, coordenação e foco | 0,233 | 0,159 | 41/156 | 0,654 |
+
+O ganho de atributos sobre o passo 700 foi de 14,24 pontos percentuais, com IC 95% pareado de +6,72 a +22,87 pontos. As ablações de vocabulário, coordenação e foco alteraram três extrações e mantiveram as métricas na nova amostra. O candidato marcou 0,773 de F1 quando os rótulos de atributo são avaliados sem o conceito nos trechos encaminhados com limite correto. Sete dos 149 atos esperados usam conceitos cobertos pelo v4. Os pisos de cobertura, tipos, conceito e atributo ficaram pendentes. A promoção exige ainda a confirmação com referência independente. [Resultados e hashes do R3](../evidencias/classificacao_piloto/generalizacao_conceitos_r3.json)
+
+Na análise exploratória do R3, um segundo passe do modelo local normalizou apenas os nomes dos conceitos. O F1 de conceito subiu de 0,233 para 0,297, e o F1 de atributos, de 0,159 para 0,234. Esse passe usa a mesma partição em que o problema foi identificado. Na análise de tipos, a execução completa obteve 0,654. Com os limites de trecho da anotação, o mesmo modo de classificação obteve 0,971. O agrupamento de respostas por confiança chegou a 0,783 na execução completa e manteve o encaminhamento do estudante, ainda abaixo do piso de 0,90. A comparação condicional de limites orienta a coleta de exemplos de resposta contínua e de mudança de assunto. [Diagnósticos e hashes](../evidencias/classificacao_piloto/generalizacao_conceitos_r3.json)
+
+### Segmentação aprendida e extração em contexto
+
+A rodada reutilizou as perguntas e anotações de desenvolvimento do R1, R2 e R3 para supervisionar o extrator. Essas três referências passam a integrar o treino desta variante. A nova receita mantém 600 exemplos, com 445 perguntas nativas das rodadas anteriores e 155 exemplos de revisão do treino anterior. A base inclui 69 perguntas com lista vazia e 62 exemplos com mais de um ato. A partição usada para medir a perda continua separada.
+
+O segmentador aprende quais limites entre orações do paciente devem ser unidos, com base na pergunta anterior do estudante e nos trechos dos dois lados. O histórico de trechos primitivos que alimenta o estudante permanece idêntico. No R4, com 24 diálogos e 146 perguntas, o F1 macro de tipos subiu de 0,617 para 0,847 e a cobertura de 62,8% para 86,9%. Os 19 casos críticos passaram.
+
+O diagnóstico do R4 acrescentou uma proteção para mudanças de assunto explícitas e recuperou relatos clínicos de abertura que haviam ficado sem tipo. Com esse ajuste, o R4 obteve F1 macro de 0,907 e cobertura de 91,5%. No R5, a nova amostra de 24 diálogos e 156 perguntas, o F1 macro subiu de 0,595 para 0,879 e a cobertura de 61,6% para 91,9%. As entradas e saídas do estudante coincidiram nos perfis e os 19 casos críticos passaram. [Evidência e hashes](../evidencias/classificacao_piloto/otimizacao_contexto_r4_r5.json)
+
+O ajuste do extrator completou 300 passos a partir do checkpoint 1.250. A comparação em lotes fixou o classificador com limiar 0,28 e a pontuação v4. Nos 600 exemplos de treino, 19 tinham mais de um conceito com atributos distintos no mesmo trecho.
+
+| Validação | F1 exato de conceito, passo 700 → candidato | F1 exato de atributos, passo 700 → candidato | Diferença de atributos e IC 95% |
+|---|---:|---:|---:|
+| R4 | 0,116 → 0,308 | 0,066 → 0,230 | +16,40 p.p. [+9,56 a +24,30] |
+| R5 | 0,100 → 0,457 | 0,039 → 0,387 | +34,77 p.p. [+22,75 a +46,74] |
+
+No R5, o processamento por oração elevou o F1 exato geral de atributos de 0,366 para 0,387 com os mesmos pesos. Entre 14 perguntas com atributos distintos por conceito, o F1 exato passou de 0,321 para 0,421, com três perguntas inteiramente corretas. A expansão experimental dos gatilhos linguísticos preservou o F1 de atributos e reduziu levemente o F1 de conceito. Os gatilhos da versão registrada foram conservados.
+
+O reajuste do segmentador com dados do R4, escolhido pela transferência entre rodadas e autores, subiu o F1 macro do R5 para 0,893, com 93,2% de cobertura. O diagnóstico dos pedidos do estudante passou a conservar preâmbulos condicionais na pergunta e a reconhecer pedidos de identificação, como “Aponte onde sente a dor”. Na análise de tipos do R5, essas duas correções elevaram o F1 macro para 0,923 e a cobertura para 93,5%. O encaminhamento acertou 156 de 156 perguntas e o protocolo crítico passou em 19 de 19 casos. Essa análise foi conduzida após a abertura do R5. [Evidência e hashes](../evidencias/classificacao_piloto/otimizacao_contexto_r4_r5.json)
+
+A verificação do perfil de escopo regenerou os dois diálogos do R5 com entradas do estudante alteradas e reaproveitou as extrações dos demais. A execução combinada obteve F1 macro de tipos de 0,926, cobertura de 93,5%, F1 exato de conceito de 0,454 e de atributos de 0,384. A interface de linha de comando confirmou o preâmbulo condicional, o pedido indireto e a classificação da resposta subsequente. O teste adicional de normalização semântica obteve 0,424 de F1 de atributos e 0,437 de conceito na mesma amostra aberta. Os pisos de conceito e atributos seguem pendentes e o R5 integra a calibração do perfil de escopo. [Relatório agregado](../evidencias/classificacao_piloto/otimizacao_contexto_r4_r5.json)
+
+### Refinamento por evidência explícita
+
+No R6, 24 diálogos e 145 perguntas inéditas foram avaliados após o congelamento de perfis e pesos. O refinador separado partiu dos pesos R4 e foi treinado por 120 passos com perguntas das rodadas R1 a R5. O R5 chegou a F1 macro de tipos de 0,953, cobertura de 95,2%, F1 exato de conceito de 0,475 e F1 de vínculo de 0,417. O segundo passe aprendido reduziu os dois F1s de extração para 0,439 e 0,394. A composição de nomes por menção explícita, aplicada diretamente ao R5, manteve o F1 de conceito e elevou o F1 de vínculo para 0,424. Os 19 casos críticos do fluxo-base passaram e a validade estrita do JSON foi de 98,6%.
+
+O diagnóstico no R6 aberto avaliou um checkpoint anterior com quatro falas de histórico. A variante chegou a F1 de conceito de 0,460 e F1 de vínculo de 0,409, abaixo do R5 com composição direta. A etapa seguinte passou a usar pistas explícitas e a aplicar uma nova tentativa apenas quando a saída CMAS não passa no parser estrito. Nas frases com dois atributos distintos, a composição só edita os conceitos quando cada oração tem um atributo compatível com exatamente um dos atos extraídos.
+
+No R7, com outros 24 diálogos e 144 perguntas, o candidato atingiu F1 macro de tipos de 0,931, cobertura de 94,2%, encaminhamento correto em 144 de 144 perguntas e 100% de validade CMAS. Nesta amostra, a primeira geração já era válida em todas as perguntas. O F1 exato de conceito ficou em 0,448, e o de vínculo passou de 0,402 para 0,409 sobre o R5. Comparado ao passo 700, o ganho de vínculo foi de 30,27 pontos percentuais, com intervalo pareado de 21,21 a 38,82 pontos. O número de perguntas clínicas indevidas foi zero nos dois perfis. Os pisos absolutos de 0,70 e 0,60 continuam pendentes. [Resultados R6 e R7](../evidencias/classificacao_piloto/otimizacao_vinculo_r6_r7.json)
+
+No R8, 24 novos diálogos e 146 perguntas foram usados após o congelamento da variante de escopo restrito. Em relação ao passo 700, o F1 de conceito passou de 0,157 para 0,401 e o F1 de vínculo passou de 0,102 para 0,378. O intervalo de 95% do ganho de vínculo foi de +17,30 a +38,75 pontos percentuais. Em relação ao R5 na mesma amostra, o F1 de conceito ficou em 0,401 e o ganho de vínculo foi de 0,79 ponto, com intervalo de 0 a 2,40 pontos. A segmentação teve F1 macro de 0,932 e cobertura de 94,6%. A validade CMAS foi de 99,3%.
+
+O R8 congelado mostrou dois atos clínicos indevidos em pedidos de organização da sala. A regra posterior os filtrou no diagnóstico dos mesmos dados, conservando o tipo de pergunta e o encaminhamento. A mudança manteve os resultados de R6 e R7, e deixou o R8 com F1 de conceito de 0,404 e F1 de vínculo de 0,379. Em 51 dos 81 erros de conceito da execução congelada, a categoria e os conjuntos de atributos já coincidiam com a referência. A promoção continua pendente dos pisos de conceito e vínculo e da referência humana conciliada. [Resultados e diagnósticos](../evidencias/classificacao_piloto/otimizacao_vinculo_r6_r7.json)

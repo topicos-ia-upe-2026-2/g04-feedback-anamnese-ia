@@ -1,0 +1,1738 @@
+{
+  "status": "validacao_sintetica",
+  "independent_human_reference": false,
+  "r6_training": {
+    "receipt": {
+      "path_from_src": "artifacts/cmas-otimizacao-r6/refinador/training.json",
+      "sha256": "88b2f91470a0298289687f768f75fcea469f777f454bab16f163aee97220c693"
+    },
+    "input_manifest": {
+      "path_from_src": "artifacts/cmas-otimizacao-r6/refinador/entradas.json",
+      "sha256": "ef55ca5c8934f01c35f49b79b21529bc8700d57d7644cdd349595f96ddd85af1"
+    },
+    "steps": 120,
+    "training_examples": 466,
+    "validation_examples": 128
+  },
+  "r6": {
+    "phase": "validacao_sintetica",
+    "independent_human_reference": false,
+    "registration_sha256": "2edb3633cdda550ea230de2b1430849bd1a23077281d88aa01cfb8de665ac6a4",
+    "validation_sha256": "5b55fac773a9866aafc968dfa10c94e0008a26babc508019da7f590e136734c8",
+    "dialogues": 24,
+    "questions": 145,
+    "exact_question_overlaps": 0,
+    "refinements": {
+      "changed": 50,
+      "kept": 67,
+      "invalid_fallback": 2
+    },
+    "composition_edits": {
+      "after_refiner": 7,
+      "direct": 5
+    },
+    "paired_bootstrap": {
+      "r5_escopo": {
+        "concept_f1": {
+          "delta": -0.02877697841726623,
+          "intervalo_95": [
+            -0.12903225806451613,
+            0.05755395683453235
+          ]
+        },
+        "attribute_f1": {
+          "delta": -0.0075757575757575135,
+          "intervalo_95": [
+            -0.09338521400778205,
+            0.06844106463878324
+          ]
+        }
+      },
+      "bilingue_700": {
+        "concept_f1": {
+          "delta": 0.24832453428891865,
+          "intervalo_95": [
+            0.12897465564970373,
+            0.3508154403760221
+          ]
+        },
+        "attribute_f1": {
+          "delta": 0.295269770879527,
+          "intervalo_95": [
+            0.17993202905929145,
+            0.3930537058381707
+          ]
+        }
+      },
+      "refinador": {
+        "concept_f1": {
+          "delta": 0.0071942446043165575,
+          "intervalo_95": [
+            -0.028673835125448077,
+            0.043795620437956206
+          ]
+        },
+        "attribute_f1": {
+          "delta": 0.015151515151515138,
+          "intervalo_95": [
+            -0.015268637945658234,
+            0.054054054054053946
+          ]
+        }
+      },
+      "composicao": {
+        "concept_f1": {
+          "delta": -0.02877697841726623,
+          "intervalo_95": [
+            -0.1159420289855072,
+            0.044557109557109516
+          ]
+        },
+        "attribute_f1": {
+          "delta": -0.015151515151515138,
+          "intervalo_95": [
+            -0.09719896331738434,
+            0.05970149253731344
+          ]
+        }
+      }
+    },
+    "promotion": {
+      "control": "bilingue_700",
+      "checks": {
+        "attribute_gain": {
+          "value": 0.295269770879527,
+          "min": 0.05,
+          "passed": true
+        },
+        "attribute_interval_lower": {
+          "value": 0.17993202905929145,
+          "exclusive_min": 0,
+          "passed": true
+        },
+        "concept_delta": {
+          "value": 0.24832453428891865,
+          "min": -0.01,
+          "passed": true
+        },
+        "gate_false_positives_delta": {
+          "value": -1,
+          "max": 0,
+          "passed": true
+        },
+        "unexpected_clinical_outputs_delta": {
+          "value": -1,
+          "max": 0,
+          "passed": true
+        },
+        "pilot_targets": {
+          "passed": false
+        }
+      },
+      "eligible": false
+    },
+    "full_result": {
+      "path_from_src": "artifacts/cmas-otimizacao-r6/validacao_r6.json",
+      "sha256": "25eacb1bbab84143ef2dac9d2e46369d8ad83f4e84fcc086e5aeff94f278f999"
+    },
+    "systems": {
+      "r5_escopo": {
+        "concept_exact": {
+          "tp": 66,
+          "fp": 69,
+          "fn": 77,
+          "precision": 0.4888888888888889,
+          "recall": 0.46153846153846156,
+          "f1": 0.47482014388489213
+        },
+        "linked_attribute_exact": {
+          "tp": 55,
+          "fp": 73,
+          "fn": 81,
+          "precision": 0.4296875,
+          "recall": 0.40441176470588236,
+          "f1": 0.41666666666666663
+        },
+        "multi_concept_distinct_attributes": {
+          "questions": 17,
+          "exact": 3,
+          "linked_attribute_exact": {
+            "tp": 14,
+            "fp": 16,
+            "fn": 20,
+            "precision": 0.4666666666666667,
+            "recall": 0.4117647058823529,
+            "f1": 0.43749999999999994
+          }
+        },
+        "clinical_outputs_when_gold_empty": 0,
+        "v4_coverage": {
+          "supported": 11,
+          "total": 143
+        },
+        "gate": {
+          "tp": 145,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "critical_scope": "roteamento_e_extrator_primario",
+        "criteria": {
+          "type_macro_f1": {
+            "score": 0.9525829419784881,
+            "target": 0.9,
+            "passed": true
+          },
+          "gate_precision": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "gate_recall": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "coverage": {
+            "score": 0.9515669515669516,
+            "target": 0.9,
+            "passed": true
+          },
+          "concept_f1": {
+            "score": 0.47482014388489213,
+            "target": 0.7,
+            "passed": false
+          },
+          "attribute_f1": {
+            "score": 0.41666666666666663,
+            "target": 0.6,
+            "passed": false
+          },
+          "valid_cmas": {
+            "score": 0.9862068965517241,
+            "target": 0.99,
+            "passed": false
+          },
+          "critical": {
+            "score": 1.0,
+            "target": 1.0,
+            "passed": true
+          }
+        },
+        "prediction_sha256": "974a7feaae97369a9705fe2a0fa6bc5218c03e1e01e450c67b27186fb959ba0b"
+      },
+      "bilingue_700": {
+        "concept_exact": {
+          "tp": 26,
+          "fp": 94,
+          "fn": 117,
+          "precision": 0.21666666666666667,
+          "recall": 0.18181818181818182,
+          "f1": 0.19771863117870725
+        },
+        "linked_attribute_exact": {
+          "tp": 14,
+          "fp": 96,
+          "fn": 122,
+          "precision": 0.12727272727272726,
+          "recall": 0.10294117647058823,
+          "f1": 0.11382113821138211
+        },
+        "multi_concept_distinct_attributes": {
+          "questions": 17,
+          "exact": 0,
+          "linked_attribute_exact": {
+            "tp": 4,
+            "fp": 17,
+            "fn": 30,
+            "precision": 0.19047619047619047,
+            "recall": 0.11764705882352941,
+            "f1": 0.14545454545454542
+          }
+        },
+        "clinical_outputs_when_gold_empty": 1,
+        "v4_coverage": {
+          "supported": 11,
+          "total": 143
+        },
+        "gate": {
+          "tp": 144,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.993103448275862,
+          "recall": 0.993103448275862,
+          "f1": 0.993103448275862
+        },
+        "critical_scope": "roteamento_e_extrator_primario",
+        "criteria": {
+          "type_macro_f1": {
+            "score": 0.616103040835912,
+            "target": 0.9,
+            "passed": false
+          },
+          "gate_precision": {
+            "score": 0.993103448275862,
+            "target": 0.95,
+            "passed": true
+          },
+          "gate_recall": {
+            "score": 0.993103448275862,
+            "target": 0.95,
+            "passed": true
+          },
+          "coverage": {
+            "score": 0.6267806267806267,
+            "target": 0.9,
+            "passed": false
+          },
+          "concept_f1": {
+            "score": 0.19771863117870725,
+            "target": 0.7,
+            "passed": false
+          },
+          "attribute_f1": {
+            "score": 0.11382113821138211,
+            "target": 0.6,
+            "passed": false
+          },
+          "valid_cmas": {
+            "score": 0.9862068965517241,
+            "target": 0.99,
+            "passed": false
+          },
+          "critical": {
+            "score": 1.0,
+            "target": 1.0,
+            "passed": true
+          }
+        },
+        "prediction_sha256": "eb898e4aba99546616c60277121c3a556ebdafe4c2d5fd540d36f4941bc490b8"
+      },
+      "refinador": {
+        "concept_exact": {
+          "tp": 61,
+          "fp": 74,
+          "fn": 82,
+          "precision": 0.45185185185185184,
+          "recall": 0.42657342657342656,
+          "f1": 0.43884892086330934
+        },
+        "linked_attribute_exact": {
+          "tp": 52,
+          "fp": 76,
+          "fn": 84,
+          "precision": 0.40625,
+          "recall": 0.38235294117647056,
+          "f1": 0.393939393939394
+        },
+        "multi_concept_distinct_attributes": {
+          "questions": 17,
+          "exact": 3,
+          "linked_attribute_exact": {
+            "tp": 14,
+            "fp": 16,
+            "fn": 20,
+            "precision": 0.4666666666666667,
+            "recall": 0.4117647058823529,
+            "f1": 0.43749999999999994
+          }
+        },
+        "clinical_outputs_when_gold_empty": 0,
+        "v4_coverage": {
+          "supported": 11,
+          "total": 143
+        },
+        "gate": {
+          "tp": 145,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "critical_scope": "roteamento_e_extrator_primario",
+        "criteria": {
+          "type_macro_f1": {
+            "score": 0.9525829419784881,
+            "target": 0.9,
+            "passed": true
+          },
+          "gate_precision": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "gate_recall": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "coverage": {
+            "score": 0.9515669515669516,
+            "target": 0.9,
+            "passed": true
+          },
+          "concept_f1": {
+            "score": 0.43884892086330934,
+            "target": 0.7,
+            "passed": false
+          },
+          "attribute_f1": {
+            "score": 0.393939393939394,
+            "target": 0.6,
+            "passed": false
+          },
+          "valid_cmas": {
+            "score": 0.9862068965517241,
+            "target": 0.99,
+            "passed": false
+          },
+          "critical": {
+            "score": 1.0,
+            "target": 1.0,
+            "passed": true
+          }
+        },
+        "prediction_sha256": "f067384a109dcd3e00371786f07d437dfa392c1069263c6918263ac2ce460f89"
+      },
+      "candidato": {
+        "concept_exact": {
+          "tp": 62,
+          "fp": 73,
+          "fn": 81,
+          "precision": 0.45925925925925926,
+          "recall": 0.43356643356643354,
+          "f1": 0.4460431654676259
+        },
+        "linked_attribute_exact": {
+          "tp": 54,
+          "fp": 74,
+          "fn": 82,
+          "precision": 0.421875,
+          "recall": 0.39705882352941174,
+          "f1": 0.4090909090909091
+        },
+        "multi_concept_distinct_attributes": {
+          "questions": 17,
+          "exact": 3,
+          "linked_attribute_exact": {
+            "tp": 14,
+            "fp": 16,
+            "fn": 20,
+            "precision": 0.4666666666666667,
+            "recall": 0.4117647058823529,
+            "f1": 0.43749999999999994
+          }
+        },
+        "clinical_outputs_when_gold_empty": 0,
+        "v4_coverage": {
+          "supported": 11,
+          "total": 143
+        },
+        "gate": {
+          "tp": 145,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "critical_scope": "roteamento_e_extrator_primario",
+        "criteria": {
+          "type_macro_f1": {
+            "score": 0.9525829419784881,
+            "target": 0.9,
+            "passed": true
+          },
+          "gate_precision": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "gate_recall": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "coverage": {
+            "score": 0.9515669515669516,
+            "target": 0.9,
+            "passed": true
+          },
+          "concept_f1": {
+            "score": 0.4460431654676259,
+            "target": 0.7,
+            "passed": false
+          },
+          "attribute_f1": {
+            "score": 0.4090909090909091,
+            "target": 0.6,
+            "passed": false
+          },
+          "valid_cmas": {
+            "score": 0.9862068965517241,
+            "target": 0.99,
+            "passed": false
+          },
+          "critical": {
+            "score": 1.0,
+            "target": 1.0,
+            "passed": true
+          }
+        },
+        "prediction_sha256": "a47bf05c95c1fac3416b67d4c9db70290ed1264661a85e112019c7aa5320ad64"
+      },
+      "composicao": {
+        "concept_exact": {
+          "tp": 66,
+          "fp": 69,
+          "fn": 77,
+          "precision": 0.4888888888888889,
+          "recall": 0.46153846153846156,
+          "f1": 0.47482014388489213
+        },
+        "linked_attribute_exact": {
+          "tp": 56,
+          "fp": 72,
+          "fn": 80,
+          "precision": 0.4375,
+          "recall": 0.4117647058823529,
+          "f1": 0.42424242424242425
+        },
+        "multi_concept_distinct_attributes": {
+          "questions": 17,
+          "exact": 3,
+          "linked_attribute_exact": {
+            "tp": 14,
+            "fp": 16,
+            "fn": 20,
+            "precision": 0.4666666666666667,
+            "recall": 0.4117647058823529,
+            "f1": 0.43749999999999994
+          }
+        },
+        "clinical_outputs_when_gold_empty": 0,
+        "v4_coverage": {
+          "supported": 11,
+          "total": 143
+        },
+        "gate": {
+          "tp": 145,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "critical_scope": "roteamento_e_extrator_primario",
+        "criteria": {
+          "type_macro_f1": {
+            "score": 0.9525829419784881,
+            "target": 0.9,
+            "passed": true
+          },
+          "gate_precision": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "gate_recall": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "coverage": {
+            "score": 0.9515669515669516,
+            "target": 0.9,
+            "passed": true
+          },
+          "concept_f1": {
+            "score": 0.47482014388489213,
+            "target": 0.7,
+            "passed": false
+          },
+          "attribute_f1": {
+            "score": 0.42424242424242425,
+            "target": 0.6,
+            "passed": false
+          },
+          "valid_cmas": {
+            "score": 0.9862068965517241,
+            "target": 0.99,
+            "passed": false
+          },
+          "critical": {
+            "score": 1.0,
+            "target": 1.0,
+            "passed": true
+          }
+        },
+        "prediction_sha256": "7d6f2c016b3f6af4a1ab7266abac15f2eba1c09e0a2ec9e61e7aad29a96f125a"
+      }
+    }
+  },
+  "development_diagnostics": {
+    "r5_error_counts": {
+      "reference_acts": 158,
+      "predicted_acts": 156,
+      "same_act_count_questions": 154,
+      "matched_concepts": 71,
+      "question_with_concept_error": 79,
+      "same_slots_despite_concept_error": 72,
+      "same_attribute_sets_despite_concept_error": 66,
+      "with_oracle_relabeling": 78
+    },
+    "r6_refiner_earlier_checkpoint": {
+      "path_from_src": "artifacts/cmas-otimizacao-r7/diagnostico_r6_passo60_historico4.json",
+      "sha256": "fe398464f35d1b5a1580075948b2a05c057704ac14ca4ef5455cf86389a1d639"
+    },
+    "r6_refiner_probe_metrics": {
+      "candidato": {
+        "slot_value_micro": {
+          "tp": 64,
+          "fp": 71,
+          "fn": 79,
+          "precision": 0.4740740740740741,
+          "recall": 0.44755244755244755,
+          "f1": 0.460431654676259
+        },
+        "attribute_micro": {
+          "tp": 54,
+          "fp": 74,
+          "fn": 82,
+          "precision": 0.421875,
+          "recall": 0.39705882352941174,
+          "f1": 0.4090909090909091
+        }
+      },
+      "historico_duas_falas": {
+        "slot_value_micro": {
+          "tp": 62,
+          "fp": 73,
+          "fn": 81,
+          "precision": 0.45925925925925926,
+          "recall": 0.43356643356643354,
+          "f1": 0.4460431654676259
+        },
+        "attribute_micro": {
+          "tp": 54,
+          "fp": 74,
+          "fn": 82,
+          "precision": 0.421875,
+          "recall": 0.39705882352941174,
+          "f1": 0.4090909090909091
+        }
+      }
+    },
+    "r8_selection": {
+      "record": {
+        "path_from_src": "artifacts/cmas-otimizacao-r8/selecao_r8.json",
+        "sha256": "6e292ffb90b2d069d06157e2008e28fcafb0d0493d925c65d9ff3e25d6c6c0e2"
+      },
+      "systems": {
+        "scoped": {
+          "concept": 0.44765342960288806,
+          "attribute": 0.4092664092664093,
+          "corrections": 4,
+          "source_sha256": "b9ca678af15a37d3c7264d79bf57c197f70b5f678a044ba857a4ad490a1c1fff"
+        },
+        "direct": {
+          "concept": 0.34965034965034963,
+          "attribute": 0.2636655948553055,
+          "corrections": 5,
+          "source_sha256": "8c038de6dd7dbcb2bdbdb7e48faf9c438870a7da07c5d1c0d1d8ee306384ff8d"
+        }
+      }
+    },
+    "organizational_scope": {
+      "report": {
+        "path_from_src": "artifacts/cmas-otimizacao-r8/diagnostico_organizacao.json",
+        "sha256": "cdc1d2a7cff1d194f8dfc9f4504cbe48eaf4e3375c9587fc49d3ad1526c49222"
+      },
+      "systems": {
+        "r6": {
+          "report_sha256": "25eacb1bbab84143ef2dac9d2e46369d8ad83f4e84fcc086e5aeff94f278f999",
+          "corrections": 0,
+          "concept": {
+            "tp": 62,
+            "fp": 73,
+            "fn": 81,
+            "precision": 0.45925925925925926,
+            "recall": 0.43356643356643354,
+            "f1": 0.4460431654676259
+          },
+          "linked_attribute": {
+            "tp": 54,
+            "fp": 74,
+            "fn": 82,
+            "precision": 0.421875,
+            "recall": 0.39705882352941174,
+            "f1": 0.4090909090909091
+          },
+          "gate": {
+            "tp": 145,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "unexpected_before": 0,
+          "unexpected_after": 0,
+          "criteria": {
+            "type_macro_f1": {
+              "score": 0.9525829419784881,
+              "target": 0.9,
+              "passed": true
+            },
+            "gate_precision": {
+              "score": 1.0,
+              "target": 0.95,
+              "passed": true
+            },
+            "gate_recall": {
+              "score": 1.0,
+              "target": 0.95,
+              "passed": true
+            },
+            "coverage": {
+              "score": 0.9515669515669516,
+              "target": 0.9,
+              "passed": true
+            },
+            "concept_f1": {
+              "score": 0.4460431654676259,
+              "target": 0.7,
+              "passed": false
+            },
+            "attribute_f1": {
+              "score": 0.4090909090909091,
+              "target": 0.6,
+              "passed": false
+            },
+            "valid_cmas": {
+              "score": 0.9862068965517241,
+              "target": 0.99,
+              "passed": false
+            },
+            "critical": {
+              "score": 1.0,
+              "target": 1.0,
+              "passed": true
+            }
+          },
+          "promotion": {
+            "control": "bilingue_700",
+            "checks": {
+              "attribute_gain": {
+                "value": 0.295269770879527,
+                "min": 0.05,
+                "passed": true
+              },
+              "attribute_interval_lower": {
+                "value": 0.17993202905929145,
+                "exclusive_min": 0,
+                "passed": true
+              },
+              "concept_delta": {
+                "value": 0.24832453428891865,
+                "min": -0.01,
+                "passed": true
+              },
+              "gate_false_positives_delta": {
+                "value": -1,
+                "max": 0,
+                "passed": true
+              },
+              "unexpected_clinical_outputs_delta": {
+                "value": -1,
+                "max": 0,
+                "passed": true
+              },
+              "pilot_targets": {
+                "passed": false
+              }
+            },
+            "eligible": false
+          },
+          "paired_bootstrap": {
+            "bilingue_700": {
+              "concept_f1": {
+                "delta": 0.24832453428891865,
+                "intervalo_95": [
+                  0.12897465564970373,
+                  0.3508154403760221
+                ]
+              },
+              "attribute_f1": {
+                "delta": 0.295269770879527,
+                "intervalo_95": [
+                  0.17993202905929145,
+                  0.3930537058381707
+                ]
+              }
+            }
+          }
+        },
+        "r7": {
+          "report_sha256": "5167ded2cc9de2e3ea2021cc1b264c3dd7fc7d2d150b752de44054573719bce7",
+          "corrections": 0,
+          "concept": {
+            "tp": 62,
+            "fp": 74,
+            "fn": 79,
+            "precision": 0.45588235294117646,
+            "recall": 0.4397163120567376,
+            "f1": 0.44765342960288806
+          },
+          "linked_attribute": {
+            "tp": 53,
+            "fp": 72,
+            "fn": 81,
+            "precision": 0.424,
+            "recall": 0.39552238805970147,
+            "f1": 0.4092664092664093
+          },
+          "gate": {
+            "tp": 144,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "unexpected_before": 0,
+          "unexpected_after": 0,
+          "criteria": {
+            "type_macro_f1": {
+              "score": 0.9310259856630825,
+              "target": 0.9,
+              "passed": true
+            },
+            "gate_precision": {
+              "score": 1.0,
+              "target": 0.95,
+              "passed": true
+            },
+            "gate_recall": {
+              "score": 1.0,
+              "target": 0.95,
+              "passed": true
+            },
+            "coverage": {
+              "score": 0.9421965317919075,
+              "target": 0.9,
+              "passed": true
+            },
+            "concept_f1": {
+              "score": 0.44765342960288806,
+              "target": 0.7,
+              "passed": false
+            },
+            "attribute_f1": {
+              "score": 0.4092664092664093,
+              "target": 0.6,
+              "passed": false
+            },
+            "valid_cmas": {
+              "score": 1.0,
+              "target": 0.99,
+              "passed": true
+            },
+            "critical": {
+              "score": 1.0,
+              "target": 1.0,
+              "passed": true
+            }
+          },
+          "promotion": {
+            "control": "bilingue_700",
+            "checks": {
+              "attribute_gain": {
+                "value": 0.30270903221722895,
+                "min": 0.05,
+                "passed": true
+              },
+              "attribute_interval_lower": {
+                "value": 0.21213599549942494,
+                "exclusive_min": 0,
+                "passed": true
+              },
+              "concept_delta": {
+                "value": 0.27971449830517814,
+                "min": -0.01,
+                "passed": true
+              },
+              "gate_false_positives_delta": {
+                "value": -1,
+                "max": 0,
+                "passed": true
+              },
+              "unexpected_clinical_outputs_delta": {
+                "value": 0,
+                "max": 0,
+                "passed": true
+              },
+              "pilot_targets": {
+                "passed": false
+              }
+            },
+            "eligible": false
+          },
+          "paired_bootstrap": {
+            "bilingue_700": {
+              "concept_f1": {
+                "delta": 0.27971449830517814,
+                "intervalo_95": [
+                  0.19386058683831625,
+                  0.35686068313361047
+                ]
+              },
+              "attribute_f1": {
+                "delta": 0.30270903221722895,
+                "intervalo_95": [
+                  0.21213599549942494,
+                  0.38821371104312563
+                ]
+              }
+            }
+          }
+        },
+        "r8": {
+          "report_sha256": "e863a2e8c262fc0b1397c80b0331735e21c50c293cc39ca987d0e7c10d1a4a58",
+          "corrections": 2,
+          "concept": {
+            "tp": 56,
+            "fp": 78,
+            "fn": 87,
+            "precision": 0.417910447761194,
+            "recall": 0.3916083916083916,
+            "f1": 0.40433212996389895
+          },
+          "linked_attribute": {
+            "tp": 48,
+            "fp": 74,
+            "fn": 83,
+            "precision": 0.39344262295081966,
+            "recall": 0.366412213740458,
+            "f1": 0.37944664031620556
+          },
+          "gate": {
+            "tp": 145,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9931506849315068,
+            "f1": 0.9965635738831615
+          },
+          "unexpected_before": 2,
+          "unexpected_after": 0,
+          "criteria": {
+            "type_macro_f1": {
+              "score": 0.9322452059761919,
+              "target": 0.9,
+              "passed": true
+            },
+            "gate_precision": {
+              "score": 1.0,
+              "target": 0.95,
+              "passed": true
+            },
+            "gate_recall": {
+              "score": 0.9931506849315068,
+              "target": 0.95,
+              "passed": true
+            },
+            "coverage": {
+              "score": 0.9458689458689459,
+              "target": 0.9,
+              "passed": true
+            },
+            "concept_f1": {
+              "score": 0.40433212996389895,
+              "target": 0.7,
+              "passed": false
+            },
+            "attribute_f1": {
+              "score": 0.37944664031620556,
+              "target": 0.6,
+              "passed": false
+            },
+            "valid_cmas": {
+              "score": 0.993103448275862,
+              "target": 0.99,
+              "passed": true
+            },
+            "critical": {
+              "score": 1.0,
+              "target": 1.0,
+              "passed": true
+            }
+          },
+          "promotion": {
+            "control": "bilingue_700",
+            "checks": {
+              "attribute_gain": {
+                "value": 0.2773189807417375,
+                "min": 0.05,
+                "passed": true
+              },
+              "attribute_interval_lower": {
+                "value": 0.17342590454466528,
+                "exclusive_min": 0,
+                "passed": true
+              },
+              "concept_delta": {
+                "value": 0.24761571205345118,
+                "min": -0.01,
+                "passed": true
+              },
+              "gate_false_positives_delta": {
+                "value": 0,
+                "max": 0,
+                "passed": true
+              },
+              "unexpected_clinical_outputs_delta": {
+                "value": 0,
+                "max": 0,
+                "passed": true
+              },
+              "pilot_targets": {
+                "passed": false
+              }
+            },
+            "eligible": false
+          },
+          "paired_bootstrap": {
+            "bilingue_700": {
+              "concept_f1": {
+                "delta": 0.24761571205345118,
+                "intervalo_95": [
+                  0.15657469195629445,
+                  0.35890475858039617
+                ]
+              },
+              "attribute_f1": {
+                "delta": 0.2773189807417375,
+                "intervalo_95": [
+                  0.17342590454466528,
+                  0.38919418022215074
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "r7": {
+    "phase": "validacao_sintetica",
+    "independent_human_reference": false,
+    "registration_sha256": "3bdc81734c325f4f2a015fbe90010a41b61583d716a1f14138e0365c0ee57e79",
+    "validation_sha256": "da4d6f7ef8b81155face79475871bc90ea1e458fcc8bd98be696d36abd914559",
+    "dialogues": 24,
+    "questions": 144,
+    "exact_question_overlaps": 0,
+    "schema_retry": {
+      "attempts": 0,
+      "valid_after_retry": 0
+    },
+    "targeted_edits": {
+      "concept_edits": 4,
+      "attribute_edits": 0
+    },
+    "paired_bootstrap": {
+      "r5_com_recuperacao": {
+        "concept_f1": {
+          "delta": 0.0,
+          "intervalo_95": [
+            -0.02150731028080765,
+            0.021354219623792563
+          ]
+        },
+        "attribute_f1": {
+          "delta": 0.007722007722007707,
+          "intervalo_95": [
+            0.0,
+            0.023529411764705854
+          ]
+        }
+      },
+      "bilingue_700": {
+        "concept_f1": {
+          "delta": 0.27971449830517814,
+          "intervalo_95": [
+            0.19386058683831625,
+            0.35686068313361047
+          ]
+        },
+        "attribute_f1": {
+          "delta": 0.30270903221722895,
+          "intervalo_95": [
+            0.21213599549942494,
+            0.38821371104312563
+          ]
+        }
+      }
+    },
+    "promotion": {
+      "control": "bilingue_700",
+      "checks": {
+        "attribute_gain": {
+          "value": 0.30270903221722895,
+          "min": 0.05,
+          "passed": true
+        },
+        "attribute_interval_lower": {
+          "value": 0.21213599549942494,
+          "exclusive_min": 0,
+          "passed": true
+        },
+        "concept_delta": {
+          "value": 0.27971449830517814,
+          "min": -0.01,
+          "passed": true
+        },
+        "gate_false_positives_delta": {
+          "value": -1,
+          "max": 0,
+          "passed": true
+        },
+        "unexpected_clinical_outputs_delta": {
+          "value": 0,
+          "max": 0,
+          "passed": true
+        },
+        "pilot_targets": {
+          "passed": false
+        }
+      },
+      "eligible": false
+    },
+    "full_result": {
+      "path_from_src": "artifacts/cmas-otimizacao-r7/validacao_r7.json",
+      "sha256": "5167ded2cc9de2e3ea2021cc1b264c3dd7fc7d2d150b752de44054573719bce7"
+    },
+    "systems": {
+      "r5_com_recuperacao": {
+        "concept_exact": {
+          "tp": 62,
+          "fp": 74,
+          "fn": 79,
+          "precision": 0.45588235294117646,
+          "recall": 0.4397163120567376,
+          "f1": 0.44765342960288806
+        },
+        "linked_attribute_exact": {
+          "tp": 52,
+          "fp": 73,
+          "fn": 82,
+          "precision": 0.416,
+          "recall": 0.3880597014925373,
+          "f1": 0.4015444015444016
+        },
+        "multi_concept_distinct_attributes": {
+          "questions": 14,
+          "exact": 1,
+          "linked_attribute_exact": {
+            "tp": 9,
+            "fp": 18,
+            "fn": 19,
+            "precision": 0.3333333333333333,
+            "recall": 0.32142857142857145,
+            "f1": 0.32727272727272727
+          }
+        },
+        "clinical_outputs_when_gold_empty": 0,
+        "v4_coverage": {
+          "supported": 5,
+          "total": 141
+        },
+        "gate": {
+          "tp": 144,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "critical_scope": "roteamento_e_extrator_primario",
+        "criteria": {
+          "type_macro_f1": {
+            "score": 0.9310259856630825,
+            "target": 0.9,
+            "passed": true
+          },
+          "gate_precision": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "gate_recall": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "coverage": {
+            "score": 0.9421965317919075,
+            "target": 0.9,
+            "passed": true
+          },
+          "concept_f1": {
+            "score": 0.44765342960288806,
+            "target": 0.7,
+            "passed": false
+          },
+          "attribute_f1": {
+            "score": 0.4015444015444016,
+            "target": 0.6,
+            "passed": false
+          },
+          "valid_cmas": {
+            "score": 1.0,
+            "target": 0.99,
+            "passed": true
+          },
+          "critical": {
+            "score": 1.0,
+            "target": 1.0,
+            "passed": true
+          }
+        },
+        "prediction_sha256": "b9ca678af15a37d3c7264d79bf57c197f70b5f678a044ba857a4ad490a1c1fff"
+      },
+      "bilingue_700": {
+        "concept_exact": {
+          "tp": 22,
+          "fp": 99,
+          "fn": 119,
+          "precision": 0.18181818181818182,
+          "recall": 0.15602836879432624,
+          "f1": 0.16793893129770993
+        },
+        "linked_attribute_exact": {
+          "tp": 13,
+          "fp": 97,
+          "fn": 121,
+          "precision": 0.11818181818181818,
+          "recall": 0.09701492537313433,
+          "f1": 0.10655737704918035
+        },
+        "multi_concept_distinct_attributes": {
+          "questions": 14,
+          "exact": 0,
+          "linked_attribute_exact": {
+            "tp": 1,
+            "fp": 19,
+            "fn": 27,
+            "precision": 0.05,
+            "recall": 0.03571428571428571,
+            "f1": 0.041666666666666664
+          }
+        },
+        "clinical_outputs_when_gold_empty": 0,
+        "v4_coverage": {
+          "supported": 5,
+          "total": 141
+        },
+        "gate": {
+          "tp": 142,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.993006993006993,
+          "recall": 0.9861111111111112,
+          "f1": 0.9895470383275262
+        },
+        "critical_scope": "roteamento_e_extrator_primario",
+        "criteria": {
+          "type_macro_f1": {
+            "score": 0.5602589440488958,
+            "target": 0.9,
+            "passed": false
+          },
+          "gate_precision": {
+            "score": 0.993006993006993,
+            "target": 0.95,
+            "passed": true
+          },
+          "gate_recall": {
+            "score": 0.9861111111111112,
+            "target": 0.95,
+            "passed": true
+          },
+          "coverage": {
+            "score": 0.615606936416185,
+            "target": 0.9,
+            "passed": false
+          },
+          "concept_f1": {
+            "score": 0.16793893129770993,
+            "target": 0.7,
+            "passed": false
+          },
+          "attribute_f1": {
+            "score": 0.10655737704918035,
+            "target": 0.6,
+            "passed": false
+          },
+          "valid_cmas": {
+            "score": 0.993006993006993,
+            "target": 0.99,
+            "passed": true
+          },
+          "critical": {
+            "score": 1.0,
+            "target": 1.0,
+            "passed": true
+          }
+        },
+        "prediction_sha256": "c648598c030c862c14e028709d608f5e648a4b9dda92acf534852e6c00a2f699"
+      },
+      "candidato": {
+        "concept_exact": {
+          "tp": 62,
+          "fp": 74,
+          "fn": 79,
+          "precision": 0.45588235294117646,
+          "recall": 0.4397163120567376,
+          "f1": 0.44765342960288806
+        },
+        "linked_attribute_exact": {
+          "tp": 53,
+          "fp": 72,
+          "fn": 81,
+          "precision": 0.424,
+          "recall": 0.39552238805970147,
+          "f1": 0.4092664092664093
+        },
+        "multi_concept_distinct_attributes": {
+          "questions": 14,
+          "exact": 1,
+          "linked_attribute_exact": {
+            "tp": 9,
+            "fp": 18,
+            "fn": 19,
+            "precision": 0.3333333333333333,
+            "recall": 0.32142857142857145,
+            "f1": 0.32727272727272727
+          }
+        },
+        "clinical_outputs_when_gold_empty": 0,
+        "v4_coverage": {
+          "supported": 5,
+          "total": 141
+        },
+        "gate": {
+          "tp": 144,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "critical_scope": "roteamento_e_extrator_primario",
+        "criteria": {
+          "type_macro_f1": {
+            "score": 0.9310259856630825,
+            "target": 0.9,
+            "passed": true
+          },
+          "gate_precision": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "gate_recall": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "coverage": {
+            "score": 0.9421965317919075,
+            "target": 0.9,
+            "passed": true
+          },
+          "concept_f1": {
+            "score": 0.44765342960288806,
+            "target": 0.7,
+            "passed": false
+          },
+          "attribute_f1": {
+            "score": 0.4092664092664093,
+            "target": 0.6,
+            "passed": false
+          },
+          "valid_cmas": {
+            "score": 1.0,
+            "target": 0.99,
+            "passed": true
+          },
+          "critical": {
+            "score": 1.0,
+            "target": 1.0,
+            "passed": true
+          }
+        },
+        "prediction_sha256": "8e3564eb76bbe5b0a9741bfd0066ef275c10362fcecd28aa7f86ae00629760be"
+      }
+    }
+  },
+  "r8": {
+    "phase": "validacao_sintetica",
+    "independent_human_reference": false,
+    "registration_sha256": "9fd314e20afd870e509a2331d759ccb4c8026f67b7f8abd84da7c96fd4cca65d",
+    "validation_sha256": "73971056eab5eadccc567168e989ab915a88c1330544634938c0a30350bf9d5e",
+    "dialogues": 24,
+    "questions": 146,
+    "exact_question_overlaps": 0,
+    "schema_retry": {
+      "attempts": 1,
+      "valid_after_retry": 0
+    },
+    "candidate_operations": {
+      "direct": {},
+      "scoped_edits": 2
+    },
+    "paired_bootstrap": {
+      "r5": {
+        "concept_f1": {
+          "delta": 0.0,
+          "intervalo_95": [
+            -0.021428571428571352,
+            0.021505376344086002
+          ]
+        },
+        "attribute_f1": {
+          "delta": 0.007874015748031482,
+          "intervalo_95": [
+            0.0,
+            0.02400000000000002
+          ]
+        }
+      },
+      "bilingue_700": {
+        "concept_f1": {
+          "delta": 0.24471727384582465,
+          "intervalo_95": [
+            0.15438895075365255,
+            0.35417388810874295
+          ]
+        },
+        "attribute_f1": {
+          "delta": 0.27582509633104374,
+          "intervalo_95": [
+            0.17299247295338016,
+            0.3875103454979444
+          ]
+        }
+      }
+    },
+    "promotion": {
+      "control": "bilingue_700",
+      "checks": {
+        "attribute_gain": {
+          "value": 0.27582509633104374,
+          "min": 0.05,
+          "passed": true
+        },
+        "attribute_interval_lower": {
+          "value": 0.17299247295338016,
+          "exclusive_min": 0,
+          "passed": true
+        },
+        "concept_delta": {
+          "value": 0.24471727384582465,
+          "min": -0.01,
+          "passed": true
+        },
+        "gate_false_positives_delta": {
+          "value": 0,
+          "max": 0,
+          "passed": true
+        },
+        "unexpected_clinical_outputs_delta": {
+          "value": 2,
+          "max": 0,
+          "passed": false
+        },
+        "pilot_targets": {
+          "passed": false
+        }
+      },
+      "eligible": false
+    },
+    "full_result": {
+      "path_from_src": "artifacts/cmas-otimizacao-r8/validacao_r8.json",
+      "sha256": "e863a2e8c262fc0b1397c80b0331735e21c50c293cc39ca987d0e7c10d1a4a58"
+    },
+    "systems": {
+      "r5": {
+        "concept_exact": {
+          "tp": 56,
+          "fp": 80,
+          "fn": 87,
+          "precision": 0.4117647058823529,
+          "recall": 0.3916083916083916,
+          "f1": 0.4014336917562724
+        },
+        "linked_attribute_exact": {
+          "tp": 47,
+          "fp": 76,
+          "fn": 84,
+          "precision": 0.3821138211382114,
+          "recall": 0.35877862595419846,
+          "f1": 0.3700787401574803
+        },
+        "multi_concept_distinct_attributes": {
+          "questions": 15,
+          "exact": 2,
+          "linked_attribute_exact": {
+            "tp": 13,
+            "fp": 14,
+            "fn": 17,
+            "precision": 0.48148148148148145,
+            "recall": 0.43333333333333335,
+            "f1": 0.456140350877193
+          }
+        },
+        "clinical_outputs_when_gold_empty": 2,
+        "v4_coverage": {
+          "supported": 17,
+          "total": 143
+        },
+        "gate": {
+          "tp": 145,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9931506849315068,
+          "f1": 0.9965635738831615
+        },
+        "critical_scope": "roteamento_e_extrator_primario",
+        "criteria": {
+          "type_macro_f1": {
+            "score": 0.9322452059761919,
+            "target": 0.9,
+            "passed": true
+          },
+          "gate_precision": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "gate_recall": {
+            "score": 0.9931506849315068,
+            "target": 0.95,
+            "passed": true
+          },
+          "coverage": {
+            "score": 0.9458689458689459,
+            "target": 0.9,
+            "passed": true
+          },
+          "concept_f1": {
+            "score": 0.4014336917562724,
+            "target": 0.7,
+            "passed": false
+          },
+          "attribute_f1": {
+            "score": 0.3700787401574803,
+            "target": 0.6,
+            "passed": false
+          },
+          "valid_cmas": {
+            "score": 0.993103448275862,
+            "target": 0.99,
+            "passed": true
+          },
+          "critical": {
+            "score": 1.0,
+            "target": 1.0,
+            "passed": true
+          }
+        },
+        "prediction_sha256": "0538d2d46b15dd5e866ba268e08e93ce663c9b3bb2c9a71b93bf93ad3b20695c"
+      },
+      "bilingue_700": {
+        "concept_exact": {
+          "tp": 21,
+          "fp": 104,
+          "fn": 122,
+          "precision": 0.168,
+          "recall": 0.14685314685314685,
+          "f1": 0.15671641791044777
+        },
+        "linked_attribute_exact": {
+          "tp": 12,
+          "fp": 92,
+          "fn": 119,
+          "precision": 0.11538461538461539,
+          "recall": 0.0916030534351145,
+          "f1": 0.10212765957446808
+        },
+        "multi_concept_distinct_attributes": {
+          "questions": 15,
+          "exact": 1,
+          "linked_attribute_exact": {
+            "tp": 5,
+            "fp": 14,
+            "fn": 25,
+            "precision": 0.2631578947368421,
+            "recall": 0.16666666666666666,
+            "f1": 0.2040816326530612
+          }
+        },
+        "clinical_outputs_when_gold_empty": 0,
+        "v4_coverage": {
+          "supported": 17,
+          "total": 143
+        },
+        "gate": {
+          "tp": 145,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9931506849315068,
+          "f1": 0.9965635738831615
+        },
+        "critical_scope": "roteamento_e_extrator_primario",
+        "criteria": {
+          "type_macro_f1": {
+            "score": 0.5874690344300423,
+            "target": 0.9,
+            "passed": false
+          },
+          "gate_precision": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "gate_recall": {
+            "score": 0.9931506849315068,
+            "target": 0.95,
+            "passed": true
+          },
+          "coverage": {
+            "score": 0.6125356125356125,
+            "target": 0.9,
+            "passed": false
+          },
+          "concept_f1": {
+            "score": 0.15671641791044777,
+            "target": 0.7,
+            "passed": false
+          },
+          "attribute_f1": {
+            "score": 0.10212765957446808,
+            "target": 0.6,
+            "passed": false
+          },
+          "valid_cmas": {
+            "score": 0.9862068965517241,
+            "target": 0.99,
+            "passed": false
+          },
+          "critical": {
+            "score": 1.0,
+            "target": 1.0,
+            "passed": true
+          }
+        },
+        "prediction_sha256": "62383e6690f4f35a233398d3a7a6e0009994820e36bcd13f2ef768b1e137e511"
+      },
+      "candidato": {
+        "concept_exact": {
+          "tp": 56,
+          "fp": 80,
+          "fn": 87,
+          "precision": 0.4117647058823529,
+          "recall": 0.3916083916083916,
+          "f1": 0.4014336917562724
+        },
+        "linked_attribute_exact": {
+          "tp": 48,
+          "fp": 75,
+          "fn": 83,
+          "precision": 0.3902439024390244,
+          "recall": 0.366412213740458,
+          "f1": 0.3779527559055118
+        },
+        "multi_concept_distinct_attributes": {
+          "questions": 15,
+          "exact": 2,
+          "linked_attribute_exact": {
+            "tp": 13,
+            "fp": 14,
+            "fn": 17,
+            "precision": 0.48148148148148145,
+            "recall": 0.43333333333333335,
+            "f1": 0.456140350877193
+          }
+        },
+        "clinical_outputs_when_gold_empty": 2,
+        "v4_coverage": {
+          "supported": 17,
+          "total": 143
+        },
+        "gate": {
+          "tp": 145,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9931506849315068,
+          "f1": 0.9965635738831615
+        },
+        "critical_scope": "roteamento_e_extrator_primario",
+        "criteria": {
+          "type_macro_f1": {
+            "score": 0.9322452059761919,
+            "target": 0.9,
+            "passed": true
+          },
+          "gate_precision": {
+            "score": 1.0,
+            "target": 0.95,
+            "passed": true
+          },
+          "gate_recall": {
+            "score": 0.9931506849315068,
+            "target": 0.95,
+            "passed": true
+          },
+          "coverage": {
+            "score": 0.9458689458689459,
+            "target": 0.9,
+            "passed": true
+          },
+          "concept_f1": {
+            "score": 0.4014336917562724,
+            "target": 0.7,
+            "passed": false
+          },
+          "attribute_f1": {
+            "score": 0.3779527559055118,
+            "target": 0.6,
+            "passed": false
+          },
+          "valid_cmas": {
+            "score": 0.993103448275862,
+            "target": 0.99,
+            "passed": true
+          },
+          "critical": {
+            "score": 1.0,
+            "target": 1.0,
+            "passed": true
+          }
+        },
+        "prediction_sha256": "5faa1b6eeb8a0fabca05eb412342bb1d261c0be1ff606c340b88dfd52cc4bcb5"
+      }
+    },
+    "concept_error_analysis": {
+      "question_with_concept_error": 81,
+      "matching_slots_and_attributes": 51
+    }
+  }
+}

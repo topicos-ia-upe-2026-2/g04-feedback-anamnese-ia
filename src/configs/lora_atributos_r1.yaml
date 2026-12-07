@@ -1,0 +1,36 @@
+train: true
+fine_tune_type: lora
+seed: 317
+num_layers: 16
+batch_size: 2
+iters: 1500
+val_batches: 8
+learning_rate: 3.0e-05
+lr_schedule:
+  name: cosine_decay
+  warmup: 30
+  arguments:
+  - 3.0e-05
+  - 1470
+  - 1.0e-06
+steps_per_report: 50
+steps_per_eval: 250
+save_every: 250
+max_seq_length: 512
+grad_checkpoint: false
+mask_prompt: true
+optimizer: adam
+resume_adapter_file: artifacts/classificacao-piloto-v2/balanced_pt/adapters/0000700_adapters.safetensors
+lora_parameters:
+  keys:
+  - self_attn.q_proj
+  - self_attn.k_proj
+  - self_attn.v_proj
+  - self_attn.o_proj
+  - mlp.gate_proj
+  - mlp.up_proj
+  - mlp.down_proj
+  rank: 16
+  dropout: 0.05
+  scale: 10.0
+train_examples: 3000
