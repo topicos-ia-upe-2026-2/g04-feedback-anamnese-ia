@@ -1,0 +1,31 @@
+{
+  "rodada": "feedback-lora-diverso-v2",
+  "fixado_antes_do_treino": true,
+  "iteracoes_programadas": 240,
+  "dialogos_treino": 160,
+  "checkpoints_elegiveis": [
+    80,
+    160,
+    240
+  ],
+  "particao_selecao": "validacao (40 diálogos, famílias e frases disjuntas do treino)",
+  "avaliador": "fluxo completo: primeira leitura híbrida, segunda leitura da transcrição e guardas de evidência; temperatura 0; max_tokens 2048",
+  "metrica_principal": "número de critérios cujo estado final coincide com a referência assistida (40 x 11 = 440 pares)",
+  "restricao": "zero falsas omissões críticas (alergias marcada ausente quando a referência não é ausente); se nenhum checkpoint cumprir, vale o que tiver menos",
+  "desempates": [
+    "menos falsas omissões",
+    "menos saídas com revisao_necessaria",
+    "passo mais cedo"
+  ],
+  "nao_usar": [
+    "loss de treino ou validação",
+    "último passo por padrão",
+    "partição de teste"
+  ],
+  "comparacoes_apenas_de_referencia": [
+    "modelo base sem adaptador",
+    "LoRA v1 selecionado (feedback-lora-assistido-r5-v1)"
+  ],
+  "teste": "medido uma única vez, depois de congelar o checkpoint escolhido e os hashes",
+  "origem_referencias": "assistida_por_ia_sem_revisao_humana"
+}

@@ -1,0 +1,81 @@
+{
+  "sistema": "passo-80",
+  "particao": "validacao",
+  "perfil_cmas": "r5",
+  "origem_referencias": "assistida_por_ia_sem_revisao_humana",
+  "dialogos": 40,
+  "segundos_geracao_em_lote": 2200.018691041012,
+  "tamanho_lote": 4,
+  "lote_prefill": 1,
+  "adaptador_sha256": {
+    "adapter_config.json": "3b87d950aa28be2487e7c66b9a99e40dc608a84b6898c2535b3844393460582b",
+    "0000080_adapters.safetensors": "2f64a46d200da066bd189aa0f08e2847d23a0d11149c6f7f3bbd1764c43d00ff"
+  },
+  "avaliador_sha256": "557835af2b417a148d0d993144094af74a1b84ca1374e6bf0cb8b01cdd28f4e7",
+  "script_sha256": "dd17b542e07889c341556acf7d48e8cca142e6c79c9f3a5a550bb0a2c25e9aba",
+  "manifesto_sha256": "b5f5c0e23965cd5a280a97d0f64194065af3b58d9286249eadd2b8c80ac75f34",
+  "metricas": {
+    "dialogos": 40,
+    "falhas": 1,
+    "saidas_parciais": 14,
+    "taxa_saida_utilizavel": 0.625,
+    "latencia_media_s": 0.00039755,
+    "omissoes_criticas_referencia": 16,
+    "omissoes_criticas_detectadas": 14,
+    "recall_criticas": 0.875,
+    "falsas_omissoes_criticas": 0,
+    "omissoes_sinalizadas": 100,
+    "falsas_omissoes": 22,
+    "taxa_falsas_omissoes": 0.22,
+    "dimensoes": {
+      "abertura_vinculo_encerramento": {
+        "qwk": 0.6381805651274983,
+        "mae": 0.37142857142857144,
+        "pares": 35,
+        "referencias": 36
+      },
+      "abordagem_centrada_pessoa": {
+        "qwk": 0.03305785123966942,
+        "mae": 0.3076923076923077,
+        "pares": 39,
+        "referencias": 40
+      },
+      "completude_contextual": {
+        "qwk": 0.9184713375796179,
+        "mae": 0.125,
+        "pares": 32,
+        "referencias": 35
+      },
+      "estrutura_progressao": {
+        "qwk": 0.13055181695827722,
+        "mae": 0.6842105263157895,
+        "pares": 38,
+        "referencias": 40
+      },
+      "profundidade_hda": {
+        "qwk": 0.8961038961038961,
+        "mae": 0.08333333333333333,
+        "pares": 24,
+        "referencias": 37
+      }
+    },
+    "ic95_bootstrap_por_dialogo": {
+      "taxa_saida_utilizavel": [
+        0.475,
+        0.775
+      ],
+      "recall_criticas": [
+        0.6666666666666666,
+        1.0
+      ],
+      "taxa_falsas_omissoes": [
+        0.1511627906976744,
+        0.28688524590163933
+      ]
+    },
+    "pares_criterio": 440,
+    "concordancia_estados": 338,
+    "concordancia_estado_e_nivel": 252,
+    "taxa_concordancia_estados": 0.7681818181818182
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "particao_selecao": "validacao",
+  "origem_referencias": "assistida_por_ia_sem_revisao_humana",
+  "perfil_cmas": "r5",
+  "criterio": "menor loss por token do alvo nos 15 diálogos de validação",
+  "contagem_dialogos": 15,
+  "loss_base_registrada_antes_do_treino": 0.997100830078125,
+  "medicoes": [
+    {
+      "passo": 30,
+      "loss_media": 0.19364364445209503,
+      "segundos": 353.62277541699586,
+      "checkpoint": "0000030_adapters.safetensors",
+      "checkpoint_sha256": "269f0154760f93154ff610506e716c48fba38e729168e1d56aa558d8fa07fa84"
+    },
+    {
+      "passo": 60,
+      "loss_media": 0.07024501264095306,
+      "segundos": 350.12255708299926,
+      "checkpoint": "0000060_adapters.safetensors",
+      "checkpoint_sha256": "1e5c866074faf3683e6ffd27c7e04011ccef4176bc989373ae7455780675e8e0"
+    }
+  ],
+  "selecionado": {
+    "passo": 60,
+    "loss_media": 0.07024501264095306,
+    "segundos": 350.12255708299926,
+    "checkpoint": "0000060_adapters.safetensors",
+    "checkpoint_sha256": "1e5c866074faf3683e6ffd27c7e04011ccef4176bc989373ae7455780675e8e0"
+  },
+  "adaptador_sha256": {
+    "adapter_config.json": "ae595897a885b56f431d50b7928a5aa1b72c2d2f75f418c9dc6ce63135737419",
+    "adapters.safetensors": "1e5c866074faf3683e6ffd27c7e04011ccef4176bc989373ae7455780675e8e0"
+  },
+  "dataset_manifesto_sha256": "4438e61d8a9ca83dd9e563c382d3d8c36c78b76cb179ca767256d9d53d50d12e",
+  "configuracao_treino_sha256": "fff04145ae584bdced54381f3bdaf5573e37bbc30d5206ed6756242662e88710",
+  "protocolo_sha256": "067e471286eb1b85400a4918e1e1eb68ef9d110dd3326fd984290d10b82a3dee"
+}
