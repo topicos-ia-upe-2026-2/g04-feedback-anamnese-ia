@@ -1,0 +1,107 @@
+{
+  "descricao": "Guardas de evidência do avaliador (início, duração e alergia) nas falas do estudante do conjunto v2. Rótulos por construção do gerador, sem revisão humana. Ajuste feito só com treino e validação; teste medido uma vez após o ajuste.",
+  "gerador_sha256": "e2a57ab6f34a45431a3a2fecb26d5f18bdd88af6bcebf189b958a413985a8f81",
+  "casos_sha256": "3bf65e7ea64a9e7f50273fca76848f0d29bd98314eb8dab87abaf6b6f0df5632",
+  "avaliador_antes_sha256": "c4e2aebbd95c014e205624ba719de47d76190ca8d3ce3bbef9c645b1ca4ee8aa",
+  "avaliador_depois_sha256": "557835af2b417a148d0d993144094af74a1b84ca1374e6bf0cb8b01cdd28f4e7",
+  "script_sha256": "2be85e9e07a216d300c52fe29d483a5480aa37454a7d2c8a065bad8928186d36",
+  "antes": {
+    "treino,validacao": {
+      "inicio": {
+        "rejeita_valida": 38,
+        "aceita": 101
+      },
+      "duracao": {
+        "aceita": 118,
+        "rejeita_valida": 20
+      },
+      "alergia": {
+        "rejeita_valida": 20,
+        "aceita": 99,
+        "opcional_aceito": 6
+      },
+      "opcional_aceito": {
+        "duracao": 25,
+        "inicio": 24
+      },
+      "outro_sintoma": {
+        "inicio:rejeita": 22,
+        "duracao:rejeita": 23,
+        "inicio:aceita_indevida": 1
+      }
+    },
+    "teste": {
+      "duracao": {
+        "aceita": 20,
+        "rejeita_valida": 7
+      },
+      "alergia": {
+        "aceita": 24,
+        "opcional_aceito": 2
+      },
+      "inicio": {
+        "aceita": 9,
+        "rejeita_valida": 11
+      },
+      "outro_sintoma": {
+        "inicio:aceita_indevida": 2,
+        "duracao:rejeita": 7,
+        "inicio:rejeita": 7,
+        "duracao:aceita_indevida": 2
+      },
+      "falso_positivo": {
+        "duracao": 1
+      },
+      "opcional_aceito": {
+        "duracao": 2,
+        "inicio": 1
+      }
+    }
+  },
+  "depois": {
+    "treino,validacao": {
+      "inicio": {
+        "aceita": 137,
+        "rejeita_valida": 2
+      },
+      "duracao": {
+        "aceita": 133,
+        "rejeita_valida": 5
+      },
+      "alergia": {
+        "aceita": 119,
+        "opcional_aceito": 13
+      },
+      "opcional_aceito": {
+        "inicio": 38,
+        "duracao": 20
+      },
+      "outro_sintoma": {
+        "inicio:rejeita": 23,
+        "duracao:rejeita": 23
+      }
+    },
+    "teste": {
+      "duracao": {
+        "aceita": 23,
+        "rejeita_valida": 4
+      },
+      "alergia": {
+        "aceita": 24,
+        "opcional_aceito": 2
+      },
+      "inicio": {
+        "aceita": 16,
+        "rejeita_valida": 4
+      },
+      "outro_sintoma": {
+        "inicio:rejeita": 9,
+        "duracao:rejeita": 9
+      },
+      "opcional_aceito": {
+        "duracao": 3,
+        "inicio": 2
+      }
+    }
+  }
+}

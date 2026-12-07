@@ -1,0 +1,114 @@
+{
+  "id": "semiologia-respiratoria-v1",
+  "roteiro_id": "demonstracao-respiratoria-v1",
+  "criterios": [
+    {
+      "id": "abertura",
+      "janela": "abertura",
+      "dimensao": "abertura_vinculo_encerramento",
+      "prioridade": "essencial",
+      "observavel": "Acolhe a pessoa, apresenta seu papel e a convida a contar o motivo da consulta.",
+      "exemplar": "Explica o propósito da conversa e abre espaço para o relato inicial.",
+      "por_que_importa": "Apresentar-se e abrir espaço para o relato ajuda a entender o que trouxe a pessoa à consulta.",
+      "como_praticar": "Sou estudante de Medicina e vou conversar com você sobre o que está sentindo. O que trouxe você aqui hoje?"
+    },
+    {
+      "id": "encerramento",
+      "janela": "encerramento",
+      "dimensao": "abertura_vinculo_encerramento",
+      "prioridade": "essencial",
+      "observavel": "Resume o principal da história e pergunta se a pessoa quer corrigir ou acrescentar algo.",
+      "exemplar": "O resumo integra a queixa e sua evolução e abre espaço para dúvidas.",
+      "por_que_importa": "Confirmar o resumo permite corrigir mal-entendidos e recuperar informações importantes.",
+      "como_praticar": "Posso confirmar o que entendi até aqui? Ficou faltando algo que você queira acrescentar?"
+    },
+    {
+      "id": "hda_inicio",
+      "dimensao": "profundidade_hda",
+      "prioridade": "essencial",
+      "item_roteiro": "queixa_principal_tosse",
+      "atributo": "when check",
+      "observavel": "Pergunta quando a tosse começou ou confirma o início relatado.",
+      "exemplar": "Esclarece a referência temporal quando a resposta é imprecisa.",
+      "por_que_importa": "O início situa a queixa na história da pessoa.",
+      "como_praticar": "Você se lembra de quando a tosse começou?"
+    },
+    {
+      "id": "hda_duracao",
+      "dimensao": "profundidade_hda",
+      "prioridade": "essencial",
+      "item_roteiro": "queixa_principal_tosse",
+      "atributo": "duration check",
+      "observavel": "Investiga ou confirma há quanto tempo a tosse está presente.",
+      "exemplar": "Esclarece o intervalo e se a tosse foi contínua ou teve pausas.",
+      "por_que_importa": "A duração ajuda a reconstruir a evolução da queixa.",
+      "como_praticar": "Há quantos dias você está com essa tosse?"
+    },
+    {
+      "id": "sintomas_associados",
+      "dimensao": "profundidade_hda",
+      "prioridade": "complementar",
+      "item_roteiro": "outros_sintomas",
+      "observavel": "Pergunta sobre sintomas que acompanharam a tosse ou explora um sintoma associado relatado.",
+      "exemplar": "Vincula os sintomas associados à sequência do relato.",
+      "por_que_importa": "O quadro fica mais claro quando se sabe o que aconteceu junto da queixa principal.",
+      "como_praticar": "Além da tosse, você percebeu alguma outra coisa diferente?"
+    },
+    {
+      "id": "antecedentes",
+      "dimensao": "completude_contextual",
+      "prioridade": "essencial",
+      "item_roteiro": "antecedentes_pessoais",
+      "observavel": "Pergunta sobre condições de saúde anteriores ou em acompanhamento.",
+      "exemplar": "Explora os antecedentes relevantes ao relato com perguntas de seguimento.",
+      "por_que_importa": "Os antecedentes dão contexto aos sintomas e à história da pessoa.",
+      "como_praticar": "Você tem algum problema de saúde que acompanha ou já teve sintomas parecidos?"
+    },
+    {
+      "id": "medicamentos",
+      "dimensao": "completude_contextual",
+      "prioridade": "essencial",
+      "item_roteiro": "medicamentos",
+      "observavel": "Pergunta sobre medicamentos em uso ou confirma a informação que a pessoa trouxe.",
+      "exemplar": "Explora o uso recente e o habitual quando há medicamento relatado.",
+      "por_que_importa": "Registrar o que a pessoa usa ajuda a compreender o contexto da entrevista.",
+      "como_praticar": "Você está usando algum medicamento, inclusive algo que começou por causa da tosse?"
+    },
+    {
+      "id": "alergias",
+      "dimensao": "completude_contextual",
+      "prioridade": "critica",
+      "observavel": "Pergunta sobre alergias a medicamentos ou confirma essa informação quando relatada.",
+      "exemplar": "Se houver reação relatada, pergunta qual foi e a que medicamento ocorreu.",
+      "por_que_importa": "A entrevista precisa registrar alergias a medicamentos relatadas pela pessoa.",
+      "como_praticar": "Você tem ou já teve alguma alergia a medicamento?"
+    },
+    {
+      "id": "progressao",
+      "dimensao": "estrutura_progressao",
+      "prioridade": "essencial",
+      "observavel": "Desenvolve a queixa principal antes de mudar de assunto e mantém uma sequência compreensível.",
+      "exemplar": "Sinaliza a transição e retoma esclarecimentos pendentes de forma explícita.",
+      "por_que_importa": "Uma sequência coerente ajuda a pessoa a completar o relato.",
+      "como_praticar": "Quero terminar de entender como a tosse evoluiu. Depois vou perguntar sobre sua saúde em geral."
+    },
+    {
+      "id": "escuta_clareza",
+      "dimensao": "abordagem_centrada_pessoa",
+      "prioridade": "essencial",
+      "observavel": "Usa linguagem compreensível e responde verbalmente aos pedidos ou pistas que a pessoa traz.",
+      "exemplar": "Reconhece uma preocupação ou dificuldade expressa e checa se compreendeu bem.",
+      "por_que_importa": "O reconhecimento explícito ajuda a pessoa a participar e esclarecer o próprio relato.",
+      "como_praticar": "Entendi. Você pode me contar um pouco mais para eu ter certeza de que compreendi bem?"
+    },
+    {
+      "id": "sife",
+      "dimensao": "abordagem_centrada_pessoa",
+      "prioridade": "complementar",
+      "observavel": "Explora sentimentos, ideias sobre a situação, impacto no cotidiano ou expectativas da pessoa.",
+      "exemplar": "Aprofunda mais de uma dimensão pertinente usando as próprias pistas do relato.",
+      "por_que_importa": "A perspectiva da pessoa mostra como a queixa afeta sua vida e o que espera da conversa.",
+      "como_praticar": "Como a tosse tem afetado sua rotina? O que mais preocupou você nesses dias?"
+    }
+  ]
+}
