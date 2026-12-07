@@ -176,6 +176,46 @@ duas falas mais recentes. A resposta contém `acts`, uma lista de objetos com
 Entradas inválidas retornam HTTP 422. Uma saída inválida do modelo retorna HTTP
 500 com o código de erro do motor em `detail.code`.
 
+#### Devolutiva do avaliador: `POST /feedback`
+
+O mesmo servidor carrega, na inicialização, o avaliador formativo definido pelo perfil em
+`FEEDBACK_PROFILE` (padrão: `configs/feedback_avaliador_base.json`, modelo base sem adaptador).
+O endpoint recebe a saída de `motor.anamnese`, que já contém o diálogo inteiro, e devolve a devolutiva
+do avaliador. O classificador não é executado de novo.
+
+```sh
+.venv/bin/python -m motor.anamnese examples/anamnese_revisada.json \
+  --roteiro examples/roteiro_respiratorio.json > artifacts/classificacao.json
+jq '{classificacao: .}' artifacts/classificacao.json \
+  | curl --fail-with-body http://127.0.0.1:8000/feedback -H 'Content-Type: application/json' -d @-
+```
+
+| Campo | Obrigatório | Uso |
+|---|---|---|
+| `classificacao` | sim | JSON produzido por `motor.anamnese` |
+| `roteiro`, `rubrica` | não, sempre em par | Sem eles, o servidor usa `configs/feedback_casos.json` pelo `roteiro_id` |
+| `transcricao_completa` | não (`true`) | Com `false`, as ausências ficam inconclusivas |
+| `modo` | não (padrão do perfil) | `hibrido`, `texto` ou `regras` |
+
+A resposta 200 traz `status` (`preliminar`, `preliminar_com_revisao` ou `cobertura` no modo regras),
+`avaliacao`, `niveis_por_dimensao`, `feedback_formativo` e `proveniencia` (hashes dos insumos, origem da
+rubrica, perfil e adaptador). Entrada inválida retorna 422. Uma falha do avaliador retorna 500, com o motivo em
+`detail.code` (`saida_avaliador_invalida`, `contexto_excedido` ou `falha_avaliador`) e a cobertura do roteiro
+em `detail.resumo_roteiro`. A saída do modelo não é reparada nem gerada de novo.
+
+Cada endpoint carrega sua própria cópia do Qwen3-4B (cerca de 2,1 GiB cada). Numa medição local com o
+avaliador sozinho, o prompt do exemplo teve 2.624 tokens e o pico de memória do MLX ficou em 2,99 GiB.
+Com os dois modelos carregados e pouca memória livre, o Metal falhou por falta de memória durante a
+geração, e a API retornou 500 `falha_avaliador`; com 7% de memória livre no sistema, isso ocorreu também com o avaliador sozinho. O traceback fica no log do servidor. Para servir só um dos endpoints, defina `API_ENDPOINTS`
+(`extract`, `feedback` ou `extract,feedback`, o padrão). Um endpoint desativado retorna 503.
+
+```sh
+API_ENDPOINTS=feedback HF_HUB_OFFLINE=1 PYTHONPATH=.venv/api-deps .venv/bin/python -m uvicorn motor.api:app \
+  --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Uma devolutiva faz até duas gerações de 2.048 tokens e ocupa o servidor durante a chamada; mantenha `--workers 1`.
+
 ## Classificar uma anamnese revisada em português
 
 O motor recebe texto com papéis marcados, preserva os intervalos na transcrição original

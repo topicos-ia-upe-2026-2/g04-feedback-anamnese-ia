@@ -1,0 +1,9 @@
+{
+  "versao": 1,
+  "casos": {
+    "demonstracao-respiratoria-v1": {
+      "roteiro": "examples/roteiro_respiratorio.json",
+      "rubrica": "configs/rubrica_feedback_respiratorio_v1.json"
+    }
+  }
+}
