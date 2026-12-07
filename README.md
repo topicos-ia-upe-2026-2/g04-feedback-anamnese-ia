@@ -6,11 +6,11 @@ Projeto aplicado da disciplina **Tópicos Avançados em Inteligência Artificial
 |---|---|
 | G04 | Leonardo Marcelo (@LeonardoMarcelo), André Lucas (@andredutradev) |
 
-**Etapa atual** · [E3 — Protótipo de feedback em português, resultados e pendências](docs/E3-aplicacao.md).
+**Etapa atual** · E4 — Entrega final: [relatório técnico](docs/relatorio.md) · [slides da apresentação](docs/apresentacao/index.html) · [como o avaliador foi treinado](docs/explicacao-treino-avaliador.md).
 
-[Definição do projeto (E1)](docs/E1-definicao.md) · [Dados preparados e primeira adaptação (E2)](docs/E2-modelo-dados.md) · [Executar o protótipo](docs/classificacao-piloto-pt.md#base-de-classificação-em-português)
+[Definição do projeto (E1)](docs/E1-definicao.md) · [Dados preparados e primeira adaptação (E2)](docs/E2-modelo-dados.md) · [Protótipo (E3)](docs/E3-aplicacao.md) · [Avaliador de feedback e `POST /feedback`](docs/avaliador-feedback.md) · [Executar o protótipo](docs/classificacao-piloto-pt.md#base-de-classificação-em-português)
 
-> **Protótipo da E3.** A partir da transcrição revisada de uma anamnese, o motor identifica o que cada pergunta do estudante investigou e cruza os resultados com um roteiro. O feedback indica as evidências de cada item e sinaliza trechos que precisam de revisão.
+> **Protótipo.** A partir da transcrição revisada de uma anamnese, o motor identifica o que cada pergunta do estudante investigou e cruza os resultados com um roteiro. Um avaliador com rubrica de 11 critérios transforma essa classificação em feedback formativo: cita as falas que sustentam cada critério, aponta o que ficou parcial ou faltou e sugere uma formulação para praticar. O feedback sinaliza trechos que precisam de revisão e não substitui a avaliação do professor.
 
 | Ficha rápida | |
 |---|---|
@@ -433,6 +433,11 @@ escolher o checkpoint pela extração na validação. No holdout de 24 falas, o 
 (LoRA-02) para 0,683 (LoRA-04). Diagnóstico, limitações e plano até a E3 em
 [`docs/E2-modelo-dados.md`](docs/E2-modelo-dados.md); registro das execuções em
 [`docs/experimentos.md`](docs/experimentos.md).
+
+Na E3 e na E4, o extrator foi levado ao português e o avaliador de feedback foi treinado. No teste assistido de 30
+diálogos, o avaliador v1 acertou 297 de 330 julgamentos (Qwen base: 197; regras: 135) e detectou as 11 omissões
+críticas. As referências desse teste foram geradas com assistência de IA e não foram revisadas por preceptores.
+Resultados, falhas e limitações em [`docs/relatorio.md`](docs/relatorio.md).
 
 ## Limitações e uso responsável
 

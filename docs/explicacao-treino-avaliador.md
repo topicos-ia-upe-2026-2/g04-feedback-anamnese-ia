@@ -664,8 +664,8 @@ localizar perguntas, mas a transcrição decide, e a segunda leitura é feita se
 
 - Rubrica: `src/configs/rubrica_feedback_respiratorio_v1.json`
 - Receitas de treino: `src/configs/lora_feedback_v1.yaml`, `src/configs/lora_feedback_v2.yaml`
-- Rodada v1: `src/artifacts/feedback-lora-assistido-r5-v1/RELATORIO.md`, `selecao.json`, `protocolo-inicial.json`
-- Rodada v2: `src/artifacts/feedback-lora-diverso-v2/protocolo-inicial.json`, `treinamento.log`
+- Rodada v1: `evidencias/avaliador_feedback/lora_v1/` (`RELATORIO.md`, `selecao.json`, `protocolo-inicial.json`, `comparacao_teste_assistido.json`)
+- Rodada v2: `evidencias/avaliador_feedback/lora_v2_validacao/` (protocolo e métricas de validação); o log de treino fica local
 - Dados v2: `src/data/feedback-diverso-v2/LEIA-ME.md`, `estatisticas.json`
 - Guardas de evidência: `evidencias/avaliador_feedback/guardas_v2.json`
 - Documentação do avaliador: `docs/avaliador-feedback.md`; decisões D3 e D4: `docs/decisoes.md`
