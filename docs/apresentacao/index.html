@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como treinamos o avaliador de anamnese</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500..700&family=Nunito+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Paleta: escuro #12302F, claro #F6F4EE, acento #A8530F (sobre claro) / #F0A04B (sobre escuro) */
+section {
+  padding: 128px;
+  background: #F6F4EE;
+  color: #45514F;
+  font-family: 'Nunito Sans', Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.dark { background: #12302F; color: #D6E4E1; }
+section.accent { background: #A8530F; color: #FBF3EA; }
+section.foot { padding: 128px 128px 160px; }
+
+h1, h2, h3 { font-family: 'EB Garamond', Georgia, serif; color: #12302F; margin: 0; }
+section.dark h1, section.dark h2, section.dark h3 { color: #F6F4EE; }
+section.accent h1, section.accent h2 { color: #FBF3EA; }
+h1 { font-size: 104px; line-height: 1.05; font-weight: 600; }
+h2 { font-size: 64px; line-height: 1.1; font-weight: 600; margin-bottom: 48px; }
+h3 { font-size: 40px; line-height: 1.15; font-weight: 600; margin-bottom: 16px; }
+p { font-size: 32px; line-height: 1.4; margin: 0; }
+.small { font-size: 24px; line-height: 1.45; }
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #A8530F; margin-bottom: 24px; }
+section.dark .eyebrow { color: #F0A04B; }
+section.accent .eyebrow { color: #FBF3EA; }
+.lead { font-size: 40px; line-height: 1.35; color: #12302F; }
+section.dark .lead { color: #F6F4EE; }
+.muted { color: #5A6664; }
+section.dark .muted { color: #BFD3CF; }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: #5A6664; }
+section.dark .source { color: #BFD3CF; }
+
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+.cards { display: grid; gap: 32px; }
+.cards.c2 { grid-template-columns: 1fr 1fr; }
+.cards.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.cards.c4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: #FCFBF7; border: 2px solid #DDD6C6; border-radius: 16px; padding: 40px; }
+.card .num { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; font-weight: 700; color: #A8530F; line-height: 1; margin-bottom: 16px; }
+.card p { font-size: 24px; line-height: 1.45; }
+.card .tag { font-size: 24px; font-weight: 700; color: #A8530F; margin-bottom: 8px; }
+section.dark .card { background: #1B3D3C; border-color: #2F5856; }
+section.dark .card p { color: #D6E4E1; }
+section.dark .card .tag, section.dark .card .num { color: #F0A04B; }
+
+.quote { border-left: 8px solid #A8530F; padding: 8px 0 8px 40px; }
+section.dark .quote { border-left-color: #F0A04B; }
+
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 24px; font-weight: 700; text-align: left; color: #A8530F; text-transform: uppercase; letter-spacing: 2px; padding: 0 16px 16px 0; border-bottom: 3px solid #12302F; }
+td { font-size: 24px; line-height: 1.35; padding: 12px 16px 12px 0; border-bottom: 1px solid #DDD6C6; vertical-align: top; color: #2F3B39; }
+td.strong { font-weight: 700; color: #12302F; }
+td.num { text-align: right; font-weight: 700; color: #12302F; }
+th.num { text-align: right; }
+tr.hl td { background: #F3E3D3; font-weight: 700; color: #12302F; }
+section.dark th { color: #F0A04B; border-bottom-color: #F6F4EE; }
+section.dark td { color: #D6E4E1; border-bottom-color: #2F5856; }
+
+.step { display: flex; flex-direction: column; justify-content: center; background: #FCFBF7; border: 3px solid #12302F; border-radius: 16px; padding: 32px; width: 330px; box-sizing: border-box; }
+.step h3 { font-size: 32px; margin-bottom: 8px; }
+.step.hl { background: #12302F; }
+.step.hl h3, .step.hl p { color: #F6F4EE; }
+.arrow { width: 56px; height: 32px; }
+.pill { font-size: 24px; font-weight: 700; color: #12302F; background: #E9E2D2; border-radius: 999px; padding: 8px 24px; }
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.5; background: #12302F; color: #E6EFED; border-radius: 16px; padding: 40px; }
+.code .k { color: #F0A04B; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.in { animation: rise 600ms ease-out both; }
+.in.d1 { animation-delay: 120ms; }
+.in.d2 { animation-delay: 240ms; }
+.in.d3 { animation-delay: 360ms; }
+.in.d4 { animation-delay: 480ms; }
+
+table.tight td { padding: 8px 16px 8px 0; }
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.level { border-radius: 16px; padding: 32px; background: #FCFBF7; border: 2px solid #DDD6C6; }
+.level .num { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; font-weight: 700; line-height: 1; color: #12302F; margin-bottom: 16px; }
+.level h3 { font-size: 32px; margin-bottom: 8px; }
+.level p { font-size: 24px; line-height: 1.4; }
+.level.good { background: #E3EEEC; border-color: #9CBDB8; }
+.level.part { background: #F6E9D8; border-color: #D9B48A; }
+.level.bad { background: #F3DCD3; border-color: #D29A86; }
+.check { font-size: 24px; font-weight: 700; color: #A8530F; }
+
+/* Visualização estática: slides de 1920x1080 em sequência, escalados para a largura da janela */
+html,body { margin:0; background:#2A2F2E; }
+body { padding:24px 0 48px; }
+.frame { width:min(100vw - 48px, 1600px); aspect-ratio:16/9; margin:24px auto 8px; position:relative; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,.35); }
+.stage { width:1920px; height:1080px; transform-origin:0 0; position:absolute; top:0; left:0; }
+.stage > section { width:1920px; height:1080px; box-sizing:border-box; position:relative; overflow:hidden; }
+.in, .d1, .d2, .d3, .d4 { animation:none !important; opacity:1 !important; transform:none !important; }
+details { width:min(100vw - 48px, 1600px); margin:0 auto 24px; color:#D6E4E1; font:16px/1.5 'Nunito Sans', Verdana, sans-serif; }
+details summary { cursor:pointer; color:#BFD3CF; }
+details p { font-size:16px; line-height:1.5; margin:8px 0 0; }
+</style>
+</head>
+<body>
+<div class="frame"><div class="stage"><section id="cover" class="dark" style="justify-content:space-between">
+<p class="eyebrow">Tópicos Avançados em IA · 2026.2 · Grupo G04</p>
+<div class="col">
+<h1 class="in" style="width:1400px">Como treinamos o avaliador de anamnese</h1>
+<p class="lead in d1" style="width:1300px">Um modelo que lê a entrevista do estudante de medicina e devolve um feedback: o que foi bem feito, o que ficou parcial e o que faltou.</p>
+</div>
+<p class="small muted">Leonardo Marcelo · André Lucas · Prof. Marcondes Ricarte</p>
+
+</section>
+</div></div>
+<details><summary>Slide 1 · notas do apresentador</summary><p>Hoje vamos explicar o avaliador: a parte do sistema que transforma a entrevista transcrita em feedback para o estudante. Vamos mostrar quais critérios ele usa, como foi treinado, por que tomamos cada decisão e o que ainda não está comprovado.</p></details>
+<div class="frame"><div class="stage"><section id="frase" style="justify-content:center">
+<p class="eyebrow">Em uma frase</p>
+<h2 class="in" style="width:1500px">O avaliador confere cada item de uma rubrica e aponta a fala que comprova cada julgamento.</h2>
+<div class="quote in d2" style="width:1300px">
+<p class="lead">É como um preceptor que assiste à entrevista com uma ficha na mão: para cada linha, marca “fez”, “fez em parte” ou “não fez” e anota em que momento viu isso.</p>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 2 · notas do apresentador</summary><p>O ponto central: o feedback não é uma impressão geral. Cada afirmação aponta para uma fala concreta da entrevista. Se não há fala que comprove, não há crédito.</p></details>
+<div class="frame"><div class="stage"><section id="fluxo">
+<p class="eyebrow">Onde o avaliador entra</p>
+<h2>Dois modelos, duas perguntas diferentes</h2>
+<div class="row in d1" style="align-items:center;gap:24px;margin-top:24px">
+<div class="step"><h3>Áudio</h3><p class="small">Entrevista do estudante com o paciente</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#A8530F"></x-shape>
+<div class="step"><h3>Transcrição</h3><p class="small">Whisper, com falantes revisados</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#A8530F"></x-shape>
+<div class="step"><h3>Classificador</h3><p class="small">O que cada pergunta investigou</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#A8530F"></x-shape>
+<div class="step hl"><h3>Avaliador</h3><p class="small">Julga a entrevista inteira com a rubrica</p></div>
+</div>
+<div class="cards c2 in d2" style="margin-top:64px">
+<div class="card"><p class="tag">Classificador</p><p>Olha fala por fala: “esta pergunta investiga a duração da tosse”.</p></div>
+<div class="card"><p class="tag">Avaliador</p><p>Olha o conjunto: “a entrevista cobriu o que a rubrica pede? Onde?”</p></div>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 3 · notas do apresentador</summary><p>Separar as tarefas permite medir os erros de cada etapa sem misturá-los. O classificador foi treinado antes, no MediTOD; o avaliador é o assunto desta apresentação.</p></details>
+<div class="frame"><div class="stage"><section id="problema" class="foot">
+<p class="eyebrow">Por que um avaliador</p>
+<h2>O estudante raramente recebe retorno sobre a própria entrevista</h2>
+<div class="cards c2">
+<div class="card in d1"><p class="tag">A cliente relatou</p><p>Falta retorno individual: o que o estudante acertou, o que precisa melhorar e o que deixou de investigar.</p></div>
+<div class="card in d2"><p class="tag">Observação é rara</p><p>O preceptor raramente consegue assistir à entrevista no dia a dia clínico.</p></div>
+<div class="card in d3"><p class="tag">Autoavaliação falha</p><p>A autoavaliação concorda pouco com o desempenho observado.</p></div>
+<div class="card in d4"><p class="tag">Feedback funciona</p><p>Retorno específico e baseado no que foi observado melhora conhecimento e habilidades.</p></div>
+</div>
+<p class="source">Fontes: entrevista com a cliente; Spencer (2003); Cheung et al. (2019); Alex et al. (2024); Blanch-Hartigan (2011); Davis et al. (2006); Bastos e Castro et al. (2021); van de Ridder et al. (2015)</p>
+
+</section>
+</div></div>
+<details><summary>Slide 4 · notas do apresentador</summary><p>Daí o desenho: feedback específico (por critério), observável (citando a fala) e formativo (dizendo como praticar). O sistema não diagnostica, não prescreve e não recomenda conduta.</p></details>
+<div class="frame"><div class="stage"><section id="rubrica">
+<h2>A rubrica: 11 critérios em 5 blocos</h2>
+<table class="tight">
+<tr><th>Bloco</th><th>Critério</th><th>O que o estudante deve fazer</th><th>Prioridade</th></tr>
+<tr><td class="strong">Abertura e encerramento</td><td>Abertura</td><td>Apresentar-se e convidar a pessoa a contar o motivo da consulta</td><td>essencial</td></tr>
+<tr><td></td><td>Encerramento</td><td>Resumir a história e perguntar se a pessoa quer acrescentar algo</td><td>essencial</td></tr>
+<tr><td class="strong">História da tosse (HDA)</td><td>Início</td><td>Perguntar quando a tosse começou</td><td>essencial</td></tr>
+<tr><td></td><td>Duração</td><td>Perguntar há quanto tempo a tosse está presente</td><td>essencial</td></tr>
+<tr><td></td><td>Sintomas associados</td><td>Perguntar o que veio junto com a tosse</td><td>complementar</td></tr>
+<tr><td class="strong">Contexto</td><td>Antecedentes</td><td>Perguntar sobre doenças anteriores ou em acompanhamento</td><td>essencial</td></tr>
+<tr><td></td><td>Medicamentos</td><td>Perguntar sobre remédios em uso</td><td>essencial</td></tr>
+<tr class="hl"><td></td><td>Alergias</td><td>Perguntar sobre alergia a medicamentos</td><td>crítica</td></tr>
+<tr><td class="strong">Estrutura</td><td>Progressão</td><td>Aprofundar a queixa antes de mudar de assunto</td><td>essencial</td></tr>
+<tr><td class="strong">Centrado na pessoa</td><td>Escuta e clareza</td><td>Falar de forma clara e responder aos pedidos da pessoa</td><td>essencial</td></tr>
+<tr><td></td><td>SIFE</td><td>Explorar sentimentos, ideias, impacto no dia a dia ou expectativas</td><td>complementar</td></tr>
+</table>
+
+</section>
+</div></div>
+<details><summary>Slide 5 · notas do apresentador</summary><p>Rubrica, em duas palavras: critérios de avaliação. Alergias é o único critério crítico: deixar de perguntar derruba o bloco inteiro. A rubrica foi escrita pelo grupo e é provisória; ainda precisa ser calibrada com preceptores.</p></details>
+<div class="frame"><div class="stage"><section id="notas">
+<p class="eyebrow">Como cada critério é julgado</p>
+<h2>Uma nota por critério, sempre com a fala que a comprova</h2>
+<div class="scale">
+<div class="level good in d1"><p class="num">3</p><h3>Exemplar</h3><p>Fez, e da forma descrita como excelente</p></div>
+<div class="level good in d1"><p class="num">2</p><h3>Adequado</h3><p>Fez o comportamento esperado</p></div>
+<div class="level part in d2"><p class="num">1</p><h3>Parcial</h3><p>Começou, mas faltou uma parte</p></div>
+<div class="level bad in d3"><p class="num">0</p><h3>Ausente</h3><p>Não fez, confirmado na transcrição</p></div>
+<div class="level in d4"><p class="num">?</p><h3>Inconclusivo</h3><p>Áudio ou transcrição não permitem decidir</p></div>
+</div>
+<div class="quote in d4" style="margin-top:64px">
+<p class="lead">Sem fala que comprove, não há crédito. E na dúvida, a nota é “inconclusivo”, não “ausente”.</p>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 6 · notas do apresentador</summary><p>Há ainda “não aplicável”, só para critérios que permitem. Cada critério também traz “por que importa” e “como praticar”, que viram o texto do feedback para o estudante.</p></details>
+<div class="frame"><div class="stage"><section id="hda">
+<p class="eyebrow">Conceito · HDA</p>
+<h2>HDA: a História da Doença Atual</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="width:760px">
+<p>Depois da <b>queixa principal</b> (“Vim porque estou tossindo”), o estudante reconstrói a história dessa queixa.</p>
+<div class="quote"><p class="lead">A queixa é o título; a HDA é a história contada do começo até hoje.</p></div>
+<div class="card"><p class="tag">Por que tosse?</p><p>A rubrica foi feita para um caso de demonstração com tosse. Em outro caso, como dor abdominal, o bloco da HDA muda; os outros blocos valem para qualquer anamnese.</p></div>
+</div>
+<div class="grow">
+<table class="tight">
+<tr><th>O que a HDA investiga</th><th>Na rubrica</th></tr>
+<tr class="hl"><td>Início: quando começou?</td><td>Sim</td></tr>
+<tr class="hl"><td>Duração: há quanto tempo?</td><td>Sim</td></tr>
+<tr><td>Características: seca, com catarro?</td><td>Não</td></tr>
+<tr><td>Intensidade e frequência</td><td>Não</td></tr>
+<tr><td>O que melhora ou piora</td><td>Não</td></tr>
+<tr class="hl"><td>Sintomas associados</td><td>Sim</td></tr>
+<tr><td>Evolução</td><td>Não</td></tr>
+<tr><td>O que já fez ou tomou</td><td>Não</td></tr>
+</table>
+</div>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 7 · notas do apresentador</summary><p>A rubrica do protótipo cobre só três pontos da HDA: início, duração e sintomas associados. É um recorte para um primeiro caso controlado. O sistema já aceita outro roteiro e outra rubrica, mas ainda não há rubrica nem modelo treinado para outro caso.</p></details>
+<div class="frame"><div class="stage"><section id="sife">
+<p class="eyebrow">Conceito · SIFE e Método Clínico Centrado na Pessoa</p>
+<h2>Cuidar da doença e de como a pessoa vive a doença</h2>
+<div class="cards c4">
+<div class="card in d1"><p class="num">S</p><p class="tag">Sentimentos</p><p>“Isso tem te preocupado?”</p></div>
+<div class="card in d2"><p class="num">I</p><p class="tag">Ideias</p><p>“O que você acha que pode ser essa tosse?”</p></div>
+<div class="card in d3"><p class="num">F</p><p class="tag">Funcionalidade</p><p>“A tosse tem atrapalhado seu sono ou trabalho?”</p></div>
+<div class="card in d4"><p class="num">E</p><p class="tag">Expectativas</p><p>“O que você gostaria que a gente fizesse hoje?”</p></div>
+</div>
+<div class="row" style="margin-top:48px;gap:48px">
+<p class="grow">O <b>SIFE</b> vem do Método Clínico Centrado na Pessoa (Stewart et al.): além da <b>doença</b> que o médico investiga, a consulta explora a <b>experiência da doença</b> que a pessoa vive.</p>
+<p class="grow">Na rubrica, basta explorar <b>um</b> dos quatro aspectos. É critério <b>complementar</b>. Plano conjunto e conduta ficam de fora: o sistema não avalia conduta.</p>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 8 · notas do apresentador</summary><p>SIFE é a versão em português do FIFE (Feelings, Ideas, Function, Expectations). Duas pessoas com a mesma tosse podem viver a situação de formas muito diferentes: uma teme algo grave, outra só precisa de um atestado. Os quatro componentes do método: explorar doença e experiência da doença, entender a pessoa como um todo, elaborar um plano em conjunto e fortalecer a relação. A referência de Stewart et al. não está no referencias.bib do projeto: confirmar antes de citar.</p></details>
+<div class="frame"><div class="stage"><section id="rubrica-json">
+<p class="eyebrow">Como a rubrica chega ao modelo</p>
+<h2>A rubrica não fica dentro do modelo: é um arquivo</h2>
+<div class="row" style="gap:64px">
+<p class="code" style="width:860px"><span class="k">"criterios"</span>: [{<br>&nbsp;&nbsp;<span class="k">"id"</span>: "alergias",<br>&nbsp;&nbsp;<span class="k">"dimensao"</span>: "completude_contextual",<br>&nbsp;&nbsp;<span class="k">"prioridade"</span>: "critica",<br>&nbsp;&nbsp;<span class="k">"observavel"</span>: "Pergunta sobre alergias…",<br>&nbsp;&nbsp;<span class="k">"exemplar"</span>: "…",<br>&nbsp;&nbsp;<span class="k">"por_que_importa"</span>: "…",<br>&nbsp;&nbsp;<span class="k">"como_praticar"</span>: "Você tem alguma…"<br>}]</p>
+<div class="grow">
+<table class="tight">
+<tr><th>Campo</th><th>Quem usa</th></tr>
+<tr><td class="strong">observável, exemplar</td><td>O modelo, para decidir a nota</td></tr>
+<tr><td class="strong">prioridade</td><td>O código, para a nota do bloco e a ordem das ações</td></tr>
+<tr><td class="strong">por que importa, como praticar</td><td>O código, para montar o feedback; não vão ao modelo</td></tr>
+</table>
+<p class="small muted" style="margin-top:32px">Fixo em toda rubrica: as 5 dimensões, as 3 prioridades e as notas. Muda a cada caso: os critérios e seus textos.</p>
+</div>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 9 · notas do apresentador</summary><p>O treino ensinou o modelo a ler uma rubrica nesse formato. Antes de usar uma rubrica, o sistema confere se ela cobre as 5 dimensões, não repete IDs e aponta só para itens que existem no roteiro do caso. Limite: o modelo só foi treinado com a rubrica da tosse.</p></details>
+<div class="frame"><div class="stage"><section id="quem" class="accent" style="justify-content:center">
+<p class="eyebrow">Quem fornece a rubrica</p>
+<h1 class="in" style="width:1500px">O modelo não inventa os critérios. Quem define uma boa entrevista são as pessoas.</h1>
+<div class="row in d2" style="margin-top:64px;gap:64px">
+<p class="grow"><b>Hoje:</b> o grupo escreveu a rubrica. Ela é provisória.</p>
+<p class="grow"><b>No uso real:</b> o preceptor de semiologia, que sabe o que espera em cada caso.</p>
+<p class="grow"><b>Na API:</b> vem do servidor ou na própria requisição, junto com o roteiro.</p>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 10 · notas do apresentador</summary><p>Não há registro de que a cliente ou algum preceptor tenha escrito ou aprovado a rubrica atual. O plano prevê calibrá-la com preceptores antes de confiar nas notas. A resposta da API informa a origem da rubrica (registro ou requisição).</p></details>
+<div class="frame"><div class="stage"><section id="dados" class="foot">
+<p class="eyebrow">Dados de treino</p>
+<h2>Entrevistas fictícias, com acertos e erros planejados</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="width:620px">
+<p>Sem gravações reais autorizadas, e sem julgamento de qualidade no MediTOD, <b>geramos entrevistas</b> do caso da tosse.</p>
+<p>O gerador sabe o que cada fala faz. Daí sai a “resposta certa” de cada critério.</p>
+<div class="quote"><p class="small">Na v1 o modelo decorou o jeito de escrever. Na v2, cada frase do estudante aparece em uma só partição.</p></div>
+</div>
+<div class="grow">
+<table>
+<tr><th>Rodada</th><th class="num">Treino</th><th class="num">Validação</th><th class="num">Teste</th></tr>
+<tr><td class="strong">v1</td><td class="num">60</td><td class="num">15</td><td class="num">30</td></tr>
+<tr class="hl"><td>v2, diversificada</td><td class="num">160</td><td class="num">40</td><td class="num">40</td></tr>
+</table>
+<p class="small" style="margin-top:32px">Diálogos agrupados em <b>famílias</b>: variações do mesmo caso ficam na mesma partição. A v2 sorteia a estrutura da entrevista e inclui casos difíceis: relato espontâneo, tempo de outro sintoma, jargão, ruído e gravação cortada.</p>
+</div>
+</div>
+<p class="source">Limite: as respostas certas foram geradas automaticamente e ainda não foram revisadas por preceptores.</p>
+
+</section>
+</div></div>
+<details><summary>Slide 11 · notas do apresentador</summary><p>Analogia: na v1 o aluno estudou sempre pela mesma lista e decorou. Na v2 trocamos os enunciados, e cada lista cai só em uma etapa: estudo, simulado ou prova. No treino da v2 há 11 transcrições incompletas e 13 diálogos com ruído, para o modelo aprender a dizer “inconclusivo”.</p></details>
+<div class="frame"><div class="stage"><section id="treino">
+<p class="eyebrow">Modelo e técnica</p>
+<h2>Qwen3-4B com LoRA: ajustar sem reescrever o modelo</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="width:640px">
+<div class="card"><p class="tag">Por que o Qwen3-4B</p><p>Roda nos 16 GiB do computador do grupo, sem enviar dados para a nuvem. Licença Apache-2.0. Segue instruções e responde em JSON, inclusive em português.</p></div>
+<div class="card"><p class="tag">Por que LoRA</p><p>Em vez de reescrever 4 bilhões de parâmetros, treina um pequeno módulo de cerca de 2,5 MB. Como colar post-its em algumas páginas de um livro.</p></div>
+</div>
+<div class="grow">
+<table class="tight">
+<tr><th>Parâmetro</th><th>Valor</th><th>Em linguagem simples</th></tr>
+<tr><td class="strong">Camadas</td><td>8</td><td>Só as últimas recebem os post-its</td></tr>
+<tr><td class="strong">Rank / escala</td><td>8 / 10</td><td>Ajuste pequeno de propósito</td></tr>
+<tr><td class="strong">Aprendizagem</td><td>0,00003</td><td>Passos curtos, sem apagar o que já sabe</td></tr>
+<tr><td class="strong">Lote</td><td>1</td><td>Uma entrevista inteira por passo</td></tr>
+<tr><td class="strong">Contexto</td><td>8.192</td><td>Cabem entrevista, rubrica e pistas</td></tr>
+<tr><td class="strong">Máscara</td><td>ligada</td><td>Aprende só a resposta</td></tr>
+<tr><td class="strong">Semente</td><td>317</td><td>Treino reproduzível</td></tr>
+</table>
+<p class="small muted" style="margin-top:24px">Sem busca de hiperparâmetros: é um ponto de partida experimental.</p>
+</div>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 12 · notas do apresentador</summary><p>Fontes: Hu et al. (2022), LoRA; Dettmers et al. (2023), ajuste sobre modelo quantizado; decisões D3 e D4 do projeto. O LoRA entra nas projeções Q e V da atenção, as partes que decidem para onde olhar no texto. Dropout de 0,05 para não decorar.</p></details>
+<div class="frame"><div class="stage"><section id="entrada">
+<h2>Ele recebe a entrevista inteira, não só os rótulos</h2>
+<div class="row" style="gap:48px">
+<div class="col grow">
+<div class="card in d1"><p class="tag">1 · Instrução fixa</p><p>“A transcrição decide.” “Relato do paciente não é ação do estudante.” “Não diagnostique nem prescreva.”</p></div>
+<div class="card in d2"><p class="tag">2 · Dados do caso</p><p>Rubrica, roteiro e todas as falas em ordem. As do estudante vêm com as pistas do classificador.</p></div>
+<div class="card in d3"><p class="tag">3 · Resposta do modelo</p><p class="mono">{"hda_inicio": {"decisao": "adequado", "falas": ["3"], …}}</p></div>
+</div>
+<div class="col grow">
+<div class="card in d2" style="background:#12302F;border-color:#12302F"><p class="tag" style="color:#F0A04B">O modelo · o preceptor</p><p style="color:#F6F4EE">Julga cada critério e cita a fala que comprova.</p></div>
+<div class="card in d3"><p class="tag">O código · a coordenação</p><p>Confere as falas citadas, faz a segunda leitura, aplica as regras de evidência, calcula as notas e monta o feedback.</p></div>
+<div class="card in d4"><p class="tag">Como ele aprendeu</p><p>Pares de exemplo: entrada igual a esta, saída com a decisão certa. 60 pares na v1, 160 na v2.</p></div>
+</div>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 13 · notas do apresentador</summary><p>O JSON da classificação já traz o texto de todas as falas; por isso basta como entrada da API. Mas o avaliador decide pelo texto. Por que preceptor e coordenação ficam no código: o modelo só marca a ficha; quem confere a prova e escreve o boletim é código sem IA. O modelo não sabe medicina melhor depois do treino: aprendeu a aplicar esta rubrica do jeito que o gabarito mostrava.</p></details>
+<div class="frame"><div class="stage"><section id="escolha">
+<p class="eyebrow">Escolha do checkpoint</p>
+<h2>Regra fixada antes de ver os resultados, nunca com o teste</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="width:700px">
+<h3>v1 · pela perda na validação</h3>
+<table>
+<tr><th>Modelo</th><th class="num">Perda</th></tr>
+<tr><td>Qwen sem treino</td><td class="num">0,997</td></tr>
+<tr><td>Passo 30</td><td class="num">0,194</td></tr>
+<tr class="hl"><td>Passo 60 (escolhido)</td><td class="num">0,070</td></tr>
+</table>
+</div>
+<div class="col grow">
+<h3>v2 · pelo acerto dos julgamentos</h3>
+<div class="card"><p class="tag">Métrica principal</p><p>Quantos dos 440 julgamentos (40 diálogos × 11 critérios) coincidem com a referência, rodando o avaliador completo.</p></div>
+<div class="card"><p class="tag">Restrição</p><p>Zero falsas omissões críticas: nunca dizer que o estudante não perguntou sobre alergias quando perguntou.</p></div>
+</div>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 14 · notas do apresentador</summary><p>Por que mudamos: perda baixa não garante bom julgamento. No classificador, o modelo passou a responder “nada encontrado” no meio do treino com perda baixa. Na v2 ficam proibidos: a perda, o último passo por padrão e a partição de teste. Checkpoints elegíveis: 80, 160 e 240.</p></details>
+<div class="frame"><div class="stage"><section id="seguranca" class="foot">
+<p class="eyebrow">Camadas de segurança</p>
+<h2>O pior erro é acusar uma falta que não aconteceu</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="width:760px">
+<div class="card in d1"><p class="tag">1 · A transcrição manda</p><p>Uma falha do classificador não vale como prova de omissão.</p></div>
+<div class="card in d2"><p class="tag">2 · Segunda leitura</p><p>Antes de dizer “faltou”, o modelo relê a transcrição sem as pistas do classificador.</p></div>
+<div class="card in d3"><p class="tag">3 · Regras sem IA</p><p>Conferem se a fala citada fala mesmo de início, duração ou alergia da tosse.</p></div>
+</div>
+<div class="grow">
+<table>
+<tr><th>Regras · teste v2</th><th class="num">Antes</th><th class="num">Depois</th></tr>
+<tr><td>Perguntas de início aceitas</td><td class="num">9/20</td><td class="num">16/20</td></tr>
+<tr><td>Perguntas de duração aceitas</td><td class="num">20/27</td><td class="num">23/27</td></tr>
+<tr><td>Tempo de outro sintoma aceito (erro)</td><td class="num">4</td><td class="num">0</td></tr>
+<tr><td>Perguntas de alergia aceitas</td><td class="num">24/24</td><td class="num">24/24</td></tr>
+</table>
+</div>
+</div>
+<p class="source">Fonte: evidencias/avaliador_feedback/guardas_v2.json · mede as regras isoladas, não o avaliador completo</p>
+
+</section>
+</div></div>
+<details><summary>Slide 15 · notas do apresentador</summary><p>Com ruído ou transcrição cortada, a resposta vira “inconclusivo”, não “ausente”. As regras foram ajustadas só com treino e validação; o teste foi medido uma vez, depois.</p></details>
+<div class="frame"><div class="stage"><section id="resultados" class="dark foot">
+<p class="eyebrow">Resultados exploratórios · v1, 30 diálogos de teste</p>
+<h2>O treino ensinou o formato e a encontrar a falta crítica</h2>
+<table>
+<tr><th>Sistema</th><th class="num">Saídas completas</th><th class="num">Julgamentos iguais</th><th class="num">Faltas críticas achadas</th><th class="num">Falsos alarmes críticos</th></tr>
+<tr><td>Só regras, sem IA</td><td class="num">por regras</td><td class="num">135/330</td><td class="num">0/11</td><td class="num">0</td></tr>
+<tr><td>Qwen sem treino</td><td class="num">17/30</td><td class="num">197/330</td><td class="num">1/11</td><td class="num">0</td></tr>
+<tr><td class="strong" style="color:#F0A04B">Qwen + LoRA v1</td><td class="num" style="color:#F6F4EE">30/30</td><td class="num" style="color:#F6F4EE">297/330</td><td class="num" style="color:#F6F4EE">11/11</td><td class="num" style="color:#F6F4EE">0</td></tr>
+</table>
+<div class="row" style="margin-top:56px;gap:48px">
+<p class="grow small"><b>Cuidado ao ler:</b> os 30 diálogos vêm de 10 famílias, 22 de 183 falas do estudante repetiam o treino, e a referência não foi revisada por preceptores.</p>
+<p class="grow small"><b>v2:</b> treino de 240 passos concluído; escolha do checkpoint e teste ainda não feitos. A API usa hoje o modelo-base.</p>
+</div>
+<p class="source">Fonte: evidencias/avaliador_feedback/lora_v1/</p>
+
+</section>
+</div></div>
+<details><summary>Slide 16 · notas do apresentador</summary><p>Foi justamente a repetição de falas e a baixa variedade que nos levou a criar a v2. Na v2, a perda na validação foi 0,131 no passo 160 e 0,106 no passo 240, mas a escolha não usa a perda.</p></details>
+<div class="frame"><div class="stage"><section id="evolucao" class="foot">
+<p class="eyebrow">Evolução · classificador CMAS</p>
+<h2>De zero respostas válidas a F1 de 0,68</h2>
+<svg width="1664" height="560" viewBox="0 0 1664 560" aria-label="Gráfico de barras: F1 de categoria e valor nas 24 falas diagnósticas. LoRA-01: 0,00, com 0 de 24 respostas em JSON válido. LoRA-02: 0,00. LoRA-03: 0,24. LoRA-04: 0,68. Referência B0 (léxico): 0,12.">
+<g stroke="#DDD6C6" stroke-width="1">
+<line x1="120" y1="340" x2="1640" y2="340"/><line x1="120" y1="240" x2="1640" y2="240"/><line x1="120" y1="140" x2="1640" y2="140"/>
+</g>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" fill="#5A6664" text-anchor="end">
+<text x="104" y="448">0</text><text x="104" y="348">0,2</text><text x="104" y="248">0,4</text><text x="104" y="148">0,6</text>
+</g>
+<line x1="120" y1="379.5" x2="1640" y2="379.5" stroke="#5A6664" stroke-width="2" stroke-dasharray="8 8"/>
+<text x="880" y="368" font-family="Nunito Sans, Verdana, sans-serif" font-size="24" font-weight="700" fill="#45514F" text-anchor="middle">B0 (léxico): 0,12</text>
+<path d="M990,440 V325 Q990,321 994,321 H1146 Q1150,321 1150,325 V440 Z" fill="#257de0"/>
+<path d="M1370,440 V102.5 Q1370,98.5 1374,98.5 H1526 Q1530,98.5 1530,102.5 V440 Z" fill="#257de0"/>
+<line x1="120" y1="440" x2="1640" y2="440" stroke="#45514F" stroke-width="2"/>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="32" font-weight="700" fill="#12302F" text-anchor="middle">
+<text x="310" y="424">0,00</text><text x="690" y="424">0,00</text><text x="1070" y="305">0,24</text><text x="1450" y="82">0,68</text>
+</g>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" text-anchor="middle">
+<text x="310" y="480" font-weight="700" fill="#12302F">LoRA-01</text><text x="310" y="512" fill="#5A6664">template errado:</text><text x="310" y="544" fill="#5A6664">0 de 24 JSON válidos</text>
+<text x="690" y="480" font-weight="700" fill="#12302F">LoRA-02</text><text x="690" y="512" fill="#5A6664">template corrigido,</text><text x="690" y="544" fill="#5A6664">só 40 passos</text>
+<text x="1070" y="480" font-weight="700" fill="#12302F">LoRA-03</text><text x="1070" y="512" fill="#5A6664">400 passos, escolha</text><text x="1070" y="544" fill="#5A6664">pela validação</text>
+<text x="1450" y="480" font-weight="700" fill="#12302F">LoRA-04</text><text x="1450" y="512" fill="#5A6664">1.000 exemplos,</text><text x="1450" y="544" fill="#5A6664">16 camadas, rank 16</text>
+</g>
+</svg>
+<p class="source">F1 de categoria e valor nas 24 falas diagnósticas (já inspecionadas: não é teste cego) · evidencias/metricas_*.json, lora03/ e lora04/metricas_holdout.json</p>
+
+</section>
+</div></div>
+<details><summary>Slide 17 · notas do apresentador</summary><p>Esta é a história do classificador, a etapa antes do avaliador. LoRA-01 aprendeu um bloco de pensamento vazio antes do JSON por causa do template e falhou em todas as respostas. Corrigido o template, o LoRA-02 com 40 passos parou no ponto em que o modelo responde lista vazia. O LoRA-03 treinou mais e passou a escolher o checkpoint pela validação. O LoRA-04 aumentou dados, camadas e rank. Este conjunto de 24 falas foi usado no diagnóstico: serve para mostrar a evolução, não como resultado final; o resultado final está no teste completo, dois slides adiante.</p></details>
+<div class="frame"><div class="stage"><section id="colapso" class="foot">
+<p class="eyebrow">Evolução · por que escolher pela validação</p>
+<h2>No meio do treino, o modelo passou a responder “nada”</h2>
+<div class="row" style="gap:40px;margin-bottom:16px">
+<p class="small"><span style="color:#257de0">●</span> <b>LoRA-03</b></p>
+<p class="small"><span style="color:#f47230">●</span> <b>LoRA-04</b></p>
+</div>
+<svg width="1664" height="520" viewBox="0 0 1664 520" aria-label="Gráfico de linhas: F1 de categoria e valor na validação por passo de treino. LoRA-03: 0,19 no passo 50, 0,27 no 100, 0,31 no 150, 0 no 200, 0,40 no 250, 0,39 no 300, 0,35 no 350, 0,37 no 400. LoRA-04: 0,24 no passo 100, 0 no 200, 0,47 no 300, 0,52 no 400, 0,56 no 500, 0,59 no 600, escolhido, 0,58 no 700 e 0,59 no 800.">
+<g stroke="#DDD6C6" stroke-width="1">
+<line x1="120" y1="320" x2="1600" y2="320"/><line x1="120" y1="200" x2="1600" y2="200"/><line x1="120" y1="80" x2="1600" y2="80"/>
+</g>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" fill="#5A6664">
+<g text-anchor="end"><text x="104" y="448">0</text><text x="104" y="328">0,2</text><text x="104" y="208">0,4</text><text x="104" y="88">0,6</text></g>
+<g text-anchor="middle"><text x="120" y="480">0</text><text x="490" y="480">200</text><text x="860" y="480">400</text><text x="1230" y="480">600</text><text x="1600" y="480">800</text><text x="860" y="514">passo de treino</text></g>
+</g>
+<line x1="120" y1="440" x2="1600" y2="440" stroke="#45514F" stroke-width="2"/>
+<polyline fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" points="212.5,325.4 305,278.6 397.5,254 490,440 582.5,203 675,204.8 767.5,233 860,216.2"/>
+<polyline fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round" points="305,297.8 490,440 675,156.2 860,129.8 1045,102.8 1230,86.6 1415,95 1600,86.6"/>
+<g fill="#257de0" stroke="#F6F4EE" stroke-width="2">
+<circle cx="212.5" cy="325.4" r="7"/><circle cx="305" cy="278.6" r="7"/><circle cx="397.5" cy="254" r="7"/><circle cx="490" cy="440" r="7"/><circle cx="582.5" cy="203" r="7"/><circle cx="675" cy="204.8" r="7"/><circle cx="767.5" cy="233" r="7"/><circle cx="860" cy="216.2" r="7"/>
+</g>
+<g fill="#f47230" stroke="#F6F4EE" stroke-width="2">
+<circle cx="305" cy="297.8" r="7"/><circle cx="490" cy="440" r="9"/><circle cx="675" cy="156.2" r="7"/><circle cx="860" cy="129.8" r="7"/><circle cx="1045" cy="102.8" r="7"/><circle cx="1230" cy="86.6" r="10"/><circle cx="1415" cy="95" r="7"/><circle cx="1600" cy="86.6" r="7"/>
+</g>
+<circle cx="1230" cy="86.6" r="18" fill="none" stroke="#12302F" stroke-width="2"/>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" fill="#12302F">
+<text x="1230" y="44" text-anchor="middle" font-weight="700">escolhido: 0,59 (passo 600)</text>
+<line x1="330" y1="160" x2="484" y2="428" stroke="#45514F" stroke-width="2"/>
+<text x="140" y="112" font-weight="700">passo 200: as 80 respostas vazias</text>
+<text x="140" y="144" fill="#5A6664">nos dois treinos, com perda baixa</text>
+</g>
+</svg>
+<p class="source">F1 de categoria e valor em 80 falas fixas da validação · evidencias/lora03/ e lora04/selecao_checkpoint.json</p>
+
+</section>
+</div></div>
+<details><summary>Slide 18 · notas do apresentador</summary><p>Este é o motivo de não confiar na perda nem no último passo. Nos dois treinos, no passo 200, o modelo respondeu lista vazia para todas as 80 falas da validação, com perda baixa. A escolha pelo F1 na validação evitou esse ponto. A mesma lição foi levada para o avaliador v2: escolher pelo acerto dos julgamentos, não pela perda.</p></details>
+<div class="frame"><div class="stage"><section id="teste" class="foot">
+<p class="eyebrow">Evolução · teste completo do classificador</p>
+<h2>Teste completo: LoRA-04 supera as duas referências</h2>
+<div class="row" style="gap:40px;margin-bottom:16px">
+<p class="small"><span style="color:#257de0">■</span> <b>B0</b>, léxico sem IA</p>
+<p class="small"><span style="color:#00b894">■</span> <b>B1</b>, Qwen sem treino</p>
+<p class="small"><span style="color:#f47230">■</span> <b>LoRA-04</b></p>
+</div>
+<svg width="1664" height="500" viewBox="0 0 1664 500" aria-label="Gráfico de barras agrupadas no teste completo de 1.014 falas. F1 de categoria e valor: B0 0,18, B1 0,12, LoRA-04 0,63. F1 do ato completo: B0 0,13, B1 0,00, LoRA-04 0,52. Acerto exato por fala: B0 0,14, B1 0,05, LoRA-04 0,56. JSON válido: B0 100%, B1 87,5%, LoRA-04 99,5%.">
+<g stroke="#DDD6C6" stroke-width="1">
+<line x1="120" y1="290" x2="1640" y2="290"/><line x1="120" y1="190" x2="1640" y2="190"/><line x1="120" y1="90" x2="1640" y2="90"/>
+</g>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" fill="#5A6664" text-anchor="end">
+<text x="104" y="398">0</text><text x="104" y="298">0,2</text><text x="104" y="198">0,4</text><text x="104" y="98">0,6</text>
+</g>
+<path d="M230,390 V303 Q230,299 234,299 H346 Q350,299 350,303 V390 Z" fill="#257de0"/>
+<path d="M352,390 V331.7 Q352,327.7 356,327.7 H468 Q472,327.7 472,331.7 V390 Z" fill="#00b894"/>
+<path d="M474,390 V76.8 Q474,72.8 478,72.8 H590 Q594,72.8 594,76.8 V390 Z" fill="#f47230"/>
+<path d="M737,390 V327.3 Q737,323.3 741,323.3 H853 Q857,323.3 857,327.3 V390 Z" fill="#257de0"/>
+<path d="M859,390 V387 H979 V390 Z" fill="#00b894"/>
+<path d="M981,390 V133.3 Q981,129.3 985,129.3 H1097 Q1101,129.3 1101,133.3 V390 Z" fill="#f47230"/>
+<path d="M1244,390 V321.5 Q1244,317.5 1248,317.5 H1360 Q1364,317.5 1364,321.5 V390 Z" fill="#257de0"/>
+<path d="M1366,390 V370.8 Q1366,366.8 1370,366.8 H1482 Q1486,366.8 1486,370.8 V390 Z" fill="#00b894"/>
+<path d="M1488,390 V112.4 Q1488,108.4 1492,108.4 H1604 Q1608,108.4 1608,112.4 V390 Z" fill="#f47230"/>
+<line x1="120" y1="390" x2="1640" y2="390" stroke="#45514F" stroke-width="2"/>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" font-weight="700" fill="#12302F" text-anchor="middle">
+<text x="290" y="287">0,18</text><text x="412" y="315">0,12</text><text x="534" y="60">0,63</text>
+<text x="797" y="311">0,13</text><text x="919" y="375">0,00</text><text x="1041" y="117">0,52</text>
+<text x="1304" y="305">0,14</text><text x="1426" y="354">0,05</text><text x="1548" y="96">0,56</text>
+</g>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" text-anchor="middle">
+<text x="412" y="430" font-weight="700" fill="#12302F">F1 categoria e valor</text>
+<text x="919" y="430" font-weight="700" fill="#12302F">F1 do ato completo</text>
+<text x="1426" y="430" font-weight="700" fill="#12302F">Acerto exato por fala</text>
+<text x="919" y="482" fill="#5A6664">JSON válido: B0 100% · B1 87,5% · LoRA-04 99,5%</text>
+</g>
+</svg>
+<p class="source">MediTOD em inglês, partição de teste completa · evidencias/teste_completo/metricas_{b0,b1,lora04}.json</p>
+
+</section>
+</div></div>
+<details><summary>Slide 19 · notas do apresentador</summary><p>Este é o resultado final do classificador, na partição de teste completa, que não participou de nenhuma escolha. O B1, o mesmo Qwen sem treino, foi pior que o léxico simples: errou o formato em 127 falas e quase nunca acertou o ato completo. O ajuste com LoRA é o que torna o modelo útil. O F1 do artigo do MediTOD não é comparável, porque nossa tarefa é adaptada.</p></details>
+<div class="frame"><div class="stage"><section id="avaliador-grafico" class="foot">
+<p class="eyebrow">Evolução · avaliador v1, 30 diálogos de teste</p>
+<h2>O LoRA v1 acerta 9 em cada 10 julgamentos</h2>
+<div class="row" style="gap:40px;margin-bottom:16px">
+<p class="small"><span style="color:#257de0">■</span> <b>Só regras</b>, sem IA</p>
+<p class="small"><span style="color:#00b894">■</span> <b>Qwen</b> sem treino</p>
+<p class="small"><span style="color:#f47230">■</span> <b>Qwen + LoRA v1</b></p>
+</div>
+<svg width="1664" height="500" viewBox="0 0 1664 500" aria-label="Gráfico de barras agrupadas do avaliador v1 em 30 diálogos de teste. Julgamentos iguais à referência: só regras 135 de 330, Qwen sem treino 197 de 330, LoRA v1 297 de 330. Omissões críticas detectadas: 0 de 11, 1 de 11, 11 de 11. Saídas completas: Qwen sem treino 17 de 30, LoRA v1 30 de 30.">
+<g stroke="#DDD6C6" stroke-width="1">
+<line x1="120" y1="315" x2="1640" y2="315"/><line x1="120" y1="240" x2="1640" y2="240"/><line x1="120" y1="165" x2="1640" y2="165"/><line x1="120" y1="90" x2="1640" y2="90"/>
+</g>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" fill="#5A6664" text-anchor="end">
+<text x="104" y="398">0%</text><text x="104" y="323">25%</text><text x="104" y="248">50%</text><text x="104" y="173">75%</text><text x="104" y="98">100%</text>
+</g>
+<path d="M388,390 V271.3 Q388,267.3 392,267.3 H524 Q528,267.3 528,271.3 V390 Z" fill="#257de0"/>
+<path d="M530,390 V214.9 Q530,210.9 534,210.9 H666 Q670,210.9 670,214.9 V390 Z" fill="#00b894"/>
+<path d="M672,390 V124.0 Q672,120.0 676,120.0 H808 Q812,120.0 812,124.0 V390 Z" fill="#f47230"/>
+<path d="M1038,390 V387 H1178 V390 Z" fill="#257de0"/>
+<path d="M1180,390 V366.7 Q1180,362.7 1184,362.7 H1316 Q1320,362.7 1320,366.7 V390 Z" fill="#00b894"/>
+<path d="M1322,390 V94 Q1322,90 1326,90 H1458 Q1462,90 1462,94 V390 Z" fill="#f47230"/>
+<line x1="120" y1="390" x2="1640" y2="390" stroke="#45514F" stroke-width="2"/>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" font-weight="700" fill="#12302F" text-anchor="middle">
+<text x="458" y="253.3">135/330</text>
+<text x="600" y="196.9">197/330</text>
+<text x="742" y="106.0">297/330</text>
+<text x="1108" y="376">0/11</text>
+<text x="1250" y="348.7">1/11</text>
+<text x="1392" y="76">11/11</text>
+</g>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" text-anchor="middle">
+<text x="600" y="430" font-weight="700" fill="#12302F">Julgamentos iguais à referência</text>
+<text x="1250" y="430" font-weight="700" fill="#12302F">Omissões críticas detectadas</text>
+<text x="880" y="482" fill="#5A6664">Saídas completas: Qwen sem treino 17/30 · LoRA v1 30/30 · nenhum falso alarme crítico</text>
+</g>
+</svg>
+<p class="source">Referência assistida, sem revisão humana · 10 famílias de caso, 22 de 183 falas repetidas do treino · evidências do avaliador v1</p>
+
+</section>
+</div></div>
+<details><summary>Slide 20 · notas do apresentador</summary><p>Mesmo teste para os três: 30 diálogos, 11 critérios cada, 330 julgamentos. As regras sozinhas não enxergam omissão crítica, porque só marcam ausência de evidência. O Qwen sem treino quebrou o formato em 13 dos 30 casos. O LoRA v1 acertou 297 de 330 e achou as 11 omissões de alergia. Cuidado: a referência foi gerada de forma assistida e não foi revisada por preceptores, e o teste tem só 10 famílias de caso. É um resultado de laboratório, não validação pedagógica.</p></details>
+<div class="frame"><div class="stage"><section id="avaliador-v2-grafico" class="foot">
+<p class="eyebrow">Evolução · avaliador v2, validação em andamento</p>
+<h2>Avaliador v2: o passo 160 lidera até agora</h2>
+<div class="row" style="gap:40px;margin-bottom:16px">
+<p class="small"><span style="color:#257de0">■</span> <b>Só regras</b>, sem IA</p>
+<p class="small"><span style="color:#f2a600">■</span> <b>LoRA v2</b>, passo 80</p>
+<p class="small"><span style="color:#6a4ce2">■</span> <b>LoRA v2</b>, passo 160</p>
+</div>
+<svg width="1664" height="500" viewBox="0 0 1664 500" aria-label="Gráfico de barras agrupadas do avaliador v2 na validação de 40 diálogos. Critérios iguais à referência: só regras 145 de 440, passo 80 338 de 440, passo 160 347 de 440. Omissões críticas detectadas: 0 de 16, 14 de 16, 15 de 16. Alarmes falsos entre as omissões apontadas: 42 de 85, 22 de 100, 16 de 96. Saídas completas: 40, 25 e 28 de 40. Nenhuma falsa omissão crítica.">
+<g stroke="#DDD6C6" stroke-width="1">
+<line x1="120" y1="315" x2="1640" y2="315"/><line x1="120" y1="240" x2="1640" y2="240"/><line x1="120" y1="165" x2="1640" y2="165"/><line x1="120" y1="90" x2="1640" y2="90"/>
+</g>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" fill="#5A6664" text-anchor="end">
+<text x="104" y="398">0%</text><text x="104" y="323">25%</text><text x="104" y="248">50%</text><text x="104" y="173">75%</text><text x="104" y="98">100%</text>
+</g>
+<path d="M230,390 V295.1 Q230,291.1 234,291.1 H346 Q350,291.1 350,295.1 V390 Z" fill="#257de0"/>
+<path d="M352,390 V163.5 Q352,159.5 356,159.5 H468 Q472,159.5 472,163.5 V390 Z" fill="#f2a600"/>
+<path d="M474,390 V157.4 Q474,153.4 478,153.4 H590 Q594,153.4 594,157.4 V390 Z" fill="#6a4ce2"/>
+<path d="M737,390 V387 H857 V390 Z" fill="#257de0"/>
+<path d="M859,390 V131.5 Q859,127.5 863,127.5 H975 Q979,127.5 979,131.5 V390 Z" fill="#f2a600"/>
+<path d="M981,390 V112.8 Q981,108.8 985,108.8 H1097 Q1101,108.8 1101,112.8 V390 Z" fill="#6a4ce2"/>
+<path d="M1244,390 V245.8 Q1244,241.8 1248,241.8 H1360 Q1364,241.8 1364,245.8 V390 Z" fill="#257de0"/>
+<path d="M1366,390 V328.0 Q1366,324.0 1370,324.0 H1482 Q1486,324.0 1486,328.0 V390 Z" fill="#f2a600"/>
+<path d="M1488,390 V344.0 Q1488,340.0 1492,340.0 H1604 Q1608,340.0 1608,344.0 V390 Z" fill="#6a4ce2"/>
+<line x1="120" y1="390" x2="1640" y2="390" stroke="#45514F" stroke-width="2"/>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" font-weight="700" fill="#12302F" text-anchor="middle">
+<text x="290" y="277.1">145/440</text>
+<text x="412" y="145.5">338/440</text>
+<text x="534" y="139.4">347/440</text>
+<text x="797" y="376">0/16</text>
+<text x="919" y="113.5">14/16</text>
+<text x="1041" y="94.8">15/16</text>
+<text x="1304" y="227.8">42/85</text>
+<text x="1426" y="310.0">22/100</text>
+<text x="1548" y="326.0">16/96</text>
+</g>
+<g font-family="Nunito Sans, Verdana, sans-serif" font-size="24" text-anchor="middle">
+<text x="412" y="430" font-weight="700" fill="#12302F">Critérios iguais à referência</text>
+<text x="919" y="430" font-weight="700" fill="#12302F">Omissões críticas detectadas</text>
+<text x="1426" y="430" font-weight="700" fill="#12302F">Alarmes falsos (menor é melhor)</text>
+<text x="919" y="482" fill="#5A6664">Saídas completas: regras 40/40 · passo 80 25/40 · passo 160 28/40 · nenhuma falsa omissão crítica</text>
+</g>
+</svg>
+<p class="source">Validação: 40 diálogos com frases fora do treino · passo 240 e teste ainda não medidos · referência assistida, sem revisão humana</p>
+
+</section>
+</div></div>
+<details><summary>Slide 21 · notas do apresentador</summary><p>O v2 foi treinado com 160 diálogos novos, gerados para que o teste use redações que o modelo nunca viu. A regra de escolha foi fixada antes do treino: mais critérios iguais à referência e zero falsas omissões críticas, sem olhar a perda. Até agora, o passo 160 acertou 347 de 440 critérios e achou 15 das 16 omissões de alergia. O passo 240 ainda não foi medido, porque a validação ficou sem memória de vídeo, e o teste só roda depois da escolha. Estes números não se comparam direto com o v1: o conjunto é outro, mais difícil, e as guardas mudaram. Cerca de 3 em cada 10 saídas ainda saem incompletas e vão para revisão.</p></details>
+<div class="frame"><div class="stage"><section id="exemplo" class="foot">
+<p class="eyebrow">Exemplo · caso da tosse</p>
+<h2>Da entrevista às notas por critério</h2>
+<div class="row" style="gap:48px">
+<div class="card" style="width:720px">
+<p class="small"><b>1 Estudante:</b> Boa tarde, fique à vontade.<br><b>2 Paciente:</b> Vim porque estou tossindo bastante.<br><b>3 Estudante:</b> Quando a tosse começou?<br><b>4 Paciente:</b> Começou no domingo.<br><b>5 Estudante:</b> E a tosse já dura quantos dias?<br><b>6 Paciente:</b> Quatro dias. Posso beber água?<br><b>7 Estudante:</b> Claro. Você está usando algum medicamento?<br><b>8 Paciente:</b> Não, nenhum medicamento.<br><b>9 Estudante:</b> Obrigada. Vou anotar aqui.</p>
+</div>
+<div class="grow">
+<table class="tight">
+<tr><th>Critério</th><th>Nota</th><th>Fala</th></tr>
+<tr><td class="strong">Início</td><td>adequado (2)</td><td>3</td></tr>
+<tr><td class="strong">Duração</td><td>adequado (2)</td><td>5</td></tr>
+<tr><td class="strong">Medicamentos</td><td>adequado (2)</td><td>7</td></tr>
+<tr><td class="strong">Abertura</td><td>parcial (1)</td><td>1</td></tr>
+<tr class="hl"><td>Alergias</td><td>ausente (0), crítica</td><td>nenhuma</td></tr>
+<tr><td class="strong">Encerramento</td><td>ausente (0)</td><td>nenhuma</td></tr>
+</table>
+<p class="small" style="margin-top:24px">Bloco <b>Contexto = 0</b>: a falta crítica de alergias zera o bloco inteiro.</p>
+</div>
+</div>
+<p class="source">Ilustração escrita à mão no formato real da API; não é uma saída medida do modelo.</p>
+
+</section>
+</div></div>
+<details><summary>Slide 22 · notas do apresentador</summary><p>O avaliador cita a fala que sustenta cada nota. Para “ausente”, ele informa que releu a entrevista da fala 1 à 9 antes de concluir. Os demais critérios (sintomas associados, antecedentes, progressão, escuta, SIFE) também recebem nota; omitimos aqui por espaço.</p></details>
+<div class="frame"><div class="stage"><section id="formato">
+<p class="eyebrow">Formato do retorno</p>
+<h2>O que o estudante lê: até 3 ações, da mais grave à menos grave</h2>
+<div class="row" style="gap:48px">
+<p class="code" style="width:980px"><span class="k">"feedback_formativo"</span>: {<br>&nbsp;&nbsp;<span class="k">"pontos_fortes"</span>: [ início (fala 3), duração (fala 5), … ],<br>&nbsp;&nbsp;<span class="k">"acoes_de_melhoria"</span>: [{<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"criterio_id"</span>: "alergias",<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"prioridade"</span>: "critica",<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"o_que_ocorreu"</span>: "Não perguntou sobre<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alergia a medicamentos.",<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"como_praticar"</span>: "Você tem ou já teve<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alguma alergia a medicamento?"<br>&nbsp;&nbsp;}, abertura, encerramento ]<br>}</p>
+<div class="col grow">
+<div class="card"><p class="tag">avaliacao</p><p>Nota de cada critério, com a fala que a comprova.</p></div>
+<div class="card"><p class="tag">niveis_por_dimensao</p><p>Nota de cada um dos 5 blocos.</p></div>
+<div class="card"><p class="tag">Se o modelo falhar</p><p>HTTP 500 com o motivo. Nada é consertado ou gerado de novo.</p></div>
+</div>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 23 · notas do apresentador</summary><p>Cada ação de melhoria traz o que aconteceu, por que importa e uma frase pronta para praticar. Os textos de “por que importa” e “como praticar” vêm da rubrica, não do modelo. A resposta também traz a proveniência: hashes dos insumos, a origem da rubrica e o perfil do avaliador.</p></details>
+<div class="frame"><div class="stage"><section id="api">
+<p class="eyebrow">A API · POST /feedback</p>
+<h2>Uma chamada: classificação pronta entra, devolutiva sai</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="width:720px">
+<p class="code">POST /feedback<br>{ <span class="k">"classificacao"</span>: {…},<br>&nbsp;&nbsp;<span class="k">"roteiro"</span>: {…}, <span class="k">"rubrica"</span>: {…},<br>&nbsp;&nbsp;<span class="k">"transcricao_completa"</span>: true,<br>&nbsp;&nbsp;<span class="k">"modo"</span>: "hibrido" }</p>
+<table class="tight">
+<tr><th>Código</th><th>Quando</th></tr>
+<tr><td class="strong">200</td><td>Devolutiva gerada</td></tr>
+<tr><td class="strong">422</td><td>Entrada inválida, ou só roteiro ou só rubrica</td></tr>
+<tr><td class="strong">500</td><td>Falha do avaliador: motivo e cobertura do roteiro</td></tr>
+<tr><td class="strong">503</td><td>Endpoint desligado neste servidor</td></tr>
+</table>
+</div>
+<div class="grow">
+<table class="tight">
+<tr><th>Nota</th><th>Significa</th></tr>
+<tr><td class="strong">3 · exemplar</td><td>Fez, do jeito descrito como excelente</td></tr>
+<tr><td class="strong">2 · adequado</td><td>Fez o comportamento esperado</td></tr>
+<tr><td class="strong">1 · parcial</td><td>Começou, mas faltou uma parte</td></tr>
+<tr><td class="strong">0 · ausente</td><td>Não fez, confirmado relendo a entrevista inteira</td></tr>
+<tr><td class="strong">inconclusivo</td><td>O registro não permite decidir; não conta como falta</td></tr>
+<tr><td class="strong">não aplicável</td><td>A situação não ocorreu; fica fora da nota do bloco</td></tr>
+</table>
+<p class="small" style="margin-top:24px"><b>Nota do bloco (0 a 3):</b> uma falta crítica zera o bloco; um critério essencial ausente ou parcial limita o bloco a 1; um essencial inconclusivo deixa o bloco sem nota.</p>
+</div>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 24 · notas do apresentador</summary><p>A classificação é a saída do classificador e já traz todas as falas. Roteiro e rubrica são opcionais e vão sempre juntos; sem eles, o servidor usa o registro pelo identificador do caso. Modo: hibrido (padrão), texto (sem pistas do classificador) ou regras (sem IA). Na resposta, o estado “abordado” vale 2 ou 3, “parcial” 1 e “ausente” 0. Inconclusivo e não aplicável não têm número. Na falha do avaliador, nada é consertado ou gerado de novo.</p></details>
+<div class="frame"><div class="stage"><section id="limites">
+<p class="eyebrow">O que ainda falta</p>
+<h2>O que não afirmamos</h2>
+<div class="cards c3">
+<div class="card in d1"><p class="tag">Revisão humana</p><p>Dois preceptores independentes devem julgar os casos de teste. Nenhum número aqui mede concordância com especialistas.</p></div>
+<div class="card in d2"><p class="tag">Rubrica calibrada</p><p>Critérios e prioridades foram escritos pelo grupo e precisam ser revisados por preceptores.</p></div>
+<div class="card in d3"><p class="tag">LoRA v2</p><p>Escolher o checkpoint pela regra fixada e medir o teste uma única vez.</p></div>
+<div class="card in d2"><p class="tag">Entrevistas reais</p><p>Só com consentimento e autorização. Até agora, só dados fictícios e simulados.</p></div>
+<div class="card in d3"><p class="tag">Outros casos</p><p>A rubrica e o treino cobrem apenas o caso da tosse.</p></div>
+<div class="card in d4"><p class="tag">Sem validação clínica</p><p>Não afirmamos eficácia pedagógica nem validação clínica.</p></div>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 25 · notas do apresentador</summary><p>Estes limites são a agenda das próximas etapas. O sistema não diagnostica, não prescreve e não recomenda conduta.</p></details>
+<div class="frame"><div class="stage"><section id="perguntas" class="dark">
+<p class="eyebrow">Perguntas prováveis</p>
+<h2>Perguntas</h2>
+<div class="cards c2">
+<div class="card"><p class="tag">Por que não um modelo grande na nuvem?</p><p>Os dados são entrevistas de saúde e ficam no computador do grupo. Um modelo de 4B roda localmente e aceita LoRA.</p></div>
+<div class="card"><p class="tag">O modelo pode inventar uma fala?</p><p>Ele precisa citar o ID, e o código confere se a fala existe e é do estudante. O conteúdo ainda pede conferência humana.</p></div>
+<div class="card"><p class="tag">Funciona com alunos reais?</p><p>Ainda não sabemos. Os dados fictícios ensinam o formato e os casos difíceis; a prova real exige preceptores.</p></div>
+<div class="card"><p class="tag">Quem decide o que é uma boa entrevista?</p><p>As pessoas. O modelo aplica a rubrica que recebe e decide pelo texto, não só pelas pistas do classificador.</p></div>
+</div>
+
+</section>
+</div></div>
+<details><summary>Slide 26 · notas do apresentador</summary><p>Se perguntarem sobre a perda: ela mede se o modelo imita o texto de referência, não se o julgamento está certo. Por isso a v2 escolhe pelo acerto dos julgamentos e exige zero falsas omissões críticas.</p></details>
+<script>
+function fit() { document.querySelectorAll('.frame').forEach(f => { f.firstElementChild.style.transform = 'scale(' + f.clientWidth / 1920 + ')'; }); }
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

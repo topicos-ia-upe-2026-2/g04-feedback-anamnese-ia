@@ -8,6 +8,11 @@ from collections import deque
 from functools import partial
 from pathlib import Path
 
+from motor import cmas_boundary_r10
+from motor.cmas_administrative_scope import filter_room_organization
+from motor.cmas_concept_grounding import ground_single_attribute, spontaneous_report
+from motor.cmas_coordination import extract_coordinated
+from motor.cmas_refinement_scope import scoped_refinement
 from motor.model import (
     ATTRIBUTES,
     SLOTS,
@@ -16,6 +21,11 @@ from motor.model import (
     validate_acts,
 )
 from motor.segments import split_segments, summarize_segment_types, unquoted_text
+from motor.student_request_scope import (
+    patient_question_history,
+    student_boundaries,
+    student_type,
+)
 from motor.turn_type import SPEAKERS, TURN_TYPES, TurnTypeModel
 
 QUALITY_ERRORS = {'interrompida': 'fala_interrompida', 'inaudivel': 'fala_inaudivel'}
@@ -23,10 +33,14 @@ DURATION_CONTEXT = 'mesma_fala_duracao'
 GROUNDED_CONTEXT = 'conceito_explicito'
 ATTRIBUTE_CONTEXT = 'atributos_explicitos'
 PRESENCE_CONTEXT = 'presenca_temporal'
-ATTRIBUTE_CONTEXTS = (ATTRIBUTE_CONTEXT, PRESENCE_CONTEXT)
+EXPLICIT_DURATION_CONTEXT = 'presenca_temporal_duracao_explicita'
+ANCHORED_CONTEXT = 'contexto_ancorado'
+COORDINATED_CONTEXT = 'contexto_ancorado_coordenacao'
+PRESENCE_CONTEXTS = (PRESENCE_CONTEXT, EXPLICIT_DURATION_CONTEXT)
+ATTRIBUTE_CONTEXTS = (ATTRIBUTE_CONTEXT, *PRESENCE_CONTEXTS)
 GUIDED_CONTEXTS = (GROUNDED_CONTEXT, *ATTRIBUTE_CONTEXTS)
 SAME_TURN_CONTEXTS = ('mesma_fala', 'mesma_fala_v2', DURATION_CONTEXT, *GUIDED_CONTEXTS)
-CMAS_CONTEXTS = ('duas_falas', *SAME_TURN_CONTEXTS, 'dois_trechos')
+CMAS_CONTEXTS = ('duas_falas', *SAME_TURN_CONTEXTS, 'dois_trechos', ANCHORED_CONTEXT, COORDINATED_CONTEXT)
 TEXT_SPEAKERS = {
     'estudante': 'student', 'paciente': 'patient',
     'entrevistador': 'student', 'entrevistadora': 'student', 'entrevistador(a)': 'student',
@@ -60,6 +74,7 @@ ELLIPTICAL_DURATION = re.compile(
 DURATION_REFERENT = re.compile(
     r'^(?:(?:vou|quero|queria)\s+)?(?:anotar|registrar|retomar)\s+(?:a|as|o|os)\s+([^.!?;]+)[.!]?$'
 )
+DURATION_TOPIC = re.compile(r'^sobre\s+(?:a|as|o|os)\s+([^.!?;]+)[.!]?$')
 DURATION_ALIASES = Path(__file__).resolve().parents[1] / 'configs/cmas_equivalencias_v3.json'
 
 
@@ -258,6 +273,10 @@ def context_unit(turn):
     return None
 
 
+def anchored_history(turn_history, previous):
+    return [*turn_history[-1:], previous] if previous is not None else turn_history[-2:]
+
+
 def evidence_span(turn, start, end):
     span = {'inicio': start, 'fim': end}
     if 'origem' in turn:
@@ -329,7 +348,7 @@ def guided_cmas(extractor, aliases, referent, question, history):
     return retry
 
 
-def explicit_cmas_attribute(question, acts, aliases):
+def explicit_cmas_attribute(question, acts, aliases, *, duration_referent=None):
     if not acts or len(acts) != 1:
         return None
     act = acts[0]
@@ -337,6 +356,10 @@ def explicit_cmas_attribute(question, acts, aliases):
     if act['slot'] not in ('symptom', 'symptom (dermatology)') or not act['value'] or len(attributes) != 1:
         return None
     wording = normalize_text(unquoted_text(question)).casefold()
+    if attributes[0] == 'when check' and duration_referent and ELLIPTICAL_DURATION.fullmatch(wording):
+        topic = DURATION_TOPIC.fullmatch(normalize_text(duration_referent).casefold())
+        if topic and aliases.get((act['slot'], topic[1])) == concept_key(act['slot'], act['value'], aliases)[1]:
+            return 'duration check'
     if COMPOUND_ATTRIBUTE_REQUEST.search(wording):
         return None
 
@@ -371,19 +394,65 @@ def bare_temporal_swelling_presence(question, acts, aliases):
     return BARE_TEMPORAL_SWELLING.fullmatch(wording) is not None
 
 
-def classify_segmented_turn(turn, context, turn_history, type_model, extractor, cmas_context, aliases):
+def segment_limits(turn, *, student_scope=False, boundary_r10=False):
+    source = turn['text'] or ''
+    boundaries = LINE_END.sub(lambda match: ' ' * len(match[0]), source) if 'origem' in turn else source
+    limits = split_segments(boundaries)
+    if turn['speaker'] == 'student':
+        if student_scope:
+            limits = student_boundaries(boundaries, limits)
+        if boundary_r10:
+            limits = cmas_boundary_r10.student_boundaries(boundaries, limits)
+    return limits
+
+
+def canonical_cmas_acts(acts, aliases):
+    return [dict(act, value=aliases.get(
+        (act['slot'], normalize_text(act['value']).casefold()), act['value'],
+    )) for act in acts]
+
+
+def refine_extraction(result, aliases, *, scoped_cmas, room_organization_guard):
+    before = result['atos_cmas']
+    after = scoped_refinement(result['text'], canonical_cmas_acts(before, aliases)) if scoped_cmas and before else before
+    if room_organization_guard:
+        after = filter_room_organization(result['text'], after)
+    if after != before:
+        result.setdefault('atos_cmas_brutos', before)
+        result['atos_cmas'] = after
+
+
+def classify_segmented_turn(turn, context, turn_history, type_model, extractor, cmas_context, aliases,
+                            *, cmas_terminology=None, patient_context=False, patient_segmenter=None,
+                            student_scope=False, scoped_cmas=False, room_organization_guard=False,
+                            boundary_r10=False, boundary_r10_joins=False, boundary_r10_patient=False,
+                            boundary_override=None):
     source = turn['text'] or ''
     segments = []
     previous = None
-    boundaries = LINE_END.sub(lambda match: ' ' * len(match[0]), source) if 'origem' in turn else source
-    for start, end in split_segments(boundaries):
+    primitive_history = list(context) if patient_segmenter is not None and turn['speaker'] == 'patient' else None
+    revised_student = boundary_r10 or boundary_r10_joins
+    revised_patient = boundary_r10 or boundary_r10_patient
+    limits = segment_limits(turn, student_scope=student_scope, boundary_r10=revised_student)
+    if boundary_override is not None:
+        limits = boundary_override(turn, limits)
+    label = partial(student_type, type_model) if student_scope and turn['speaker'] == 'student' else type_model
+    if revised_student and turn['speaker'] == 'student':
+        label = partial(cmas_boundary_r10.student_type, label, colloquial=boundary_r10)
+    for start, end in limits:
         fragment = {**turn, 'text': source[start:end]}
         type_history = list(context)
+        if student_scope and turn['speaker'] == 'patient':
+            type_history = patient_question_history(type_history)
+        if revised_patient and turn['speaker'] == 'patient':
+            type_history = cmas_boundary_r10.type_history(type_history)
         history = turn_history
         cmas_text = None
         referent = None
         if cmas_context == 'dois_trechos':
             history = type_history
+        elif cmas_context in (ANCHORED_CONTEXT, COORDINATED_CONTEXT):
+            history = anchored_history(turn_history, previous)
         elif (cmas_context in SAME_TURN_CONTEXTS and previous is not None
               and has_same_turn_referent(fragment['text'], previous, cmas_context)):
             history = [*turn_history[-1:], previous]
@@ -393,16 +462,31 @@ def classify_segmented_turn(turn, context, turn_history, type_model, extractor, 
         infer = extractor
         if cmas_context in GUIDED_CONTEXTS and cmas_text is None:
             infer = partial(guided_cmas, extractor, aliases, referent)
-        result = classify_turn(fragment, type_history, type_model, infer, history, cmas_text)
+        elif cmas_context == COORDINATED_CONTEXT:
+            infer = partial(extract_coordinated, extractor, aliases=aliases)
+        result = classify_turn(fragment, type_history, label, infer, history, cmas_text)
         if cmas_context in ATTRIBUTE_CONTEXTS:
             acts = result['atos_cmas']
-            attribute = explicit_cmas_attribute(fragment['text'], acts, aliases)
+            duration_referent = referent if cmas_context == EXPLICIT_DURATION_CONTEXT else None
+            attribute = explicit_cmas_attribute(fragment['text'], acts, aliases, duration_referent=duration_referent)
             revised_attributes = [attribute] if attribute is not None else None
-            if cmas_context == PRESENCE_CONTEXT and bare_temporal_swelling_presence(fragment['text'], acts, aliases):
+            if cmas_context in PRESENCE_CONTEXTS and bare_temporal_swelling_presence(fragment['text'], acts, aliases):
                 revised_attributes = []
             if revised_attributes is not None:
                 result['atos_cmas_brutos'] = acts
                 result['atos_cmas'] = [dict(acts[0], attributes=revised_attributes)]
+        if cmas_terminology:
+            acts = result['atos_cmas']
+            revised = ground_single_attribute(fragment['text'], turn_history, acts, cmas_terminology,
+                                              same_turn=previous['text'] if previous else None)
+            if revised != acts:
+                result.setdefault('atos_cmas_brutos', acts)
+                result['atos_cmas'] = revised
+        if (patient_context and turn['speaker'] == 'patient'
+                and result['motivos'] in ([], ['baixa_confianca_tipo'])
+                and spontaneous_report(fragment['text'], type_history, result['tipo'], cmas_terminology or {})):
+            result.update(tipo='relato_espontaneo', status_tipo='ok', motivos=[])
+        refine_extraction(result, aliases, scoped_cmas=scoped_cmas, room_organization_guard=room_organization_guard)
         result.pop('id')
         result.pop('speaker')
         segments.append({**evidence_span(turn, start, end), **result})
@@ -410,8 +494,22 @@ def classify_segmented_turn(turn, context, turn_history, type_model, extractor, 
         if previous is not None:
             context.append(previous)
 
+    if turn['speaker'] == 'patient' and boundary_override is None:
+        if patient_segmenter is not None:
+            patient_history = patient_question_history(turn_history) if student_scope else turn_history
+            labels_history = patient_question_history(primitive_history) if student_scope else primitive_history
+            if revised_patient:
+                patient_history = cmas_boundary_r10.type_history(patient_history)
+                labels_history = cmas_boundary_r10.type_history(labels_history)
+            segments = patient_segmenter(turn, segments, patient_history, type_model,
+                                         primitive_history=labels_history)
+            if revised_patient and len(limits) > 1 and not turn_history and not primitive_history:
+                segments = cmas_boundary_r10.recover_opening_report(segments)
+        elif patient_context:
+            segments = merge_patient_reports(turn, segments)
     if not segments:
         result = classify_turn(turn, list(context), type_model, extractor)
+        refine_extraction(result, aliases, scoped_cmas=scoped_cmas, room_organization_guard=room_organization_guard)
         return {**result, 'trechos': segments}
 
     available_acts = [segment['atos_cmas'] for segment in segments if segment['atos_cmas'] is not None]
@@ -429,6 +527,19 @@ def classify_segmented_turn(turn, context, turn_history, type_model, extractor, 
     }
 
 
+def merge_patient_reports(turn, segments):
+    merged = []
+    for segment in segments:
+        if (merged and merged[-1]['tipo'] == segment['tipo'] == 'relato_espontaneo'
+                and merged[-1]['status_tipo'] == segment['status_tipo'] == 'ok'):
+            first = merged[-1]
+            start, end = first['inicio'], segment['fim']
+            merged[-1] = {**first, **evidence_span(turn, start, end), 'text': turn['text'][start:end]}
+        else:
+            merged.append(segment)
+    return merged
+
+
 def record_evidence(acts, turn_id, evidence, index, aliases=None):
     matched = set()
     aliases = aliases or {}
@@ -443,8 +554,11 @@ def record_evidence(acts, turn_id, evidence, index, aliases=None):
     return [item_id for item_id in evidence if item_id in matched]
 
 
-def classify_dialogue(dialogue, type_model, extractor, roteiro, *, cmas_context='duas_falas', cmas_aliases=None):
-    """Recebe o diálogo ordenado e devolve resultados por fala e por item do roteiro."""
+def classify_dialogue(dialogue, type_model, extractor, roteiro, *, cmas_context='duas_falas', cmas_aliases=None,
+                      cmas_terminology=None, patient_context=False, patient_segmenter=None, student_scope=False,
+                      scoped_cmas=False, room_organization_guard=False, boundary_r10=False,
+                      boundary_r10_joins=False, boundary_r10_patient=False, boundary_override=None):
+    """Classifica um diálogo. O gancho experimental recebe a fala e os limites antes da inferência."""
     validate_dialogue(dialogue)
     if cmas_context not in CMAS_CONTEXTS:
         raise ValueError(f'Contexto CMAS inválido: {cmas_context}')
@@ -462,7 +576,12 @@ def classify_dialogue(dialogue, type_model, extractor, roteiro, *, cmas_context=
         history = [row for row in previous_turns if row is not None]
         if segmented:
             result = classify_segmented_turn(turn, context, history, type_model, extractor, cmas_context,
-                                             cmas_aliases)
+                                             cmas_aliases, cmas_terminology=cmas_terminology,
+                                             patient_context=patient_context, patient_segmenter=patient_segmenter,
+                                             student_scope=student_scope, scoped_cmas=scoped_cmas,
+                                             room_organization_guard=room_organization_guard,
+                                             boundary_r10=boundary_r10, boundary_r10_joins=boundary_r10_joins,
+                                             boundary_r10_patient=boundary_r10_patient, boundary_override=boundary_override)
             for segment in result['trechos']:
                 segment['itens_roteiro'] = record_evidence(segment['atos_cmas'], turn['id'], evidence, index, cmas_aliases)
                 for item_id in segment['itens_roteiro']:
@@ -471,6 +590,7 @@ def classify_dialogue(dialogue, type_model, extractor, roteiro, *, cmas_context=
                     })
         else:
             result = classify_turn(turn, history, type_model, extractor)
+            refine_extraction(result, cmas_aliases, scoped_cmas=scoped_cmas, room_organization_guard=room_organization_guard)
             record_evidence(result['atos_cmas'], turn['id'], evidence, index, cmas_aliases)
         previous_turns.append(context_unit(turn))
         if 'origem' in turn:
@@ -514,9 +634,7 @@ def canonicalize_cmas_output(output, aliases):
         acts = record['atos_cmas']
         if not acts:
             return record
-        named = [dict(act, value=aliases.get(
-            (act['slot'], normalize_text(act['value']).casefold()), act['value'],
-        )) for act in acts]
+        named = canonical_cmas_acts(acts, aliases)
         if named == acts:
             return record
         return {'atos_cmas_brutos': acts, **record, 'atos_cmas': named}
@@ -595,7 +713,11 @@ def main():
         roteiro = json.loads(args.roteiro.read_text(encoding='utf-8'), object_pairs_hook=unique_object)
         validate_dialogue(dialogue)
         if not manual_config:
-            from motor.cmas_profile import CLASSIFICATION_BASELINE, load_profile
+            from motor.cmas_profile import (
+                CLASSIFICATION_BASELINE,
+                inference_options,
+                load_profile,
+            )
             from motor.experiment_pt import candidate_extractor, pinned_model_path
 
             profile = load_profile(args.cmas_profile or CLASSIFICATION_BASELINE)
@@ -605,7 +727,8 @@ def main():
             weights = profile['weights']
             with candidate_extractor(weights.parent, weights.name, pinned_model_path()) as extractor:
                 result = classify_dialogue(dialogue, classifier, extractor, roteiro,
-                                           cmas_context=profile['context'], cmas_aliases=aliases)
+                                           cmas_context=profile['context'], cmas_aliases=aliases,
+                                           **inference_options(profile, aliases))
             if profile['canonicalize_values']:
                 result = canonicalize_cmas_output(result, aliases)
         else:

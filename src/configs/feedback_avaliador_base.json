@@ -1,0 +1,8 @@
+{
+  "versao": 1,
+  "id": "base",
+  "modo_padrao": "hibrido",
+  "adaptador": null,
+  "adaptador_sha256": null,
+  "registro_teste": null
+}

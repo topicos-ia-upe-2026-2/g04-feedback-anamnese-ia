@@ -4,6 +4,7 @@ import fcntl
 import json
 import time
 from collections import Counter
+from contextlib import contextmanager
 from hashlib import sha256 as digest
 from pathlib import Path
 
@@ -217,16 +218,25 @@ def inference_dialogue(dialogue):
 
 
 def run_dialogues(dialogues, classifier, extractor, aliases, context):
-    predictions, seconds = [], []
+    predictions, seconds = predict_dialogues(dialogues, classifier, extractor, context)
+    result = score_dialogues(dialogues, predictions, aliases)
+    result['seconds_per_dialogue'] = seconds
+    result['mean_seconds_per_dialogue'] = sum(seconds.values()) / len(seconds)
+    return result
+
+
+def predict_dialogues(dialogues, classifier, extractor, context, *, aliases=None, canonicalize=False,
+                      inference=None):
+    from motor.anamnese import canonicalize_cmas_output
+
+    predictions, seconds = [], {}
     for dialogue in dialogues:
         tick = time.perf_counter()
-        predictions.append(classify_dialogue(inference_dialogue(dialogue), classifier, extractor, EVALUATION_RUBRIC,
-                                            cmas_context=context))
-        seconds.append(time.perf_counter() - tick)
-    result = score_dialogues(dialogues, predictions, aliases)
-    result['seconds_per_dialogue'] = {row['dialogue_id']: elapsed for row, elapsed in zip(dialogues, seconds)}
-    result['mean_seconds_per_dialogue'] = sum(seconds) / len(seconds)
-    return result
+        output = classify_dialogue(inference_dialogue(dialogue), classifier, extractor, EVALUATION_RUBRIC,
+                                   cmas_context=context, cmas_aliases=aliases, **(inference or {}))
+        predictions.append(canonicalize_cmas_output(output, aliases or {}) if canonicalize else output)
+        seconds[dialogue['dialogue_id']] = time.perf_counter() - tick
+    return predictions, seconds
 
 
 def fit_type(output, train_paths, dev):
@@ -282,6 +292,7 @@ def read_review(path, source, *, reconciled=False):
     record = read_json(path)
     reviewer = record.get('reviewer_id')
     if (not isinstance(reviewer, str) or not reviewer.strip() or record.get('human') is not True
+            or record.get('assistance')
             or (record.get('blind') is not True and not reconciled) or record.get('source_sha256') != sha256(source)):
         raise ValueError('Revisão humana sem identificação, declaração de independência ou hash da fonte')
     dialogues = record['dialogues']
@@ -308,7 +319,34 @@ def compare_reviews(first, second):
     return [f'{dialogue}/{turn}' for dialogue, turn in sorted(annotation_changes(first, second))]
 
 
-def runtime_critical():
+def review_agreement(first, second):
+    speaker_matches = turn_count = span_matches = type_matches = first_count = second_count = 0
+    first_acts, second_acts = [], []
+    for left, right in collect_turns(first, second):
+        turn_count += 1
+        speaker_matches += left['speaker'] == right['speaker']
+        a = {span_key(span): span for span in left['trechos']}
+        b = {span_key(span): span for span in right['trechos']}
+        common = a.keys() & b.keys()
+        first_count += len(a)
+        second_count += len(b)
+        span_matches += len(common)
+        type_matches += sum(a[key]['tipo'] == b[key]['tipo'] for key in common)
+        for key in a.keys() | b.keys():
+            gold, predicted = a.get(key, {}), b.get(key, {})
+            if 'acts' in gold or 'acts' in predicted:
+                first_acts.append(gold.get('acts', []))
+                second_acts.append(predicted.get('acts', []))
+    scores = score_predictions(first_acts, second_acts) if first_acts else {}
+    return {
+        'speaker': {'matched': speaker_matches, 'total': turn_count},
+        'boundaries': prf(span_matches, second_count - span_matches, first_count - span_matches),
+        'types_on_matched_boundaries': {'matched': type_matches, 'total': span_matches},
+        'cmas': {key: scores.get(key) for key in ('act_micro', 'slot_value_micro', 'attribute_micro')},
+    }
+
+
+def runtime_critical(*, inference=None):
     """Exercise input and failure contracts independent of any adapter predictions."""
     original = ('Entrevistadora: Você na\u0303o tomou\r\n  0,5 mg, p. ex. ontem?\r\n'
                 'Paciente: Ele disse “Tomou?” e eu disse que não.\r\n'
@@ -329,7 +367,8 @@ def runtime_critical():
 
     rubric = {'id': 'critical', 'itens': [{'id': 'known', 'slot': 'symptom'},
                                          {'id': 'unknown', 'slot': 'medication'}]}
-    output = classify_dialogue(parse_text_dialogue(original, 'critical'), classifier, extractor, rubric)
+    output = classify_dialogue(parse_text_dialogue(original, 'critical'), classifier, extractor, rubric,
+                               **(inference or {}))
     turns = output['turns']
     checks = {
         'meaning_and_line_wrap': len(calls) == 3 and calls[0] == 'Você não tomou 0,5 mg, p. ex. ontem?',
@@ -363,9 +402,10 @@ def protocol_hashes(config, aliases):
     }
 
 
-def critical_report(classifier):
-    legacy = score_critical(read_segment_dialogues(CRITICAL, allow_inconclusive=True), classifier)
-    runtime = runtime_critical()
+def critical_report(classifier, *, inference=None):
+    legacy = score_critical(read_segment_dialogues(CRITICAL, allow_inconclusive=True), classifier,
+                            inference=inference)
+    runtime = runtime_critical(inference=inference)
     return {'type': legacy, 'runtime': runtime, 'passed': legacy['passed'] + runtime['passed'],
             'total': legacy['total'] + runtime['total']}
 
@@ -398,7 +438,8 @@ def evaluate_spec(path, spec, classifier, dialogues, aliases, model_path):
     return report
 
 
-def predict_validation_checkpoint(path, settings, dialogues, model_path, batch_size, *, cmas_aliases=None):
+def predict_validation_checkpoint(path, settings, dialogues, model_path, batch_size, *, cmas_aliases=None,
+                                  inference=None, batch_generator=None):
     """Generate each unique validation request once per checkpoint and replay its strict parse."""
     requests = {}
 
@@ -407,14 +448,16 @@ def predict_validation_checkpoint(path, settings, dialogues, model_path, batch_s
         requests[json.dumps(prompt, ensure_ascii=False)] = prompt
         return []
 
-    for classifier, context in settings.values():
+    inference = inference or {}
+    for name, (classifier, context) in settings.items():
         for row in dialogues:
             classify_dialogue(inference_dialogue(row), classifier, collect, EVALUATION_RUBRIC,
-                              cmas_context=context, cmas_aliases=cmas_aliases)
+                              cmas_context=context, cmas_aliases=cmas_aliases, **inference.get(name, {}))
     tick = time.perf_counter()
     if requests:
         with candidate_extractor(path.parent, path.name, model_path) as backend:
-            responses = generate_batch(backend, list(requests.values()), 192, batch_size)
+            generate = batch_generator or generate_batch
+            responses = generate(backend, list(requests.values()), 192, batch_size)
         if len(responses) != len(requests):
             raise RuntimeError('O extrator devolveu uma quantidade de respostas diferente da validação')
     else:
@@ -427,7 +470,8 @@ def predict_validation_checkpoint(path, settings, dialogues, model_path, batch_s
 
     predictions = {
         name: [classify_dialogue(inference_dialogue(row), classifier, extract, EVALUATION_RUBRIC,
-                                 cmas_context=context, cmas_aliases=cmas_aliases) for row in dialogues]
+                                 cmas_context=context, cmas_aliases=cmas_aliases,
+                                 **inference.get(name, {})) for row in dialogues]
         for name, (classifier, context) in settings.items()
     }
     return predictions, {'unique_requests': len(requests), 'seconds': generation_seconds}
@@ -548,7 +592,7 @@ def validate_candidates(args):
 
 
 def verify_reconciliation(first, second, reconciliation):
-    if first['reviewer_id'] == second['reviewer_id']:
+    if first['reviewer_id'].strip().casefold() == second['reviewer_id'].strip().casefold():
         raise ValueError('Forneça a revisão de duas pessoas distintas')
     differences = annotation_changes(first['dialogues'], second['dialogues'])
     changes = annotation_changes(first['dialogues'], reconciliation['dialogues'])
@@ -565,13 +609,22 @@ def freeze_reference(args):
     if (report['protocol'] != protocol
             or set(report.get('selection', {})) != {'current', 'expanded_lora04', 'balanced_en', 'balanced_pt'}):
         raise ValueError('Conclua a seleção dos dois ajustes pareados somente na validação')
+    if report['type_models'] != {'current': sha256(args.reference_type), 'expanded': sha256(args.type_model)}:
+        raise ValueError('Os classificadores diferem dos usados na validação')
+    freeze_annotations(args, report, protocol, (args.reference_type, args.type_model), args.aliases)
+
+
+def freeze_annotations(args, report, protocol, type_paths, aliases, *, additional_training_groups=()):
     initial = read_review(args.first, args.packet)
     independent = read_review(args.second, args.packet)
     reconciliation = read_review(args.reconciled, args.packet, reconciled=True)
+    review_hashes = {'first': sha256(args.first), 'second': sha256(args.second)}
+    if reconciliation.get('blind') is not False or reconciliation.get('review_sha256') != review_hashes:
+        raise ValueError('A conciliação deve registrar revisão aberta e os hashes das fichas A e B')
     verify_reconciliation(initial, independent, reconciliation)
     alias_review = read_json(args.alias_review)
     if (alias_review.get('reviewed') is not True or not isinstance(alias_review.get('reviewer_id'), str)
-            or not alias_review['reviewer_id'].strip() or alias_review.get('aliases_sha256') != sha256(args.aliases)):
+            or not alias_review['reviewer_id'].strip() or alias_review.get('aliases_sha256') != sha256(aliases)):
         raise ValueError('O dicionário precisa de um registro de revisão vinculado ao hash')
     rows = reconciliation['dialogues']
     questions = check_annotations(rows)
@@ -588,23 +641,29 @@ def freeze_reference(args):
     for path in previous_paths:
         historical = read_segment_dialogues(path, allow_inconclusive=True)
         assert_segment_groups_disjoint(segment_groups(historical), segment_groups(rows))
-    for path in (args.reference_type, args.type_model):
-        model = load_classifier(path, rows)
-        assert_segment_groups_disjoint(model.fitted_groups['valid'], segment_groups(rows))
-    if report['type_models'] != {'current': sha256(args.reference_type), 'expanded': sha256(args.type_model)}:
-        raise ValueError('Os classificadores diferem dos usados na validação')
+    for groups in additional_training_groups:
+        assert_segment_groups_disjoint(groups, segment_groups(rows))
+    for path in type_paths:
+        load_frozen_classifier(path, rows)
+    selection = report['selection']
     args.output.mkdir(parents=True, exist_ok=False)
     frozen = args.output / 'reference.json'
     save_json(frozen, rows)
     save_json(args.output / 'manifest.json', {
-        'protocol': protocol, 'selection': report['selection'],
+        'protocol': protocol, 'selection': selection,
         'validation_report_sha256': sha256(args.validation_report), 'validation_sha256': report['validation_sha256'],
         'packet_sha256': sha256(args.packet), 'test_identity': test_identity(rows),
-        'first_review_sha256': sha256(args.first),
-        'second_review_sha256': sha256(args.second), 'reconciled_sha256': sha256(args.reconciled),
+        'first_review_sha256': review_hashes['first'],
+        'second_review_sha256': review_hashes['second'], 'reconciled_sha256': sha256(args.reconciled),
         'alias_review_sha256': sha256(args.alias_review), 'reference_sha256': sha256(frozen),
         'dialogues': len(rows), 'gold_questions': questions, 'divergences': len(reconciliation['resolutions']),
     })
+
+
+def load_frozen_classifier(path, rows):
+    model = load_classifier(path, rows)
+    assert_segment_groups_disjoint(model.fitted_groups['valid'], segment_groups(rows))
+    return model
 
 
 def acceptance(report, critical, thresholds):
@@ -634,18 +693,11 @@ def evaluate_frozen(args):
     identity = test_identity(rows)
     if manifest['test_identity'] != identity:
         raise ValueError('A transcrição congelada mudou')
-    EVALUATED_TESTS.mkdir(parents=True, exist_ok=True)
-    registry = EVALUATED_TESTS / f'{identity}.json'
-    with (EVALUATED_TESTS / f'{identity}.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if output.exists() or registry.exists():
-            raise ValueError(f'A avaliação deste teste congelado já foi registrada. Registro: {registry}')
+    with evaluation_slot(rows, output) as registry:
         aliases = load_aliases(args.aliases)
         targets = read_json(args.config)['targets']
-        references = {name: (load_classifier(path, rows), sha256(path))
+        references = {name: (load_frozen_classifier(path, rows), sha256(path))
                       for name, path in (('current', args.reference_type), ('expanded', args.type_model))}
-        for classifier, _ in references.values():
-            assert_segment_groups_disjoint(classifier.fitted_groups['valid'], segment_groups(rows))
         critical = {name: critical_report(classifier) for name, (classifier, _) in references.items()}
         model_path = pinned_model_path()
         results = {}
@@ -663,6 +715,23 @@ def evaluate_frozen(args):
         report = {'manifest_sha256': sha256(manifest_path), 'critical': critical, 'results': results}
         save_json(registry, report)
         save_json(output, report)
+
+
+@contextmanager
+def evaluation_slot(rows, output):
+    transcripts = sorted(json.dumps([{key: value for key, value in turn.items() if key != 'id'}
+                                    for turn in dialogue['turns']], ensure_ascii=False, sort_keys=True)
+                         for dialogue in review_packet(rows))
+    fingerprint = digest(json.dumps(transcripts, ensure_ascii=False).encode()).hexdigest()
+    EVALUATED_TESTS.mkdir(parents=True, exist_ok=True)
+    registry = EVALUATED_TESTS / f'{fingerprint}.json'
+    previous_registry = EVALUATED_TESTS / f'{test_identity(rows)}.json'
+    with (EVALUATED_TESTS / f'{fingerprint}.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if output.exists() or registry.exists() or previous_registry.exists():
+            recorded = previous_registry if previous_registry.exists() else registry
+            raise ValueError(f'A avaliação deste teste congelado já foi registrada. Registro: {recorded}')
+        yield registry
 
 
 def main(argv=None):
@@ -713,9 +782,11 @@ def main(argv=None):
         elif args.command == 'compare-reviews':
             first = read_review(args.first, args.packet)
             second = read_review(args.second, args.packet)
-            if first['reviewer_id'] == second['reviewer_id']:
+            if first['reviewer_id'].strip().casefold() == second['reviewer_id'].strip().casefold():
                 raise ValueError('Forneça a revisão de duas pessoas distintas')
-            write_report(args.output, {'divergences': compare_reviews(first['dialogues'], second['dialogues'])})
+            left, right = first['dialogues'], second['dialogues']
+            write_report(args.output, {'divergences': compare_reviews(left, right),
+                                       'agreement': review_agreement(left, right)})
         elif args.command == 'validate':
             if args.report.exists():
                 raise ValueError('Use um novo caminho para o relatório de validação')

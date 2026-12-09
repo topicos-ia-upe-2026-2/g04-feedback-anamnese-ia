@@ -1,0 +1,11 @@
+{
+  "maximo_programado_no_worker": 120,
+  "limite_da_rodada_inicial": 60,
+  "checkpoints_elegiveis": [
+    30,
+    60
+  ],
+  "motivo": "Fixado antes da primeira validação pós-treino para uma passagem completa pelos 60 diálogos de treino.",
+  "selecionar_por": "menor loss média por token do alvo nos 15 casos de validação",
+  "escolha_usa_dados_de_teste": false
+}

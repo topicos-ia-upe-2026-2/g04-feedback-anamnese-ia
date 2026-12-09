@@ -1,0 +1,22 @@
+train: true
+fine_tune_type: lora
+seed: 317
+num_layers: 8
+batch_size: 1
+iters: 240
+val_batches: 10
+learning_rate: 3.0e-05
+steps_per_report: 10
+steps_per_eval: 80
+save_every: 80
+max_seq_length: 8192
+grad_checkpoint: true
+mask_prompt: true
+optimizer: adam
+lora_parameters:
+  keys:
+  - self_attn.q_proj
+  - self_attn.v_proj
+  rank: 8
+  dropout: 0.05
+  scale: 10.0

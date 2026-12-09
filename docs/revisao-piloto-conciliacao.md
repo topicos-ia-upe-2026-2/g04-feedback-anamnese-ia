@@ -2,15 +2,15 @@
 
 ## Distribuição e recebimento
 
-Entregue o ZIP A a uma pessoa e o ZIP B a outra. Cada arquivo contém a mesma transcrição dos 24 diálogos e 211 falas, o guia e uma ficha em branco com o hash da transcrição preenchido. Compartilhe apenas o ZIP correspondente com cada pessoa. Receba as duas fichas independentes antes de abrir a conciliação. Guarde os retornos originais como `revisao-a.json` e `revisao-b.json`. Preserve os pseudônimos distintos.
+Para a próxima confirmação, use os ZIPs de `data/revisao-classificacao-piloto/confirmacao-r2/`. Entregue o ZIP A a uma pessoa e o ZIP B a outra. Cada arquivo contém a mesma transcrição de 24 diálogos e 348 falas, o guia e duas formas de preencher a ficha. O HTML exporta o JSON final com o hash da transcrição. Compartilhe apenas o ZIP correspondente com cada pessoa. Receba as duas fichas independentes antes de abrir a conciliação. Guarde os retornos originais como `revisao-a.json` e `revisao-b.json`. Preserve os pseudônimos distintos.
 
 ## Conciliação
 
 Execute a partir de `src/`. Use uma pasta para as fichas devolvidas e as decisões da conciliação. Os comandos abaixo usam a pasta local onde estão os ZIPs.
 
 ```sh
-reviews=../data/revisao-classificacao-piloto
-packet=examples/classificacao_piloto/pacote_cego.json
+reviews=../data/revisao-classificacao-piloto/confirmacao-r2
+packet="$reviews/pacote_cego.json"
 
 .venv/bin/python -m motor.pilot_pt compare-reviews \
   --packet "$packet" --first "$reviews/revisao-a.json" \
@@ -21,7 +21,7 @@ packet=examples/classificacao_piloto/pacote_cego.json
   --second "$reviews/revisao-b.json" --output "$reviews/conciliacao.json"
 ```
 
-Use `divergencias.json` como índice das falas a discutir. A ficha de conciliação começa com a anotação A e uma justificativa vazia por divergência. Em cada fala do índice, abra o texto e compare as duas fichas pelos IDs.
+Use `divergencias.json` como índice das falas a discutir. O arquivo também registra a concordância de falante, o F1 dos limites, a concordância de tipo nos limites coincidentes e o F1 exato de conceito, atributo e ato, antes da conciliação. A ficha de conciliação começa com a anotação A e uma justificativa vazia por divergência. Em cada fala do índice, abra o texto e compare as duas fichas pelos IDs.
 
 1. Resolva o falante e a qualidade. Depois confira os limites e a função de cada trecho.
 2. Confira o conceito, os atributos solicitados e o referente em cada pergunta do estudante. Registre em `dialogues` a decisão conciliar, incorporando a anotação A, B ou uma redação acordada.
@@ -42,4 +42,4 @@ Use `cmas_equivalencias_v4.json` e `revisao-equivalencias-v4.json` na pasta da c
 
 Se houver proposta de mudança, registre a categoria, o conceito e a variante, com justificativa. Encaminhe a proposta antes de fechar a versão da pontuação. Marque `reviewed: true` somente quando a revisão da versão indicada pelo hash estiver concluída.
 
-O resultado deste fluxo é a referência humana conciliada. O congelamento e a avaliação do CMAS candidato e do LoRA-04 são etapas posteriores.
+O resultado deste fluxo é a referência humana conciliada. Com as duas fichas, a conciliação e a revisão do dicionário, use o avaliador por perfis para congelar a referência e comparar os três sistemas. [Comandos da avaliação](classificacao-piloto-pt.md#comparação-do-candidato-de-3000-exemplos)

@@ -1,0 +1,78 @@
+{
+  "sistema": "regras",
+  "particao": "validacao",
+  "perfil_cmas": "r5",
+  "origem_referencias": "assistida_por_ia_sem_revisao_humana",
+  "dialogos": 40,
+  "segundos_geracao_em_lote": null,
+  "tamanho_lote": 4,
+  "lote_prefill": 1,
+  "adaptador_sha256": null,
+  "avaliador_sha256": "557835af2b417a148d0d993144094af74a1b84ca1374e6bf0cb8b01cdd28f4e7",
+  "script_sha256": "dd17b542e07889c341556acf7d48e8cca142e6c79c9f3a5a550bb0a2c25e9aba",
+  "manifesto_sha256": "b5f5c0e23965cd5a280a97d0f64194065af3b58d9286249eadd2b8c80ac75f34",
+  "metricas": {
+    "dialogos": 40,
+    "falhas": 0,
+    "saidas_parciais": 0,
+    "taxa_saida_utilizavel": 1.0,
+    "latencia_media_s": null,
+    "omissoes_criticas_referencia": 16,
+    "omissoes_criticas_detectadas": 0,
+    "recall_criticas": 0.0,
+    "falsas_omissoes_criticas": 0,
+    "omissoes_sinalizadas": 85,
+    "falsas_omissoes": 42,
+    "taxa_falsas_omissoes": 0.49411764705882355,
+    "dimensoes": {
+      "abertura_vinculo_encerramento": {
+        "qwk": null,
+        "mae": null,
+        "pares": 0,
+        "referencias": 36
+      },
+      "abordagem_centrada_pessoa": {
+        "qwk": null,
+        "mae": null,
+        "pares": 0,
+        "referencias": 40
+      },
+      "completude_contextual": {
+        "qwk": null,
+        "mae": null,
+        "pares": 0,
+        "referencias": 35
+      },
+      "estrutura_progressao": {
+        "qwk": null,
+        "mae": null,
+        "pares": 0,
+        "referencias": 40
+      },
+      "profundidade_hda": {
+        "qwk": 0.08513816280806574,
+        "mae": 0.7714285714285715,
+        "pares": 35,
+        "referencias": 37
+      }
+    },
+    "ic95_bootstrap_por_dialogo": {
+      "taxa_saida_utilizavel": [
+        1.0,
+        1.0
+      ],
+      "recall_criticas": [
+        0.0,
+        0.0
+      ],
+      "taxa_falsas_omissoes": [
+        0.39080459770114945,
+        0.5888888888888889
+      ]
+    },
+    "pares_criterio": 440,
+    "concordancia_estados": 145,
+    "concordancia_estado_e_nivel": 122,
+    "taxa_concordancia_estados": 0.32954545454545453
+  }
+}

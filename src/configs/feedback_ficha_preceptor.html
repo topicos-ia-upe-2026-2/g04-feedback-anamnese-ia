@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão de anamnese · Semiologia</title>
+<style>
+:root { color-scheme: light; --ink:#182c2a; --paper:#fbfaf5; --accent:#086650; --line:#c6d3c8; --soft:#ecf3e9; }
+* { box-sizing:border-box; }
+body { background:var(--paper); color:var(--ink); margin:0; font:1rem/1.5 Georgia,serif; }
+header { padding:1.5rem clamp(1rem,4vw,3rem); border-top:.5rem solid var(--accent); border-bottom:1px solid var(--line); }
+h1,h2,h3,p { margin:0 0 .5rem; }
+h1 { font-size:clamp(1.7rem,4vw,2.8rem); font-weight:normal; }
+small,label,button,input,select,textarea,.mono { font: .9rem/1.4 ui-monospace,Menlo,monospace; }
+a { color:var(--accent); }
+button,select,input,textarea { color:inherit; padding:.5rem .6rem; border:1px solid var(--line); background:white; border-radius:3px; }
+button { cursor:pointer; }
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+button:disabled { opacity:.5; cursor:default; }
+button.primary { background:var(--accent); border-color:var(--accent); color:white; }
+.controls,.navigation { display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; margin:.8rem 0; }
+main { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:2rem; padding:1.5rem clamp(1rem,4vw,3rem); }
+aside { align-self:start; }
+@media(min-width:861px) { aside { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto; } }
+@media(max-width:860px) { main { grid-template-columns:1fr; gap:1rem; } }
+#transcricao { padding:0; list-style:none; border-top:1px solid var(--line); margin:0; }
+#transcricao li { padding:.55rem .5rem; border-bottom:1px solid var(--line); }
+#transcricao li[data-speaker="student"] { background:var(--soft); }
+#transcricao strong { font: .8rem ui-monospace,Menlo,monospace; display:block; color:#235848; }
+fieldset { border:0; border-top:1px solid var(--line); margin:0; padding:1rem 0; min-width:0; }
+legend { padding:0 .45rem 0 0; font-size:1.1rem; font-weight:bold; }
+.descritor { color:#344b45; font-size:.93rem; }
+.field { display:block; margin:.5rem 0; }
+.field :is(textarea,input) { display:block; width:100%; margin-top:.2rem; }
+textarea { resize:vertical; }
+#mensagem { min-height:1.5em; display:block; }
+#aviso { color:#753510; }
+details { margin-top:.7rem; }
+</style>
+<header>
+  <h1>Revisão de anamnese</h1>
+  <p id="identificacao"></p>
+  <p>Use as falas da entrevista para avaliar cada critério. Cite os IDs da transcrição e justifique em uma frase.</p>
+  <details>
+    <summary>Como preencher</summary>
+    <p>Use <strong>Ausente (0)</strong> para uma ação esperada que faltou em uma entrevista completa.
+      Use <strong>Parcial (1)</strong> para uma ação iniciada, <strong>Adequado (2)</strong> quando o comportamento é observado
+      e <strong>Exemplar (3)</strong> quando também atende ao descritor exemplar.
+      Use <strong>Inconclusivo</strong> quando faltar evidência para julgar.
+      Uma pergunta administrativa e uma informação espontânea do paciente, sozinhas, não comprovam investigação pelo estudante.</p>
+    <p>Cite uma fala do estudante para níveis 1 a 3. Em ausências, deixe os IDs vazios.
+      No treino, indique como inconclusiva uma omissão que dependa de falas inaudíveis ou de uma parte cortada da entrevista.</p>
+    <p>Baixe um rascunho para voltar depois. Para concluir, preencha a ficha inteira, confirme sua revisão independente
+      e baixe o JSON final. A ficha funciona no navegador sem conexão.</p>
+  </details>
+  <div class="controls">
+    <label>Pseudônimo <input id="revisor" autocomplete="off"></label>
+    <button type="button" id="rascunho">Baixar rascunho</button>
+    <button type="button" id="retomar">Abrir rascunho</button>
+    <input type="file" id="arquivo" accept=".json,application/json" hidden>
+  </div>
+  <output id="mensagem" role="status" aria-live="polite"></output>
+</header>
+<main>
+  <aside aria-labelledby="titulo-transcricao">
+    <h2 id="titulo-transcricao">Transcrição</h2>
+    <div class="navigation">
+      <button type="button" id="anterior">Anterior</button>
+      <label>Diálogo <select id="caso"></select></label>
+      <button type="button" id="proximo">Próximo</button>
+    </div>
+    <p id="progresso" class="mono"></p>
+    <p id="aviso"></p>
+    <ul id="transcricao"></ul>
+    <details>
+      <summary>Roteiro do caso</summary>
+      <p>Entrevista simulada de Semiologia em que a tosse é a queixa principal.
+        Use os descritores da rubrica para avaliar como a entrevista foi conduzida.</p>
+    </details>
+  </aside>
+  <section aria-labelledby="titulo-rubrica">
+    <h2 id="titulo-rubrica">Rubrica</h2>
+    <div id="criterios"></div>
+    <label class="field">Observações sobre a rubrica (opcional)
+      <textarea id="observacoes" rows="3"></textarea>
+    </label>
+    <label><input type="checkbox" id="independente"> Fiz esta revisão de forma independente, com base na transcrição e na rubrica.</label>
+    <div class="controls"><button class="primary" type="button" id="exportar">Baixar revisão final</button></div>
+  </section>
+</main>
+<script id="insumos" type="application/json">__PACKET_JSON__</script>
+<script>
+"use strict";
+const input = JSON.parse(document.getElementById("insumos").textContent);
+const { pacote, pacote_sha256, ficha } = input;
+const { dialogos, rubrica } = pacote;
+const itens = rubrica.criterios;
+const byId = (id) => document.getElementById(id);
+const titles = {
+  treino: "Treino",
+  validacao: "Validação",
+  teste: "Teste cego",
+};
+const names = {
+  abertura_vinculo_encerramento: "Abertura, vínculo e encerramento",
+  profundidade_hda: "História da doença atual",
+  completude_contextual: "Antecedentes e contexto",
+  estrutura_progressao: "Estrutura da entrevista",
+  abordagem_centrada_pessoa: "Abordagem centrada na pessoa",
+};
+const levels = [
+  ["ausente:0", "Ausente (0)"], ["parcial:1", "Parcial (1)"],
+  ["abordado:2", "Adequado (2)"], ["abordado:3", "Exemplar (3)"],
+  ["inconclusivo:null", "Inconclusivo"],
+];
+let evaluations = {};
+let current = 0;
+let exported = true;
+const create = (tag, text) => {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  return element;
+};
+
+byId("identificacao").textContent =
+  titles[pacote.particao] + (pacote.particao === "teste" ? " · Ficha " + ficha : "") + " · " + dialogos.length + " diálogos";
+dialogos.forEach((caso, index) => byId("caso").add(new Option(caso.dialogue_id, String(index))));
+
+function findingIssue(dialogue, item, row) {
+  if (!row?.estado || !row.justificativa?.trim()) return "selecione o estado e escreva a justificativa";
+  const ids = row.falas;
+  const candidates = dialogue.turns.filter(turn => ids.includes(turn.id));
+  if (new Set(ids).size !== ids.length || ids.length !== candidates.length) return "corrija os IDs de fala";
+  if (["abordado", "parcial"].includes(row.estado) &&
+      !candidates.some(turn => turn.speaker === "student" && (turn.qualidade ?? "ok") === "ok" && turn.text?.trim())) {
+    return "cite uma fala utilizável do estudante";
+  }
+  if (["ausente", "nao_aplicavel"].includes(row.estado) && ids.length) return "deixe as referências vazias";
+  if (row.estado === "ausente" && pacote.particao === "treino") {
+    const scope = item.janela === "abertura" ? dialogue.turns.slice(0, 3) :
+      item.janela === "encerramento" ? dialogue.turns.slice(-3) : dialogue.turns;
+    if (!dialogue.transcricao_completa ||
+        scope.some(turn => !turn.text?.trim() || (turn.qualidade ?? "ok") !== "ok" ||
+          !["student", "patient"].includes(turn.speaker))) {
+      return "registre inconclusivo quando a transcrição impedir confirmar ausência";
+    }
+  }
+  return "";
+}
+
+function complete(dialogue) {
+  const rows = evaluations[dialogue.dialogue_id] ?? {};
+  return itens.every(item => !findingIssue(dialogue, item, rows[item.id]));
+}
+
+function progress() {
+  const count = dialogos.filter(complete).length;
+  byId("progresso").textContent = count + " de " + dialogos.length + " diálogos preenchidos";
+}
+
+function field(title, element) {
+  const label = create("label", title);
+  label.className = "field";
+  label.append(element);
+  return label;
+}
+
+function show(index) {
+  current = index;
+  const caso = dialogos[index];
+  byId("caso").value = String(index);
+  byId("anterior").disabled = index === 0;
+  byId("proximo").disabled = index === dialogos.length - 1;
+  byId("aviso").textContent = caso.transcricao_completa ? "" : "A transcrição termina antes do fim da entrevista.";
+  byId("transcricao").replaceChildren(...caso.turns.map(turn => {
+    const line = create("li");
+    const who = turn.speaker === "student" ? "Estudante" : turn.speaker === "patient" ? "Paciente" : "Falante indefinido";
+    line.dataset.speaker = turn.speaker;
+    const quality = turn.qualidade && turn.qualidade !== "ok" ? " · " + turn.qualidade : "";
+    line.append(create("strong", turn.id + " · " + who + quality), create("span", turn.text ?? ""));
+    return line;
+  }));
+  const rows = (evaluations[caso.dialogue_id] ??= {});
+  byId("criterios").replaceChildren(...itens.map(item => {
+    const row = rows[item.id];
+    const box = create("fieldset");
+    const title = create("legend", names[item.dimensao] + " · " + item.id.replaceAll("_", " "));
+    const regular = create("p", item.observavel);
+    const exemplar = create("p", "Exemplar · " + item.exemplar);
+    regular.className = exemplar.className = "descritor";
+    const state = create("select");
+    state.add(new Option("Selecione", ""));
+    for (const [id, label] of levels) state.add(new Option(label, id));
+    if (item.permite_nao_aplicavel) state.add(new Option("Não aplicável", "nao_aplicavel:null"));
+    state.value = row?.estado ? row.estado + ":" + row.nivel : "";
+    const refs = create("input");
+    refs.value = row?.falas?.join(", ") ?? "";
+    const reason = create("textarea");
+    reason.rows = 2;
+    reason.value = row?.justificativa ?? "";
+    const capture = () => {
+      const [status, level] = state.value.split(":");
+      rows[item.id] = {
+        estado: status, nivel: !level || level === "null" ? null : Number(level),
+        falas: refs.value.split(/[,\s]+/).filter(Boolean), justificativa: reason.value,
+      };
+      exported = false;
+      progress();
+    };
+    state.addEventListener("change", capture);
+    refs.addEventListener("input", capture);
+    reason.addEventListener("input", capture);
+    box.append(title, regular, exemplar, field("Avaliação", state), field("IDs das falas, separados por vírgula", refs),
+      field("Justificativa", reason));
+    return box;
+  }));
+  progress();
+}
+
+function download(final) {
+  const reviewer = byId("revisor").value.trim();
+  const independent = byId("independente").checked;
+  if (final) {
+    if (!reviewer || !independent) {
+      byId("mensagem").textContent = "Preencha o pseudônimo e confirme a declaração de revisão independente.";
+      window.scrollTo(0, 0);
+      return;
+    }
+    for (const [index, dialogue] of dialogos.entries()) {
+      for (const item of itens) {
+        const issue = findingIssue(dialogue, item, evaluations[dialogue.dialogue_id]?.[item.id]);
+        if (issue) {
+          show(index);
+          byId("mensagem").textContent = dialogue.dialogue_id + " · " + item.id + " · " + issue;
+          window.scrollTo(0, 0);
+          return;
+        }
+      }
+    }
+  }
+  const record = {
+    revisor: reviewer, pacote_sha256, ficha, revisao_humana_independente: final && independent,
+    observacoes_rubrica: byId("observacoes").value, avaliacoes: evaluations,
+  };
+  const binary = new Blob([JSON.stringify(record, null, 2) + "\n"], {type:"application/json"});
+  const link = create("a");
+  link.href = URL.createObjectURL(binary);
+  link.download = (final ? "revisao-" : "rascunho-") + pacote.particao + "-" + ficha + ".json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 500);
+  exported = true;
+  byId("mensagem").textContent = final ? "Revisão final baixada." : "Rascunho baixado.";
+}
+
+byId("caso").addEventListener("change", (event) => show(Number(event.target.value)));
+byId("anterior").addEventListener("click", () => show(current - 1));
+byId("proximo").addEventListener("click", () => show(current + 1));
+byId("rascunho").addEventListener("click", () => download(false));
+byId("exportar").addEventListener("click", () => { download(true); window.scrollTo(0, 0); });
+byId("retomar").addEventListener("click", () => byId("arquivo").click());
+byId("arquivo").addEventListener("change", async (event) => {
+  try {
+    const saved = JSON.parse(await event.target.files[0].text());
+    if (saved.ficha !== ficha || saved.pacote_sha256 !== pacote_sha256) throw Error("O arquivo pertence a outra ficha.");
+    evaluations = saved.avaliacoes;
+    byId("revisor").value = saved.revisor;
+    byId("observacoes").value = saved.observacoes_rubrica ?? "";
+    byId("independente").checked = saved.revisao_humana_independente;
+    exported = true;
+    show(current);
+    byId("mensagem").textContent = "Ficha carregada.";
+  } catch (error) {
+    byId("mensagem").textContent = "Não foi possível abrir a ficha. " + error.message;
+  }
+  event.target.value = "";
+});
+for (const id of ["revisor","observacoes","independente"]) {
+  byId(id).addEventListener("input", () => { exported = false; });
+}
+window.addEventListener("beforeunload", (event) => {
+  if (!exported) { event.preventDefault(); event.returnValue = true; }
+});
+show(0);
+</script>
+</html>

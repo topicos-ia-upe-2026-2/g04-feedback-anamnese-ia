@@ -1,0 +1,211 @@
+{
+  "origem_referencias": "assistida_por_ia_sem_revisao_humana",
+  "perfil_cmas": "r5",
+  "selecao_sha256": "bb8042fea0678a4b5d5f2d9fba9b7fef41462f1e3098728ad9fe28be37916fe2",
+  "manifesto_sha256": "c9f9131d501929c752c83b1defacad2328b96db33263e3c9fedf6a210cc44f41",
+  "referencia_assistida_sha256": "a07f04a20d0615ac89196f9faf1b6a5c3ab3a462ac5ec44476e8ce53118afe3c",
+  "avaliacao_sha256": "626420fd33de9c1b8011fc193c83f244f1e02699a2bfb4dcb3bfd478f018b14e",
+  "max_tokens": 2048,
+  "lote": 8,
+  "classificacoes_sha256": {
+    "AN001": "2b2f3bc6bffbdd8f21e6aa2e5f1b866930e1431bd235a79d10d83223983579d6",
+    "AN007": "7e1537e9805829f67b9a4cd66b3f213fde7ab16c0efa06dada86ff292e3934e5",
+    "AN010": "d6c39ffa6d98c5beeea61366c0a2b962b26a72ff8df18532a6052e61ced79e77",
+    "AN013": "b466b4fe23bbb8f4b50a9bdc66cb0e79fd16c99437dc8719944f9b8cbb1db98c",
+    "AN016": "d296b0f90f5dda84b3705df1c55b7bfae9f1144ecf59a8bbd6549d96731e7314",
+    "AN017": "352e867d26c95031bb0f23b07644fe7dee013addd93e236642b99211587963b9",
+    "AN026": "3da51486978b81fcd49d206e95aa56017e783ec324f9943f599a963de7935c7e",
+    "AN027": "040adc70f1405a72671e653a1dcb9a2d8c61fa04f72fb467a181ea83061af25a",
+    "AN028": "60a6cfadbd9e168dfd5c7aa11c35ac3cbfa8e06d0758690e85a43a00d8c7a818",
+    "AN029": "8206b8b82546b9554b6b90e74cb234e264462bc078b367790fb1253527c55e29",
+    "AN030": "1e2f22f2c949b9d58b59109d1d901cd927b55cca025418ef00f882ca56dba63d",
+    "AN031": "095ceeac868a1713cc2f298ecf31efe947f201347a2f01fa18d3b8372851cfd7",
+    "AN040": "0793bd4d3a5bf496615495df4e18f6abf8fb9d85abb501e0c187de6f30f3c6e4",
+    "AN041": "4c8d65ad6e7f0b74dcb6be551fe9689c29e191cb30489612194ba8b051e7616b",
+    "AN047": "0ef6a903bf69c99c5e6ca57a33086be803ef3cfe9d87e9e46ccfbab1ecdc99b8",
+    "AN051": "b95e7b03549b6f3b31ff0bfcabc655284e2c465cc1aa99848682a7b81ec8de22",
+    "AN053": "96ae2d82b20cce9b449f0337877628966bfcffcd8c0d0fc8339f9630ae5b1d03",
+    "AN054": "1a2fcf9c70509a2339ef51342a2d6dca6f9171757eeb76f308b144f07aec9d14",
+    "AN057": "5a9f22fc511da7f077303b064a8a423047249424944ae30563ae91bef6278e95",
+    "AN062": "883a008f218e457ab49365f2612a208ed9f0797ebc933776fdcfb539451f0b05",
+    "AN065": "47405539e7238ad74c66c2febdce0ad0286292773925e3f242fd79e38d5a6c30",
+    "AN073": "a80a0db288ae364b84b0d8dfdc75a2db2ab29d0a2c07667a0a7c1fe9ffce038d",
+    "AN075": "ab714ce885d4fa3982619c350dd2d20061b02eaeb1ec5279ec53738c4d2eaebe",
+    "AN076": "d81e975ac989cd7fc9d8accf3405f50eb6fb4a2745e252bdfe1fcb68f1f8c067",
+    "AN077": "1b5dd70f2f7491ac56abe860d2d0d1e8cf5319fc2ad2abb734d603f5a82f4937",
+    "AN079": "f40810c18de1d7286fa3d0a7a6595dd81a427e94933269b987e93ee388ce0093",
+    "AN080": "11226ed422c3c9b0870aa94364ba2eb3b09cf932d5ad37f0978c103736c6424e",
+    "AN097": "be9e54cbe613e3e0f4abee16c8c76f146a65b67272f95f1f55791b447677aaf4",
+    "AN099": "06218b147318d73f4f0c5d2db2cc68b71c5ce06a4c12699c7bb9bfbe17d36d3a",
+    "AN101": "228d38e1f71cc0ba15d263c46068524061305d246cd6fe33d4da8b9ac3b86741"
+  },
+  "sistemas": {
+    "regras": {
+      "dialogos": 30,
+      "falhas": 0,
+      "saidas_parciais": 0,
+      "taxa_saida_utilizavel": 1.0,
+      "latencia_media_s": null,
+      "omissoes_criticas_referencia": 11,
+      "omissoes_criticas_detectadas": 0,
+      "recall_criticas": 0.0,
+      "falsas_omissoes_criticas": 0,
+      "omissoes_sinalizadas": 46,
+      "falsas_omissoes": 9,
+      "taxa_falsas_omissoes": 0.1956521739130435,
+      "dimensoes": {
+        "abertura_vinculo_encerramento": {
+          "qwk": null,
+          "mae": null,
+          "pares": 0,
+          "referencias": 27
+        },
+        "abordagem_centrada_pessoa": {
+          "qwk": null,
+          "mae": null,
+          "pares": 0,
+          "referencias": 30
+        },
+        "completude_contextual": {
+          "qwk": null,
+          "mae": null,
+          "pares": 0,
+          "referencias": 26
+        },
+        "estrutura_progressao": {
+          "qwk": null,
+          "mae": null,
+          "pares": 0,
+          "referencias": 30
+        },
+        "profundidade_hda": {
+          "qwk": 0.7049808429118773,
+          "mae": 0.22727272727272727,
+          "pares": 22,
+          "referencias": 26
+        }
+      },
+      "estados_dos_criterios": {
+        "total": 330,
+        "sem_saida_utilizavel": 0,
+        "corretos": 135
+      },
+      "referencias_de_fala": {
+        "total": 231,
+        "alguma_referencia_em_comum": 0
+      }
+    },
+    "lora": {
+      "dialogos": 30,
+      "falhas": 0,
+      "saidas_parciais": 0,
+      "taxa_saida_utilizavel": 1.0,
+      "latencia_media_s": null,
+      "omissoes_criticas_referencia": 11,
+      "omissoes_criticas_detectadas": 11,
+      "recall_criticas": 1.0,
+      "falsas_omissoes_criticas": 0,
+      "omissoes_sinalizadas": 93,
+      "falsas_omissoes": 12,
+      "taxa_falsas_omissoes": 0.12903225806451613,
+      "dimensoes": {
+        "abertura_vinculo_encerramento": {
+          "qwk": 0.7786885245901639,
+          "mae": 0.14814814814814814,
+          "pares": 27,
+          "referencias": 27
+        },
+        "abordagem_centrada_pessoa": {
+          "qwk": 0.3661971830985915,
+          "mae": 0.1,
+          "pares": 30,
+          "referencias": 30
+        },
+        "completude_contextual": {
+          "qwk": 0.9698630136986301,
+          "mae": 0.045454545454545456,
+          "pares": 22,
+          "referencias": 26
+        },
+        "estrutura_progressao": {
+          "qwk": 0.2786069651741293,
+          "mae": 0.3793103448275862,
+          "pares": 29,
+          "referencias": 30
+        },
+        "profundidade_hda": {
+          "qwk": 0.8036253776435045,
+          "mae": 0.19230769230769232,
+          "pares": 26,
+          "referencias": 26
+        }
+      },
+      "estados_dos_criterios": {
+        "total": 330,
+        "sem_saida_utilizavel": 0,
+        "corretos": 297
+      },
+      "referencias_de_fala": {
+        "total": 231,
+        "alguma_referencia_em_comum": 196
+      },
+      "tempo_total_de_geracao_e_validacao_s": 1193.7920124999946
+    },
+    "base": {
+      "dialogos": 30,
+      "falhas": 2,
+      "saidas_parciais": 11,
+      "taxa_saida_utilizavel": 0.5666666666666667,
+      "latencia_media_s": null,
+      "omissoes_criticas_referencia": 11,
+      "omissoes_criticas_detectadas": 1,
+      "recall_criticas": 0.09090909090909091,
+      "falsas_omissoes_criticas": 0,
+      "omissoes_sinalizadas": 24,
+      "falsas_omissoes": 3,
+      "taxa_falsas_omissoes": 0.125,
+      "dimensoes": {
+        "abertura_vinculo_encerramento": {
+          "qwk": 0.6511627906976745,
+          "mae": 0.5333333333333333,
+          "pares": 15,
+          "referencias": 27
+        },
+        "abordagem_centrada_pessoa": {
+          "qwk": 0.0,
+          "mae": 0.14285714285714285,
+          "pares": 28,
+          "referencias": 30
+        },
+        "completude_contextual": {
+          "qwk": 0.6060606060606061,
+          "mae": 0.3076923076923077,
+          "pares": 13,
+          "referencias": 26
+        },
+        "estrutura_progressao": {
+          "qwk": 0.44664031620553357,
+          "mae": 0.35714285714285715,
+          "pares": 28,
+          "referencias": 30
+        },
+        "profundidade_hda": {
+          "qwk": 0.536231884057971,
+          "mae": 0.3333333333333333,
+          "pares": 24,
+          "referencias": 26
+        }
+      },
+      "estados_dos_criterios": {
+        "total": 330,
+        "sem_saida_utilizavel": 33,
+        "corretos": 197
+      },
+      "referencias_de_fala": {
+        "total": 231,
+        "alguma_referencia_em_comum": 177
+      },
+      "tempo_total_de_geracao_e_validacao_s": 1122.9263189580088
+    }
+  }
+}
